@@ -1,18 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 
-// Every size below is expressed relative to viewport width via `scale`
-// instead of as a fixed px value — fixed px looks reasonable on whatever
-// screen it was tuned on, then reads as tiny on a large/high-res monitor
-// and oversized on a small one. `scale` is computed once at mount from the
-// actual window width, clamped so it never gets absurdly small or large.
-const BASE_WIDTH = 1500; // the viewport width these ratios were tuned against
-const MIN_SCALE = 0.8;
-const MAX_SCALE = 2.6;
-const computeScale = () => {
-  if (typeof window === "undefined") return 1;
-  return Math.min(MAX_SCALE, Math.max(MIN_SCALE, window.innerWidth / BASE_WIDTH));
-};
-
+const SIZE = 140; // O diameter while rolling, px — confirmed right size, don't scale this by viewport
+const FINAL_SIZE = SIZE; // settled size stays the same as rolling — it shouldn't grow further
+const FINAL_RIGHT = 70; // final right-edge margin, px
+const START_X = -SIZE;
+const SPEED = 760; // px per second — constant roll speed (wider screens just take longer)
+const TOP = 110; // final resting distance from the top of the page, px
+const DOT_SPACING = 20; // px between trail dots, measured along the path
+const DOT_SIZE = 42; // trailing dot graphic
+const TRAIL_GAP = 20; // px of clear space kept directly behind the O
+const EDGE_MARGIN = 24; // px gap kept from the right edge before bouncing
 const BOUNCE_MS = 220;
 const PUSH_UP_MS = 500;
 // Browsers throttle/pause requestAnimationFrame while a tab is backgrounded
@@ -24,22 +21,10 @@ const MAX_DT = 40; // ms
 
 function IntroAnimation({ onSettled }) {
   const [, setTick] = useState(0);
-  const [scale] = useState(computeScale);
   // rolling (across the middle) -> bounce (squash at the end) ->
-  // pushUp (slides up to the top-right corner, growing as it goes) ->
-  // settled (O rests, enlarged, permanently in the corner)
+  // pushUp (slides up to the top-right corner) ->
+  // settled (O rests permanently in the corner)
   const [phase, setPhase] = useState("rolling");
-
-  const SIZE = 140 * scale; // O diameter while rolling, px
-  const FINAL_SIZE = 190 * scale; // O diameter once settled in the corner, px
-  const FINAL_RIGHT = 70 * scale; // final right-edge margin, px
-  const START_X = -SIZE;
-  const SPEED = 760 * scale; // px per second — constant roll speed (wider screens just take longer)
-  const TOP = 110 * scale; // final resting distance from the top of the page, px
-  const DOT_SPACING = 20 * scale; // px between trail dots, measured along the path
-  const DOT_SIZE = 42 * scale; // trailing dot graphic
-  const TRAIL_GAP = 20 * scale; // px of clear space kept directly behind the O
-  const EDGE_MARGIN = 24 * scale; // px gap kept from the right edge before bouncing
 
   const xRef = useRef(START_X);
   const sizeRef = useRef(SIZE);
