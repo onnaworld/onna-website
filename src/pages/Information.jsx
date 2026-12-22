@@ -8,7 +8,7 @@ import Footer from "../components/Footer";
 // content instead.
 const FONT = "\"Helvetica Neue\", Helvetica, Arial, sans-serif";
 
-const BIO = `ONNA is an independent creative production company based in New York and Dubai. Working across fashion, luxury, hospitality, and culture, the studio produces campaigns, films, photography, and branded content designed to translate across international markets.`;
+const BIO = `ONNA is a creative production company based in New York and Dubai. Working across fashion, luxury, hospitality, and culture, the studio produces campaigns, films, photography, and branded content designed to translate across international markets.`;
 
 const PILLARS = [
   {
@@ -78,7 +78,7 @@ function Information() {
         <div className="info-grid">
           <div className="info-label">Pillars</div>
           <div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", columnGap: 24, marginBottom: 20 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)", columnGap: 24, marginBottom: 20 }}>
               <div className="info-micro">Offers</div>
               <div className="info-micro">Description</div>
               <div className="info-micro">Services</div>
@@ -90,7 +90,7 @@ function Information() {
                   className="pillar-row"
                   style={{
                     display: "grid",
-                    gridTemplateColumns: "1fr 1fr 1fr",
+                    gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)",
                     columnGap: 24,
                     padding: "24px 0",
                     borderTop: "1px solid #eaeaea",
@@ -114,7 +114,7 @@ function Information() {
         {/* Row 3 — Clients */}
         <div className="info-grid">
           <div className="info-label">Clients</div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", columnGap: 24, rowGap: 12 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", columnGap: 24, rowGap: 12 }}>
             {CLIENTS.map((col, i) => (
               <div key={i}>
                 {col.map((name) => (
@@ -142,12 +142,12 @@ function Information() {
 
             <div className="contact-studios">
               <div>
-                <div style={{ fontWeight: 600, color: "#111111", fontSize: 16, marginBottom: 2 }}>New York</div>
+                <div style={{ fontWeight: 600, color: "#111111", fontSize: 18, marginBottom: 2 }}>New York</div>
                 <div className="info-label">Brooklyn</div>
                 <div className="info-label">NYC {nyc}</div>
               </div>
               <div>
-                <div style={{ fontWeight: 600, color: "#111111", fontSize: 16, marginBottom: 2 }}>Dubai</div>
+                <div style={{ fontWeight: 600, color: "#111111", fontSize: 18, marginBottom: 2 }}>Dubai</div>
                 <div className="info-label">Business Bay</div>
                 <div className="info-label">DXB {dubai}</div>
               </div>
