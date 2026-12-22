@@ -62,7 +62,7 @@ function Information() {
     <div style={{ minHeight: "100vh", background: "#fff", fontFamily: FONT }}>
       <Nav />
 
-      <div className="page-container" style={{ paddingTop: 180, paddingBottom: 120 }}>
+      <div className="page-container" style={{ paddingTop: 140, paddingBottom: 120 }}>
         {/* Row 1 — About */}
         <div className="info-grid">
           <div className="info-label">About</div>
