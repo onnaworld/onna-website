@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from "react";
 const SIZE = 22; // O diameter, px
 const SPEED = 160; // px per second
 const TOP = 20; // px from top of page
-const DOT_SPACING = 8; // px between trail dots
-const DOT_SIZE = 7; // tiny trailing O graphic
+const DOT_SPACING = 5; // px between trail dots
+const DOT_SIZE = 10; // trailing dot graphic
 const TRAIL_GAP = 20; // px of clear space kept directly behind the O
 const EDGE_MARGIN = 24; // px gap kept from the right edge before bouncing
 const BOUNCE_MS = 220;
@@ -86,7 +86,7 @@ function IntroAnimation() {
               style={{
                 position: "absolute",
                 left: d.x - DOT_SIZE / 2,
-                top: TOP + SIZE / 2 - DOT_SIZE / 2,
+                top: TOP + SIZE,
                 width: DOT_SIZE,
                 height: DOT_SIZE,
               }}
