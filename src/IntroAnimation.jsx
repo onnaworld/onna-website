@@ -2,7 +2,13 @@ import { useEffect, useRef, useState } from "react";
 
 const SIZE = 20; // O diameter, px
 const START_X = -SIZE;
-const SPEED = 160; // px per second
+// The roll covers the full width of the browser window in a FIXED total
+// duration, rather than at a fixed px/s speed — a constant speed takes
+// proportionally longer to finish on a wider screen (a 2600px-wide monitor
+// took over 15s), which read as "it doesn't reach the end" to anyone who
+// didn't wait that long. A fixed duration means it always finishes at the
+// same pace no matter how wide the window is.
+const ROLL_MS = 2200;
 const TOP = 20; // px from top of page
 const DOT_SPACING = 8; // px between trail dots, measured along the path
 const DOT_SIZE = 9; // trailing dot graphic
@@ -22,6 +28,7 @@ function IntroAnimation() {
   const [phase, setPhase] = useState("rolling"); // rolling -> bounce -> reveal
   const xRef = useRef(START_X);
   const rotationRef = useRef(0);
+  const elapsedRef = useRef(0);
   const lastFrameRef = useRef(null);
   const rafRef = useRef(null);
   const phaseRef = useRef("rolling");
@@ -37,18 +44,21 @@ function IntroAnimation() {
       const dt = Math.min(now - lastFrameRef.current, MAX_DT);
       lastFrameRef.current = now;
 
+      elapsedRef.current += dt;
+      const progress = Math.min(1, elapsedRef.current / ROLL_MS);
+
       const endX = window.innerWidth - SIZE - EDGE_MARGIN;
-      const travel = (SPEED * dt) / 1000;
-      let x = xRef.current + travel;
-      if (x >= endX) x = endX;
+      const prevX = xRef.current;
+      const x = START_X + progress * (endX - START_X);
       xRef.current = x;
 
+      const travel = x - prevX;
       const degPerPx = 180 / (Math.PI * (SIZE / 2));
       rotationRef.current = (rotationRef.current + travel * degPerPx) % 360;
 
       setTick((t) => t + 1);
 
-      if (x >= endX) {
+      if (progress >= 1) {
         phaseRef.current = "bounce";
         setPhase("bounce");
         setTimeout(() => {
