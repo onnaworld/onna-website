@@ -1,21 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 
-const SIZE = 44; // O diameter, px
+const SIZE = 72; // O diameter, px
 const START_X = -SIZE;
-// The roll covers the full width of the browser window in a FIXED total
-// duration, rather than at a fixed px/s speed — a constant speed takes
-// proportionally longer to finish on a wider screen (a 2600px-wide monitor
-// took over 15s), which read as "it doesn't reach the end" to anyone who
-// didn't wait that long. A fixed duration means it always finishes at the
-// same pace no matter how wide the window is.
-const ROLL_MS = 8000;
-const TOP = 30; // px from top of page
-const DOT_SPACING = 10; // px between trail dots, measured along the path
-const DOT_SIZE = 16; // trailing dot graphic
-const TRAIL_GAP = 14; // px of clear space kept directly behind the O
+const SPEED = 90; // px per second — constant roll speed (wider screens just take longer)
+const TOP = 36; // px from top of page
+const DOT_SPACING = 12; // px between trail dots, measured along the path
+const DOT_SIZE = 22; // trailing dot graphic
+const TRAIL_GAP = 20; // px of clear space kept directly behind the O
 const EDGE_MARGIN = 24; // px gap kept from the right edge before bouncing
 const BOUNCE_MS = 220;
-const WORDMARK_WIDTH = 72;
+const WORDMARK_WIDTH = 110;
 // Browsers throttle/pause requestAnimationFrame while a tab is backgrounded
 // (switching apps, switching browser tabs). Without a cap, the next frame's
 // `dt` can be seconds long, producing one giant jump in x with no dots
@@ -28,7 +22,6 @@ function IntroAnimation() {
   const [phase, setPhase] = useState("rolling"); // rolling -> bounce -> reveal
   const xRef = useRef(START_X);
   const rotationRef = useRef(0);
-  const elapsedRef = useRef(0);
   const lastFrameRef = useRef(null);
   const rafRef = useRef(null);
   const phaseRef = useRef("rolling");
@@ -44,21 +37,18 @@ function IntroAnimation() {
       const dt = Math.min(now - lastFrameRef.current, MAX_DT);
       lastFrameRef.current = now;
 
-      elapsedRef.current += dt;
-      const progress = Math.min(1, elapsedRef.current / ROLL_MS);
-
       const endX = window.innerWidth - SIZE - EDGE_MARGIN;
-      const prevX = xRef.current;
-      const x = START_X + progress * (endX - START_X);
+      const travel = (SPEED * dt) / 1000;
+      let x = xRef.current + travel;
+      if (x >= endX) x = endX;
       xRef.current = x;
 
-      const travel = x - prevX;
       const degPerPx = 180 / (Math.PI * (SIZE / 2));
       rotationRef.current = (rotationRef.current + travel * degPerPx) % 360;
 
       setTick((t) => t + 1);
 
-      if (progress >= 1) {
+      if (x >= endX) {
         phaseRef.current = "bounce";
         setPhase("bounce");
         setTimeout(() => {
