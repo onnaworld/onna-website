@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 const SIZE = 72; // O diameter, px
 const START_X = -SIZE;
-const SPEED = 190; // px per second — constant roll speed (wider screens just take longer)
+const SPEED = 230; // px per second — constant roll speed (wider screens just take longer)
 const TOP = 36; // px from top of page
 const DOT_SPACING = 20; // px between trail dots, measured along the path
 const DOT_SIZE = 22; // trailing dot graphic
