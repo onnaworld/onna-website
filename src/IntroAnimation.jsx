@@ -1,15 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 
 const SIZE = 22; // O diameter, px
-const START_X = -SIZE;
 const SPEED = 160; // px per second
 const TOP = 20; // px from top of page
-const DOT_SPACING = 8; // px between trail dots, measured along the path
+const DOT_SPACING = 8; // px between trail dots
 const DOT_SIZE = 10; // trailing dot graphic
 const TRAIL_GAP = 14; // px of clear space kept directly behind the O
 const EDGE_MARGIN = 24; // px gap kept from the right edge before bouncing
-const BOUNCE_MS = 260; // must match the onna-bounce keyframes duration below
-const POP_MS = 160;
+const BOUNCE_MS = 220;
 const WORDMARK_WIDTH = 72;
 // Browsers throttle/pause requestAnimationFrame while a tab is backgrounded
 // (switching apps, switching browser tabs). Without a cap, the next frame's
@@ -21,8 +19,10 @@ const MAX_DT = 40; // ms
 function IntroAnimation() {
   const [, setTick] = useState(0);
   const [phase, setPhase] = useState("rolling"); // rolling -> bounce -> reveal
-  const xRef = useRef(START_X);
+  const xRef = useRef(-SIZE);
   const rotationRef = useRef(0);
+  const dotsRef = useRef([]);
+  const distSinceDotRef = useRef(0);
   const lastFrameRef = useRef(null);
   const rafRef = useRef(null);
   const phaseRef = useRef("rolling");
@@ -44,6 +44,12 @@ function IntroAnimation() {
       const degPerPx = 180 / (Math.PI * (SIZE / 2));
       rotationRef.current = (rotationRef.current + travel * degPerPx) % 360;
 
+      distSinceDotRef.current += travel;
+      while (distSinceDotRef.current >= DOT_SPACING) {
+        distSinceDotRef.current -= DOT_SPACING;
+        dotsRef.current.push({ id: dotsRef.current.length, x: x + SIZE / 2 });
+      }
+
       setTick((t) => t + 1);
 
       if (x >= endX) {
@@ -61,13 +67,7 @@ function IntroAnimation() {
     return () => cancelAnimationFrame(rafRef.current);
   }, []);
 
-  // Dot positions are derived from distance travelled, not pushed
-  // incrementally frame-by-frame — every dot sits on a fixed DOT_SPACING
-  // grid from the start, so spacing is exact regardless of frame timing.
   const frontX = xRef.current + SIZE / 2;
-  const travelled = frontX - (START_X + SIZE / 2);
-  const dotCount = Math.max(0, Math.floor((travelled - TRAIL_GAP) / DOT_SPACING) + 1);
-  const dots = Array.from({ length: dotCount }, (_, i) => START_X + SIZE / 2 + i * DOT_SPACING);
 
   return (
     <div
@@ -82,42 +82,38 @@ function IntroAnimation() {
       }}
     >
       {phase !== "reveal" &&
-        dots.map((dx, i) => (
-          <img
-            key={i}
-            src="/dot-small.svg"
-            alt=""
-            style={{
-              position: "absolute",
-              left: dx - DOT_SIZE / 2,
-              top: TOP + SIZE - DOT_SIZE / 2 - 5,
-              width: DOT_SIZE,
-              height: DOT_SIZE,
-            }}
-          />
-        ))}
+        dotsRef.current
+          .filter((d) => frontX - d.x > TRAIL_GAP)
+          .map((d) => (
+            <img
+              key={d.id}
+              src="/dot-small.svg"
+              alt=""
+              style={{
+                position: "absolute",
+                left: d.x - DOT_SIZE / 2,
+                top: TOP + SIZE - DOT_SIZE / 2 - 5,
+                width: DOT_SIZE,
+                height: DOT_SIZE,
+              }}
+            />
+          ))}
 
       {phase !== "reveal" && (
-        <div
+        <img
+          src="/onna-mark.png"
+          alt=""
           style={{
             position: "absolute",
             left: xRef.current,
             top: TOP,
             width: SIZE,
             height: SIZE,
-            transform: `rotate(${rotationRef.current}deg)`,
+            transform: `rotate(${rotationRef.current}deg) scale(${phase === "bounce" ? "0.72,1.18" : "1,1"})`,
+            transformOrigin: "center",
+            transition: phase === "bounce" ? `transform ${BOUNCE_MS}ms ease` : "none",
           }}
-        >
-          <img
-            src="/onna-mark.png"
-            alt=""
-            style={{
-              width: SIZE,
-              height: SIZE,
-              animation: phase === "bounce" ? `onna-bounce ${BOUNCE_MS}ms ease-out` : "none",
-            }}
-          />
-        </div>
+        />
       )}
 
       {phase === "reveal" && (
@@ -130,7 +126,6 @@ function IntroAnimation() {
             top: TOP + SIZE / 2,
             width: WORDMARK_WIDTH,
             transform: "translateY(-50%)",
-            animation: `onna-pop ${POP_MS}ms ease-out`,
           }}
         />
       )}
