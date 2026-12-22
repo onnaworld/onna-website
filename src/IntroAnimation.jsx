@@ -2,9 +2,8 @@ import { useEffect, useRef, useState } from "react";
 
 const SIZE = 140; // O diameter while rolling, px — confirmed right size, don't scale this by viewport
 export const MARGIN = 80; // unified page frame margin — left/right/top/bottom everywhere
-export const ROW1_TOP = 96; // top offset for the row holding ONNA (left) and the settled O (right)
-export const LINE_Y = 206; // the PERMANENT static divider line's vertical center — below row 1
-export const HEADINGS_TOP = 276; // top offset for the Work/Information/Careers row, below that line
+export const ROW1_TOP = 96; // top offset for the row holding ONNA, the dotted trail, and the settled O
+export const HEADINGS_TOP = 276; // top offset for the Work/Information/Careers row, below row 1
 export const HEADINGS_RIGHT = MARGIN + 96; // headings sit further in from the edge than the logo/O
 const SPEED = 1500; // px per second — constant roll speed (wider screens just take longer)
 const DOT_SPACING = 20; // px between trail dots, measured along the path
@@ -14,16 +13,11 @@ const BOUNCE_MS = 220;
 const RISE_MS = 550; // bounce -> slides up to row 1, rotation resets upright
 const MAX_DT = 40; // ms — see comment in the rolling step below
 
-// Two separate things share the word "dotted line" here, worth keeping
-// straight:
-//  1. The ROLL TRAIL — ephemeral dots left behind by the O as it rolls,
-//     only visible during the intro, starting off the left edge at the
-//     vertical MIDDLE of the page (not near the header) and rolling
-//     right to the margin, where it bounces then slides up to settle
-//     next to ONNA in row 1, upright.
-//  2. The PERMANENT divider line (LINE_Y, rendered by Home.jsx, not
-//     here) that sits below row 1 and above the Work/Information/
-//     Careers row for good, unrelated to the animation's path.
+// The O starts off the left edge at the vertical middle of the page
+// and rolls right to the margin, trailing dots behind it. At the
+// margin it bounces, then the WHOLE trail — O and dots together —
+// rises up to row 1 and stays there for good (the dots don't vanish
+// or get swapped for a separate static line; they move with the O).
 function IntroAnimation({ onSettled }) {
   const [, setTick] = useState(0);
   const [phase, setPhase] = useState("rolling"); // rolling -> bounce -> rising -> settled
@@ -80,16 +74,17 @@ function IntroAnimation({ onSettled }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const showTrail = phase === "rolling" || phase === "bounce";
   const frontX = xRef.current + SIZE / 2;
   const travelled = frontX - (startRef.current.x + SIZE / 2);
-  const dotCount = showTrail ? Math.max(0, Math.floor((travelled - TRAIL_GAP) / DOT_SPACING) + 1) : 0;
+  const dotCount = Math.max(0, Math.floor((travelled - TRAIL_GAP) / DOT_SPACING) + 1);
   const dots = Array.from({ length: dotCount }, (_, i) => startRef.current.x + SIZE / 2 + i * DOT_SPACING);
 
   const risenOrSettled = phase === "rising" || phase === "settled";
   const top = risenOrSettled ? ROW1_TOP : startRef.current.y - SIZE / 2;
+  const dotTop = risenOrSettled ? ROW1_TOP + SIZE / 2 - DOT_SIZE / 2 : startRef.current.y - DOT_SIZE / 2;
   const rotation = risenOrSettled ? 0 : rotationRef.current;
   const scale = phase === "bounce" ? "0.72,1.18" : "1,1";
+  const riseTransition = `top ${RISE_MS}ms cubic-bezier(.3,.7,.2,1)`;
 
   return (
     <div
@@ -110,9 +105,10 @@ function IntroAnimation({ onSettled }) {
           style={{
             position: "absolute",
             left: dx - DOT_SIZE / 2,
-            top: startRef.current.y - DOT_SIZE / 2,
+            top: dotTop,
             width: DOT_SIZE,
             height: DOT_SIZE,
+            transition: phase === "rising" ? riseTransition : "none",
           }}
         />
       ))}
@@ -132,7 +128,7 @@ function IntroAnimation({ onSettled }) {
             phase === "bounce"
               ? `transform ${BOUNCE_MS}ms ease`
               : phase === "rising"
-              ? `top ${RISE_MS}ms cubic-bezier(.3,.7,.2,1), transform ${RISE_MS}ms cubic-bezier(.3,.7,.2,1)`
+              ? `${riseTransition}, transform ${RISE_MS}ms cubic-bezier(.3,.7,.2,1)`
               : "none",
         }}
       />

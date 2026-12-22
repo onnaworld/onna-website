@@ -327,3 +327,11 @@ img {
 .home-link:hover {
   color: #737373 !important;
 }
+
+.home-hover-link {
+  transition: color 200ms ease;
+}
+
+.home-hover-link:hover {
+  color: #737373 !important;
+}

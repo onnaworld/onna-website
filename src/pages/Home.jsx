@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import IntroAnimation, { MARGIN, ROW1_TOP, LINE_Y, HEADINGS_TOP, HEADINGS_RIGHT } from "../IntroAnimation";
+import IntroAnimation, { MARGIN, ROW1_TOP, HEADINGS_TOP, HEADINGS_RIGHT } from "../IntroAnimation";
 import { FONT } from "../font";
 
 const BIO = `ONNA is a creative production company based in New York and Dubai. Working across fashion, luxury, hospitality, and culture, the studio produces campaigns, films, photography, and branded content designed to translate across international markets.`;
@@ -67,23 +67,9 @@ function Home() {
         }}
       />
 
-      {/* Permanent static divider — separate from the intro's roll trail,
-          fades in with the header and stays for good. */}
-      <div
-        style={{
-          position: "fixed",
-          top: LINE_Y,
-          left: MARGIN,
-          right: MARGIN,
-          borderTop: "2px dotted #111",
-          opacity: showNav ? 1 : 0,
-          transition: "opacity 450ms ease",
-          zIndex: 40,
-        }}
-      />
-
-      {/* Below the divider: Work / Information / Careers, pulled in
-          further from the edge than the logo/O. */}
+      {/* Below the trail (which rose up with the O and lives in row 1
+          now): Work / Information / Careers, pulled in further from the
+          edge than the logo/O. */}
       <div
         style={{
           position: "fixed",
@@ -102,10 +88,11 @@ function Home() {
           <Link
             key={label}
             to={to}
-            className="home-nav-link home-link"
+            className="home-nav-link home-hover-link"
             style={{
               letterSpacing: "0.04em",
               color: "#111",
+              textDecoration: "none",
               whiteSpace: "nowrap",
             }}
           >
@@ -121,7 +108,7 @@ function Home() {
           left: MARGIN,
           right: MARGIN,
           display: "flex",
-          justifyContent: "space-between",
+          justifyContent: "flex-start",
           gap: 48,
           opacity: showBio ? 1 : 0,
           transform: showBio ? "translateY(0)" : "translateY(24px)",
@@ -131,7 +118,7 @@ function Home() {
         <p
           className="home-bio"
           style={{
-            width: "60%",
+            width: "50%",
             margin: 0,
             fontFamily: FONT,
             lineHeight: 1.35,
@@ -141,7 +128,7 @@ function Home() {
           {BIO}
         </p>
 
-        <div style={{ fontFamily: FONT, textAlign: "right", flexShrink: 0 }}>
+        <div style={{ fontFamily: FONT, flexShrink: 0 }}>
           <div className="home-nav-link" style={{ color: "#111" }}>
             DXB {dxb}
           </div>
@@ -153,7 +140,7 @@ function Home() {
 
       <div
         style={{
-          paddingTop: "clamp(1040px, 70vw, 1200px)",
+          paddingTop: "clamp(960px, 66vw, 1120px)",
           paddingBottom: MARGIN,
           paddingLeft: `clamp(20px, 4vw, ${MARGIN}px)`,
           paddingRight: `clamp(20px, 4vw, ${MARGIN}px)`,
