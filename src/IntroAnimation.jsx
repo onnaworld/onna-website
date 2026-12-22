@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 
 const SIZE = 22; // O diameter, px
-const STROKE = 4.5;
 const SPEED = 160; // px per second
 const TOP = 20; // px from top of page
 const DOT_SPACING = 16; // px between trail dots
-const DOT_SIZE = 5;
+const DOT_SIZE = 3;
+const TRAIL_GAP = 20; // px of clear space kept directly behind the O
 const EDGE_MARGIN = 24; // px gap kept from the right edge before bouncing
 const BOUNCE_MS = 220;
 const WORDMARK_WIDTH = 150;
@@ -61,6 +61,8 @@ function IntroAnimation() {
     return () => cancelAnimationFrame(rafRef.current);
   }, []);
 
+  const frontX = xRef.current + SIZE / 2;
+
   return (
     <div
       aria-hidden="true"
@@ -73,46 +75,40 @@ function IntroAnimation() {
         zIndex: 50,
       }}
     >
-      {dotsRef.current.map((d) => (
-        <div
-          key={d.id}
-          style={{
-            position: "absolute",
-            left: d.x - DOT_SIZE / 2,
-            top: TOP + SIZE / 2 - DOT_SIZE / 2,
-            width: DOT_SIZE,
-            height: DOT_SIZE,
-            borderRadius: "50%",
-            background: "#000",
-            opacity: phase === "reveal" ? 0 : 1,
-            transition: "opacity 0.4s ease",
-          }}
-        />
-      ))}
+      {dotsRef.current
+        .filter((d) => frontX - d.x > TRAIL_GAP)
+        .map((d) => (
+          <div
+            key={d.id}
+            style={{
+              position: "absolute",
+              left: d.x - DOT_SIZE / 2,
+              top: TOP + SIZE / 2 - DOT_SIZE / 2,
+              width: DOT_SIZE,
+              height: DOT_SIZE,
+              borderRadius: "50%",
+              background: "#000",
+              opacity: phase === "reveal" ? 0 : 1,
+              transition: "opacity 0.4s ease",
+            }}
+          />
+        ))}
 
       {phase !== "reveal" && (
-        <svg
-          width={SIZE}
-          height={SIZE}
-          viewBox={`0 0 ${SIZE} ${SIZE}`}
+        <img
+          src="/onna-mark.png"
+          alt=""
           style={{
             position: "absolute",
             left: xRef.current,
             top: TOP,
+            width: SIZE,
+            height: SIZE,
             transform: `rotate(${rotationRef.current}deg) scale(${phase === "bounce" ? "0.72,1.18" : "1,1"})`,
             transformOrigin: "center",
             transition: phase === "bounce" ? `transform ${BOUNCE_MS}ms ease` : "none",
           }}
-        >
-          <circle
-            cx={SIZE / 2}
-            cy={SIZE / 2}
-            r={SIZE / 2 - STROKE / 2}
-            fill="none"
-            stroke="#000"
-            strokeWidth={STROKE}
-          />
-        </svg>
+        />
       )}
 
       {phase === "reveal" && (
@@ -121,10 +117,10 @@ function IntroAnimation() {
           alt="ONNA"
           style={{
             position: "absolute",
-            left: "50%",
+            right: EDGE_MARGIN,
             top: TOP + SIZE / 2,
             width: WORDMARK_WIDTH,
-            transform: "translate(-50%, -50%) scale(1)",
+            transform: "translateY(-50%) scale(1)",
             opacity: 1,
             animation: "onna-reveal 0.5s ease",
           }}
