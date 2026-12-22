@@ -1,6 +1,8 @@
 import { useState } from "react";
 import IntroAnimation from "./IntroAnimation";
 
+const BIO = `ONNA is an independent creative production company based in New York and Dubai. Working across fashion, luxury, hospitality, and culture, the studio produces campaigns, films, photography, and branded content designed to translate across international markets.`;
+
 function App() {
   const [showAsset, setShowAsset] = useState(false);
 
@@ -17,18 +19,22 @@ function App() {
           padding: 24,
         }}
       >
-        <div
+        <p
           style={{
-            width: "min(900px, 100%)",
-            aspectRatio: "16 / 9",
-            border: "1.5px dashed #ccc",
-            borderRadius: 8,
-            background: "#fafafa",
+            width: "min(640px, 100%)",
+            margin: 0,
+            fontFamily: "Unica77, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+            fontSize: "clamp(18px, 2.4vw, 26px)",
+            lineHeight: 1.5,
+            textAlign: "center",
+            color: "#111",
             opacity: showAsset ? 1 : 0,
             transform: showAsset ? "translateY(0)" : "translateY(24px)",
             transition: "opacity 450ms ease, transform 450ms ease",
           }}
-        />
+        >
+          {BIO}
+        </p>
       </div>
     </div>
   );

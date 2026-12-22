@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 
-const SIZE = 120; // O diameter, px
+const SIZE = 140; // O diameter, px
 const START_X = -SIZE;
-const SPEED = 380; // px per second — constant roll speed (wider screens just take longer)
+const SPEED = 560; // px per second — constant roll speed (wider screens just take longer)
 const TOP = 36; // final resting distance from the top of the page, px
 const DOT_SPACING = 20; // px between trail dots, measured along the path
-const DOT_SIZE = 36; // trailing dot graphic
+const DOT_SIZE = 42; // trailing dot graphic
 const TRAIL_GAP = 20; // px of clear space kept directly behind the O
 const EDGE_MARGIN = 24; // px gap kept from the right edge before bouncing
 const BOUNCE_MS = 220;
 const PUSH_UP_MS = 500;
-const WORDMARK_WIDTH = 190;
+const WORDMARK_WIDTH = 220;
 // Browsers throttle/pause requestAnimationFrame while a tab is backgrounded
 // (switching apps, switching browser tabs). Without a cap, the next frame's
 // `dt` can be seconds long, producing one giant jump in x with no dots
