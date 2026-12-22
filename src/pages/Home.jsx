@@ -38,13 +38,13 @@ function Home() {
       <nav
         style={{
           position: "fixed",
-          top: 0,
+          top: 188,
           left: 0,
           right: 0,
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          padding: "32px 56px",
+          padding: "0 56px",
           fontFamily: FONT,
           opacity: showNav ? 1 : 0,
           transform: showNav ? "translateY(0)" : "translateY(-10px)",
@@ -76,7 +76,7 @@ function Home() {
         className="home-bio"
         style={{
           position: "fixed",
-          top: 140,
+          top: 280,
           left: 56,
           width: 1120,
           maxWidth: "calc(100vw - 112px)",
@@ -94,7 +94,7 @@ function Home() {
 
       <div
         style={{
-          paddingTop: "clamp(420px, 42vw, 560px)",
+          paddingTop: "clamp(560px, 48vw, 700px)",
           paddingBottom: 140,
           paddingLeft: "clamp(20px, 4vw, 48px)",
           paddingRight: "clamp(20px, 4vw, 48px)",

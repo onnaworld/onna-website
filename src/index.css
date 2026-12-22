@@ -16,6 +16,11 @@ html, body {
   background: #ffffff;
   color: #000000;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  cursor: url("/onna-cursor.png") 16 16, auto;
+}
+
+a, button, [role="button"] {
+  cursor: url("/onna-cursor.png") 16 16, pointer;
 }
 
 img {

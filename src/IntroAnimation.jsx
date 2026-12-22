@@ -1,21 +1,20 @@
 import { useEffect, useRef, useState } from "react";
 
 const SIZE = 140; // O diameter while rolling, px — confirmed right size, don't scale this by viewport
-const FINAL_RIGHT = 70; // final right-edge margin, px
 const START_X = -SIZE;
 const SPEED = 1500; // px per second — constant roll speed (wider screens just take longer)
-// The settled O needs to feel proportionate to the actual screen, not a
-// fixed px value that reads as tiny on a big/wide monitor. Computed once
-// from the real viewport width at the moment it settles (not continuously
-// reactive — same reasoning as the rolling-phase size staying fixed).
-const finalSizeFor = (vw) => Math.min(460, Math.max(180, vw * 0.16));
-const TOP = 110; // final resting distance from the top of the page, px
+// Landing page only: the O rolls near the top of the page (not the
+// vertical middle) so its dotted trail reads as a permanent horizontal
+// rule across the top, with the header sitting underneath it. There is
+// no corner-settle on this page anymore — the O itself fades out at the
+// end and only the trail remains.
+const ROLL_CENTER_Y = 100;
 const DOT_SPACING = 20; // px between trail dots, measured along the path
 const DOT_SIZE = 42; // trailing dot graphic
 const TRAIL_GAP = 20; // px of clear space kept directly behind the O
 const EDGE_MARGIN = 24; // px gap kept from the right edge before bouncing
 const BOUNCE_MS = 220;
-const PUSH_UP_MS = 500;
+const FADE_MS = 350; // O fades out in place instead of sliding to a corner
 // Browsers throttle/pause requestAnimationFrame while a tab is backgrounded
 // (switching apps, switching browser tabs). Without a cap, the next frame's
 // `dt` can be seconds long, producing one giant jump in x with no dots
@@ -25,13 +24,11 @@ const MAX_DT = 40; // ms
 
 function IntroAnimation({ onSettled }) {
   const [, setTick] = useState(0);
-  // rolling (across the middle) -> bounce (squash at the end) ->
-  // pushUp (slides up to the top-right corner) ->
-  // settled (O rests permanently in the corner)
+  // rolling (across the top) -> bounce (squash at the end) ->
+  // fadeOut (O fades away in place, dots remain) -> settled (trail only)
   const [phase, setPhase] = useState("rolling");
 
   const xRef = useRef(START_X);
-  const sizeRef = useRef(SIZE);
   const rotationRef = useRef(0);
   const lastFrameRef = useRef(null);
   const rafRef = useRef(null);
@@ -63,20 +60,13 @@ function IntroAnimation({ onSettled }) {
         phaseRef.current = "bounce";
         setPhase("bounce");
         setTimeout(() => {
-          phaseRef.current = "pushUp";
-          // Target the final corner position/size now — the push-up
-          // transition animates left/top/width/height/rotation together
-          // from here to there.
-          const finalSize = finalSizeFor(window.innerWidth);
-          xRef.current = window.innerWidth - FINAL_RIGHT - finalSize;
-          sizeRef.current = finalSize;
-          rotationRef.current = 0;
-          setPhase("pushUp");
+          phaseRef.current = "fadeOut";
+          setPhase("fadeOut");
           setTimeout(() => {
             phaseRef.current = "settled";
             setPhase("settled");
             onSettled?.();
-          }, PUSH_UP_MS);
+          }, FADE_MS);
         }, BOUNCE_MS);
         return;
       }
@@ -95,13 +85,11 @@ function IntroAnimation({ onSettled }) {
   const dotCount = Math.max(0, Math.floor((travelled - TRAIL_GAP) / DOT_SPACING) + 1);
   const dots = Array.from({ length: dotCount }, (_, i) => START_X + SIZE / 2 + i * DOT_SPACING);
 
-  // The O travels across the vertical middle of the page, then — once it
-  // hits the end — grows and slides up to its final resting spot near the
-  // top-right corner, where it stays for good.
-  const rollingCenterY = window.innerHeight / 2;
-  const centerY = phase === "rolling" || phase === "bounce" ? rollingCenterY : TOP + sizeRef.current / 2;
-  const showDots = phase === "rolling" || phase === "bounce";
-  const currentSize = phase === "pushUp" || phase === "settled" ? sizeRef.current : SIZE;
+  // The O travels across the top of the page and fades out in place once
+  // it reaches the right edge — the dotted trail stays behind permanently
+  // as a horizontal rule, with the header appearing underneath it.
+  const centerY = ROLL_CENTER_Y;
+  const oOpacity = phase === "fadeOut" || phase === "settled" ? 0 : 1;
 
   return (
     <div
@@ -114,21 +102,20 @@ function IntroAnimation({ onSettled }) {
         zIndex: 50,
       }}
     >
-      {showDots &&
-        dots.map((dx, i) => (
-          <img
-            key={i}
-            src="/dot-small.svg"
-            alt=""
-            style={{
-              position: "absolute",
-              left: dx - DOT_SIZE / 2,
-              top: rollingCenterY + SIZE / 2 - DOT_SIZE / 2 - 5,
-              width: DOT_SIZE,
-              height: DOT_SIZE,
-            }}
-          />
-        ))}
+      {dots.map((dx, i) => (
+        <img
+          key={i}
+          src="/dot-small.svg"
+          alt=""
+          style={{
+            position: "absolute",
+            left: dx - DOT_SIZE / 2,
+            top: centerY + SIZE / 2 - DOT_SIZE / 2 - 5,
+            width: DOT_SIZE,
+            height: DOT_SIZE,
+          }}
+        />
+      ))}
 
       <img
         src="/onna-mark.png"
@@ -136,16 +123,17 @@ function IntroAnimation({ onSettled }) {
         style={{
           position: "absolute",
           left: xRef.current,
-          top: centerY - currentSize / 2,
-          width: currentSize,
-          height: currentSize,
+          top: centerY - SIZE / 2,
+          width: SIZE,
+          height: SIZE,
+          opacity: oOpacity,
           transform: `rotate(${rotationRef.current}deg) scale(${phase === "bounce" ? "0.72,1.18" : "1,1"})`,
           transformOrigin: "center",
           transition:
             phase === "bounce"
               ? `transform ${BOUNCE_MS}ms ease`
-              : phase === "pushUp"
-              ? `left ${PUSH_UP_MS}ms ease, top ${PUSH_UP_MS}ms ease, width ${PUSH_UP_MS}ms ease, height ${PUSH_UP_MS}ms ease, transform ${PUSH_UP_MS}ms ease`
+              : phase === "fadeOut"
+              ? `opacity ${FADE_MS}ms ease`
               : "none",
         }}
       />
