@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 
 const SIZE = 140; // O diameter while rolling, px — confirmed right size, don't scale this by viewport
-const FINAL_SIZE = SIZE; // settled size stays the same as rolling — it shouldn't grow further
 const FINAL_RIGHT = 70; // final right-edge margin, px
 const START_X = -SIZE;
-const SPEED = 1100; // px per second — constant roll speed (wider screens just take longer)
+const SPEED = 1500; // px per second — constant roll speed (wider screens just take longer)
+// The settled O needs to feel proportionate to the actual screen, not a
+// fixed px value that reads as tiny on a big/wide monitor. Computed once
+// from the real viewport width at the moment it settles (not continuously
+// reactive — same reasoning as the rolling-phase size staying fixed).
+const finalSizeFor = (vw) => Math.min(320, Math.max(150, vw * 0.1));
 const TOP = 110; // final resting distance from the top of the page, px
 const DOT_SPACING = 20; // px between trail dots, measured along the path
 const DOT_SIZE = 42; // trailing dot graphic
@@ -63,8 +67,9 @@ function IntroAnimation({ onSettled }) {
           // Target the final corner position/size now — the push-up
           // transition animates left/top/width/height/rotation together
           // from here to there.
-          xRef.current = window.innerWidth - FINAL_RIGHT - FINAL_SIZE;
-          sizeRef.current = FINAL_SIZE;
+          const finalSize = finalSizeFor(window.innerWidth);
+          xRef.current = window.innerWidth - FINAL_RIGHT - finalSize;
+          sizeRef.current = finalSize;
           rotationRef.current = 0;
           setPhase("pushUp");
           setTimeout(() => {
@@ -94,7 +99,7 @@ function IntroAnimation({ onSettled }) {
   // hits the end — grows and slides up to its final resting spot near the
   // top-right corner, where it stays for good.
   const rollingCenterY = window.innerHeight / 2;
-  const centerY = phase === "rolling" || phase === "bounce" ? rollingCenterY : TOP + FINAL_SIZE / 2;
+  const centerY = phase === "rolling" || phase === "bounce" ? rollingCenterY : TOP + sizeRef.current / 2;
   const showDots = phase === "rolling" || phase === "bounce";
   const currentSize = phase === "pushUp" || phase === "settled" ? sizeRef.current : SIZE;
 

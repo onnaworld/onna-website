@@ -284,30 +284,19 @@ img {
   }
 }
 
-/* Homepage nav/bio — fixed sizes per breakpoint, same approach as the
-   Information/Careers fix. These looked present-but-tiny on wide
-   monitors (nothing was actually missing/off-screen — small fixed px
-   just reads as "gone" against a lot of empty whitespace at 1280px+). */
+/* Homepage nav/bio — scale continuously with viewport width (vw) instead
+   of jumping once at a breakpoint. A fixed value, even a "big" one,
+   still reads as tiny on a very wide/large monitor; vw keeps growing
+   past any single breakpoint so it stays proportionate to the actual
+   screen instead of capping out early. */
 .home-logo {
-  width: 130px;
+  width: clamp(130px, 9vw, 260px);
 }
 
 .home-nav-link {
-  font-size: 18px;
+  font-size: clamp(16px, 1.3vw, 26px);
 }
 
 .home-bio {
-  font-size: 28px;
-}
-
-@media (min-width: 1280px) {
-  .home-logo {
-    width: 170px;
-  }
-  .home-nav-link {
-    font-size: 20px;
-  }
-  .home-bio {
-    font-size: 38px;
-  }
+  font-size: clamp(26px, 2.6vw, 56px);
 }
