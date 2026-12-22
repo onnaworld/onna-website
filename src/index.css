@@ -309,6 +309,13 @@ img {
   width: clamp(120px, 10vw, 290px);
 }
 
+/* Home-page only — the logo shares a row with Work/Information/Careers
+   there now, so it needs to be sized down to match that row instead of
+   the shared .home-logo size other routes' Nav still uses. */
+.home-logo-row2 {
+  width: clamp(90px, 7vw, 180px);
+}
+
 .home-nav-link {
   font-size: clamp(22px, 2.5vw, 50px);
 }

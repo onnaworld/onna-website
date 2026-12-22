@@ -53,12 +53,12 @@ function Home() {
     <div style={{ minHeight: "100vh", background: "#fff" }}>
       <IntroAnimation onSettled={handleSettled} />
 
-      {/* Row 1 — above the divider line: ONNA alone on the left. The
-          settled O lands here too, on the right, at the same MARGIN. */}
+      {/* Row below the dotted trail/O: ONNA sized down to sit adjacent
+          to Work/Information/Careers on the same row. */}
       <img
         src="/onna-wordmark.png"
         alt="ONNA"
-        className="home-logo"
+        className="home-logo-row2"
         style={{
           position: "fixed",
           top: LOGO_TOP,
@@ -70,9 +70,8 @@ function Home() {
         }}
       />
 
-      {/* Below the trail (which rose up with the O and lives in row 1
-          now): Work / Information / Careers, pulled in further from the
-          edge than the logo/O. */}
+      {/* Same row as the logo: Work / Information / Careers, pulled in
+          further from the edge than the logo/O. */}
       <div
         style={{
           position: "fixed",
@@ -108,7 +107,7 @@ function Home() {
         style={{
           position: "fixed",
           top: 420,
-          left: MARGIN,
+          left: LOGO_LEFT,
           right: MARGIN,
           display: "flex",
           justifyContent: "flex-start",

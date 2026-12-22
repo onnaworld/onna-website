@@ -2,10 +2,13 @@ import { useEffect, useRef, useState } from "react";
 
 const SIZE = 140; // O diameter while rolling, px — confirmed right size, don't scale this by viewport
 export const MARGIN = 80; // unified page frame margin — left/right/top/bottom everywhere
-export const LOGO_TOP = 108; // ONNA logo's own top offset — independent of the trail/O row below
+// Order, top to bottom: dotted trail + settled O (row 0) -> ONNA logo
+// and Work/Information/Careers sharing one row underneath it (row 1),
+// adjacent to each other.
+export const ROW1_TOP = 108; // top offset for the dotted trail + settled O
+export const LOGO_TOP = 208; // ONNA logo — shares a row with the headings, below the trail
 export const LOGO_LEFT = MARGIN + 24; // nudged in a touch further than the base margin
-export const ROW1_TOP = 164; // top offset for the dotted trail + settled O (sits lower than the logo)
-export const HEADINGS_TOP = 332; // top offset for the Work/Information/Careers row, below row 1
+export const HEADINGS_TOP = LOGO_TOP; // same row as the logo, adjacent to it
 export const HEADINGS_RIGHT = MARGIN + 96; // headings sit further in from the edge than the logo/O
 const SPEED = 1500; // px per second — constant roll speed (wider screens just take longer)
 const DOT_SPACING = 20; // px between trail dots, measured along the path
