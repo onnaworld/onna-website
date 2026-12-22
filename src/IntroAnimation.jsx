@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-const SIZE = 22; // O diameter, px
+const SIZE = 20; // O diameter, px
 const START_X = -SIZE;
 const SPEED = 160; // px per second
 const TOP = 20; // px from top of page
@@ -27,14 +27,17 @@ function IntroAnimation() {
   const phaseRef = useRef("rolling");
 
   useEffect(() => {
-    const endX = window.innerWidth - SIZE - EDGE_MARGIN;
-
+    // Read the current window width every frame rather than once at mount —
+    // a width captured only on mount goes stale if the window is resized
+    // (or hasn't settled to its final size yet) before the O reaches it,
+    // making the bounce happen short of — or past — the actual right edge.
     const step = (now) => {
       if (phaseRef.current !== "rolling") return;
       if (lastFrameRef.current == null) lastFrameRef.current = now;
       const dt = Math.min(now - lastFrameRef.current, MAX_DT);
       lastFrameRef.current = now;
 
+      const endX = window.innerWidth - SIZE - EDGE_MARGIN;
       const travel = (SPEED * dt) / 1000;
       let x = xRef.current + travel;
       if (x >= endX) x = endX;
