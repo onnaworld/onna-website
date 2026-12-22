@@ -1,18 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 
-const SIZE = 140; // O diameter, px
+const SIZE = 140; // O diameter while rolling, px
+const FINAL_SIZE = 190; // O diameter once it settles in the top-right corner, px
+const FINAL_RIGHT = 70; // final right-edge margin, px
 const START_X = -SIZE;
 const SPEED = 760; // px per second — constant roll speed (wider screens just take longer)
-const TOP = 36; // final resting distance from the top of the page, px
+const TOP = 110; // final resting distance from the top of the page, px (leaves room for the nav row above it)
 const DOT_SPACING = 20; // px between trail dots, measured along the path
 const DOT_SIZE = 42; // trailing dot graphic
 const TRAIL_GAP = 20; // px of clear space kept directly behind the O
 const EDGE_MARGIN = 24; // px gap kept from the right edge before bouncing
 const BOUNCE_MS = 220;
 const PUSH_UP_MS = 500;
-const WORDMARK_WIDTH = 250;
-const WORDMARK_RIGHT = 70; // shifted in from the edge a bit more than the O's bounce margin
-const WORDMARK_FADE_MS = 350;
 // Browsers throttle/pause requestAnimationFrame while a tab is backgrounded
 // (switching apps, switching browser tabs). Without a cap, the next frame's
 // `dt` can be seconds long, producing one giant jump in x with no dots
@@ -23,9 +22,11 @@ const MAX_DT = 40; // ms
 function IntroAnimation({ onSettled }) {
   const [, setTick] = useState(0);
   // rolling (across the middle) -> bounce (squash at the end) ->
-  // pushUp (slides up to the top) -> settled (ONNA revealed up top)
+  // pushUp (slides up to the top-right corner, growing as it goes) ->
+  // settled (O rests, enlarged, permanently in the corner)
   const [phase, setPhase] = useState("rolling");
   const xRef = useRef(START_X);
+  const sizeRef = useRef(SIZE);
   const rotationRef = useRef(0);
   const lastFrameRef = useRef(null);
   const rafRef = useRef(null);
@@ -58,6 +59,12 @@ function IntroAnimation({ onSettled }) {
         setPhase("bounce");
         setTimeout(() => {
           phaseRef.current = "pushUp";
+          // Target the final corner position/size now — the push-up
+          // transition animates left/top/width/height/rotation together
+          // from here to there.
+          xRef.current = window.innerWidth - FINAL_RIGHT - FINAL_SIZE;
+          sizeRef.current = FINAL_SIZE;
+          rotationRef.current = 0;
           setPhase("pushUp");
           setTimeout(() => {
             phaseRef.current = "settled";
@@ -82,10 +89,12 @@ function IntroAnimation({ onSettled }) {
   const dots = Array.from({ length: dotCount }, (_, i) => START_X + SIZE / 2 + i * DOT_SPACING);
 
   // The O travels across the vertical middle of the page, then — once it
-  // hits the end — slides up to its final resting spot near the top.
-  const centerY = phase === "rolling" || phase === "bounce" ? window.innerHeight / 2 : TOP + SIZE / 2;
+  // hits the end — grows and slides up to its final resting spot near the
+  // top-right corner, where it stays for good.
+  const rollingCenterY = window.innerHeight / 2;
+  const centerY = phase === "rolling" || phase === "bounce" ? rollingCenterY : TOP + FINAL_SIZE / 2;
   const showDots = phase === "rolling" || phase === "bounce";
-  const showO = phase !== "settled";
+  const currentSize = phase === "pushUp" || phase === "settled" ? sizeRef.current : SIZE;
 
   return (
     <div
@@ -107,49 +116,32 @@ function IntroAnimation({ onSettled }) {
             style={{
               position: "absolute",
               left: dx - DOT_SIZE / 2,
-              top: centerY + SIZE / 2 - DOT_SIZE / 2 - 5,
+              top: rollingCenterY + SIZE / 2 - DOT_SIZE / 2 - 5,
               width: DOT_SIZE,
               height: DOT_SIZE,
             }}
           />
         ))}
 
-      {showO && (
-        <img
-          src="/onna-mark.png"
-          alt=""
-          style={{
-            position: "absolute",
-            left: xRef.current,
-            top: centerY - SIZE / 2,
-            width: SIZE,
-            height: SIZE,
-            transform: `rotate(${rotationRef.current}deg) scale(${phase === "bounce" ? "0.72,1.18" : "1,1"})`,
-            transformOrigin: "center",
-            transition:
-              phase === "bounce"
-                ? `transform ${BOUNCE_MS}ms ease`
-                : phase === "pushUp"
-                ? `top ${PUSH_UP_MS}ms ease`
-                : "none",
-          }}
-        />
-      )}
-
-      {phase === "settled" && (
-        <img
-          src="/onna-wordmark.png"
-          alt="ONNA"
-          style={{
-            position: "absolute",
-            right: WORDMARK_RIGHT,
-            top: TOP + SIZE / 2,
-            width: WORDMARK_WIDTH,
-            transform: "translateY(-50%)",
-            animation: `onna-fade-in ${WORDMARK_FADE_MS}ms ease`,
-          }}
-        />
-      )}
+      <img
+        src="/onna-mark.png"
+        alt=""
+        style={{
+          position: "absolute",
+          left: xRef.current,
+          top: centerY - currentSize / 2,
+          width: currentSize,
+          height: currentSize,
+          transform: `rotate(${rotationRef.current}deg) scale(${phase === "bounce" ? "0.72,1.18" : "1,1"})`,
+          transformOrigin: "center",
+          transition:
+            phase === "bounce"
+              ? `transform ${BOUNCE_MS}ms ease`
+              : phase === "pushUp"
+              ? `left ${PUSH_UP_MS}ms ease, top ${PUSH_UP_MS}ms ease, width ${PUSH_UP_MS}ms ease, height ${PUSH_UP_MS}ms ease, transform ${PUSH_UP_MS}ms ease`
+              : "none",
+        }}
+      />
     </div>
   );
 }
