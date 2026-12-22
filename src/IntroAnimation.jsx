@@ -1,22 +1,26 @@
 import { useEffect, useRef, useState } from "react";
 
 const SIZE = 140; // O diameter while rolling, px — confirmed right size, don't scale this by viewport
-export const PAGE_PAD = 48; // unified page frame margin — left/right/top/bottom everywhere
-const ROLL_LINE_Y = 200; // the roll/trail line's vertical center, px — sits below the header row
+export const MARGIN = 64; // unified page frame margin — left/right/top/bottom everywhere
+export const ROW1_TOP = 72; // top offset for the row holding ONNA (left) and the settled O (right)
+export const DOTS_Y = 200; // the dotted roll line's vertical center — sits below row 1
+export const HEADINGS_TOP = 280; // top offset for the Work/Information/Careers row, below the dots
 const SPEED = 1500; // px per second — constant roll speed (wider screens just take longer)
+const ROLL_START_FRACTION = 0.6; // roll starts partway across the page, not dead-center
 const DOT_SPACING = 20; // px between trail dots, measured along the path
 const DOT_SIZE = 42; // trailing dot graphic
 const TRAIL_GAP = 20; // px of clear space kept directly behind the O
 const BOUNCE_MS = 220;
-const RISE_MS = 550; // bounce -> slides up to the top, rotation resets upright
+const RISE_MS = 550; // bounce -> slides up to row 1, rotation resets upright
 const MAX_DT = 40; // ms — see comment in the rolling step below
 
-// Animation order: O starts halfway across the page and rolls right
-// along a line below the header -> bounces at the (page-padding) right
-// edge -> slides straight up to the top, landing upright (no leftover
-// tilt from the roll) -> THEN the header (ONNA + nav) fades in above
-// that settled position and the dotted trail below it, then the bio,
-// then the showreel.
+// Vertical model: ONNA logo sits in row 1 (above the dotted line). The O
+// rolls along the dotted line itself — same height as the dots, not
+// above them — starting partway across the page, then at the right
+// margin it bounces and slides UP into row 1 next to where ONNA sits,
+// landing upright. The Work/Information/Careers row sits below the
+// dotted line, not in row 1. All of this (and the fade-in chain after
+// onSettled) uses the same MARGIN on every edge.
 function IntroAnimation({ onSettled }) {
   const [, setTick] = useState(0);
   const [phase, setPhase] = useState("rolling"); // rolling -> bounce -> rising -> settled
@@ -30,7 +34,7 @@ function IntroAnimation({ onSettled }) {
 
   if (startXRef.current == null) {
     const w = typeof window !== "undefined" ? window.innerWidth : 1200;
-    startXRef.current = w / 2 - SIZE / 2;
+    startXRef.current = w * ROLL_START_FRACTION - SIZE / 2;
     xRef.current = startXRef.current;
   }
 
@@ -41,7 +45,7 @@ function IntroAnimation({ onSettled }) {
       const dt = Math.min(now - lastFrameRef.current, MAX_DT);
       lastFrameRef.current = now;
 
-      const endX = window.innerWidth - PAGE_PAD - SIZE;
+      const endX = window.innerWidth - MARGIN - SIZE;
       const travel = (SPEED * dt) / 1000;
       let x = xRef.current + travel;
       if (x >= endX) x = endX;
@@ -79,7 +83,7 @@ function IntroAnimation({ onSettled }) {
   const dots = Array.from({ length: dotCount }, (_, i) => startXRef.current + SIZE / 2 + i * DOT_SPACING);
 
   const risenOrSettled = phase === "rising" || phase === "settled";
-  const top = risenOrSettled ? PAGE_PAD : ROLL_LINE_Y - SIZE / 2;
+  const top = risenOrSettled ? ROW1_TOP : DOTS_Y - SIZE / 2;
   const rotation = risenOrSettled ? 0 : rotationRef.current;
   const scale = phase === "bounce" ? "0.72,1.18" : "1,1";
 
@@ -102,7 +106,7 @@ function IntroAnimation({ onSettled }) {
           style={{
             position: "absolute",
             left: dx - DOT_SIZE / 2,
-            top: ROLL_LINE_Y + SIZE / 2 - DOT_SIZE / 2 - 5,
+            top: DOTS_Y - DOT_SIZE / 2,
             width: DOT_SIZE,
             height: DOT_SIZE,
           }}

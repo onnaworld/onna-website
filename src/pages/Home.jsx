@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import IntroAnimation, { PAGE_PAD } from "../IntroAnimation";
+import IntroAnimation, { MARGIN, ROW1_TOP, HEADINGS_TOP } from "../IntroAnimation";
 import { FONT } from "../font";
 
 const BIO = `ONNA is a creative production company based in New York and Dubai. Working across fashion, luxury, hospitality, and culture, the studio produces campaigns, films, photography, and branded content designed to translate across international markets.`;
@@ -31,20 +31,32 @@ function Home() {
     <div style={{ minHeight: "100vh", background: "#fff" }}>
       <IntroAnimation onSettled={handleSettled} />
 
-      {/* Sits at the same PAGE_PAD top/right the settled O lands on, so
-          "Careers" and the O share the same right margin, and this row
-          renders above the dotted roll line instead of underneath it. */}
-      <nav
+      {/* Row 1 — above the dotted line: ONNA alone on the left. The
+          settled O lands here too, on the right, at the same MARGIN. */}
+      <img
+        src="/onna-wordmark.png"
+        alt="ONNA"
+        className="home-logo"
         style={{
           position: "fixed",
-          top: PAGE_PAD,
-          left: 0,
-          right: 0,
+          top: ROW1_TOP,
+          left: MARGIN,
+          opacity: showNav ? 1 : 0,
+          transform: showNav ? "translateY(0)" : "translateY(-10px)",
+          transition: "opacity 450ms ease, transform 450ms ease",
+          zIndex: 40,
+        }}
+      />
+
+      {/* Below the dotted line: Work / Information / Careers, right-aligned
+          to the same MARGIN the logo uses on the left. */}
+      <div
+        style={{
+          position: "fixed",
+          top: HEADINGS_TOP,
+          right: MARGIN,
           display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: 48,
-          padding: `0 ${PAGE_PAD}px`,
+          gap: 36,
           fontFamily: FONT,
           opacity: showNav ? 1 : 0,
           transform: showNav ? "translateY(0)" : "translateY(-10px)",
@@ -52,34 +64,31 @@ function Home() {
           zIndex: 40,
         }}
       >
-        <img src="/onna-wordmark.png" alt="ONNA" className="home-logo" style={{ flexShrink: 0 }} />
-        <div style={{ display: "flex", gap: 36, flexShrink: 0 }}>
-          {NAV_LINKS.map(({ label, to }) => (
-            <Link
-              key={label}
-              to={to}
-              className="home-nav-link"
-              style={{
-                letterSpacing: "0.04em",
-                color: "#111",
-                textDecoration: "none",
-                whiteSpace: "nowrap",
-              }}
-            >
-              {label}
-            </Link>
-          ))}
-        </div>
-      </nav>
+        {NAV_LINKS.map(({ label, to }) => (
+          <Link
+            key={label}
+            to={to}
+            className="home-nav-link"
+            style={{
+              letterSpacing: "0.04em",
+              color: "#111",
+              textDecoration: "none",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {label}
+          </Link>
+        ))}
+      </div>
 
       <p
         className="home-bio"
         style={{
           position: "fixed",
-          top: 300,
-          left: PAGE_PAD,
-          width: 1400,
-          maxWidth: `calc(100vw - ${PAGE_PAD * 2}px)`,
+          top: 420,
+          left: MARGIN,
+          width: "100%",
+          maxWidth: `calc(100vw - ${MARGIN * 2}px)`,
           margin: 0,
           fontFamily: FONT,
           lineHeight: 1.35,
@@ -94,10 +103,10 @@ function Home() {
 
       <div
         style={{
-          paddingTop: "clamp(920px, 66vw, 1080px)",
-          paddingBottom: PAGE_PAD,
-          paddingLeft: `clamp(20px, 4vw, ${PAGE_PAD}px)`,
-          paddingRight: `clamp(20px, 4vw, ${PAGE_PAD}px)`,
+          paddingTop: "clamp(1040px, 70vw, 1200px)",
+          paddingBottom: MARGIN,
+          paddingLeft: `clamp(20px, 4vw, ${MARGIN}px)`,
+          paddingRight: `clamp(20px, 4vw, ${MARGIN}px)`,
           opacity: showShowreel ? 1 : 0,
           transform: showShowreel ? "translateY(0)" : "translateY(24px)",
           transition: "opacity 600ms ease, transform 600ms ease",
@@ -130,8 +139,8 @@ function Home() {
         className="home-nav-link"
         style={{
           position: "fixed",
-          bottom: PAGE_PAD,
-          left: PAGE_PAD,
+          bottom: MARGIN,
+          left: MARGIN,
           fontFamily: FONT,
           color: "#111",
           opacity: showNav ? 1 : 0,
@@ -148,8 +157,8 @@ function Home() {
         className="home-nav-link"
         style={{
           position: "fixed",
-          bottom: PAGE_PAD,
-          right: PAGE_PAD,
+          bottom: MARGIN,
+          right: MARGIN,
           fontFamily: FONT,
           color: "#111",
           textDecoration: "none",
