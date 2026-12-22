@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { FONT } from "../font";
 
 // Experimental alternative to Home.jsx, kept at /home-test for
 // comparison rather than replacing the live homepage. Same rolling O
 // as the real site (off the left edge, across the vertical middle,
-// trailing dots) but instead of bouncing and settling into a header,
-// it bounces then rolls straight up and off the top of the page,
-// revealing a full-bleed looping showreel with the bio overlaid in
-// white on top.
+// trailing dots) over a slightly off-white background. At the right
+// margin it bounces, then rises and stays parked in the top-right
+// corner (no fade-out) while the trail rises with it. Once settled, a
+// full-bleed looping showreel reveals behind everything, with
+// Work/Information/Careers under the O, the bio centered over the
+// video, and the usual footer at the bottom.
 
 const SIZE = 140;
 const MARGIN = 80;
@@ -16,7 +19,8 @@ const DOT_SPACING = 20;
 const DOT_SIZE = 42;
 const TRAIL_GAP = 70;
 const BOUNCE_MS = 220;
-const EXIT_MS = 650; // bounce -> rolls up and off the top
+const RISE_MS = 550; // bounce -> rises to the corner, upright
+const HEADINGS_TOP = MARGIN + SIZE + 56;
 const MAX_DT = 40;
 
 const BIO = (
@@ -27,9 +31,15 @@ const BIO = (
   </>
 );
 
-function RollExitIntro({ onExited }) {
+const NAV_LINKS = [
+  { label: "Work", to: "/work" },
+  { label: "Information", to: "/information" },
+  { label: "Careers", to: "/careers" },
+];
+
+function RollSettleIntro({ onSettled }) {
   const [, setTick] = useState(0);
-  const [phase, setPhase] = useState("rolling"); // rolling -> bounce -> exiting -> gone
+  const [phase, setPhase] = useState("rolling"); // rolling -> bounce -> rising -> settled
 
   const startRef = useRef(null);
   const xRef = useRef(0);
@@ -66,13 +76,13 @@ function RollExitIntro({ onExited }) {
         phaseRef.current = "bounce";
         setPhase("bounce");
         setTimeout(() => {
-          phaseRef.current = "exiting";
-          setPhase("exiting");
+          phaseRef.current = "rising";
+          setPhase("rising");
           setTimeout(() => {
-            phaseRef.current = "gone";
-            setPhase("gone");
-            onExited?.();
-          }, EXIT_MS);
+            phaseRef.current = "settled";
+            setPhase("settled");
+            onSettled?.();
+          }, RISE_MS);
         }, BOUNCE_MS);
         return;
       }
@@ -83,16 +93,16 @@ function RollExitIntro({ onExited }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  if (phase === "gone") return null;
-
-  const exiting = phase === "exiting";
-  const top = exiting ? -SIZE * 2 : startRef.current.y - SIZE / 2;
-  const opacity = exiting ? 0 : 1;
+  const risenOrSettled = phase === "rising" || phase === "settled";
+  const top = risenOrSettled ? MARGIN : startRef.current.y - SIZE / 2;
+  const dotTop = risenOrSettled ? MARGIN + SIZE / 2 - DOT_SIZE / 2 : startRef.current.y - DOT_SIZE / 2;
+  const rotation = risenOrSettled ? 0 : rotationRef.current;
   const scale = phase === "bounce" ? "0.72,1.18" : "1,1";
+  const riseTransition = `top ${RISE_MS}ms cubic-bezier(.3,.7,.2,1)`;
 
   const frontX = xRef.current + SIZE / 2;
   const travelled = frontX - (startRef.current.x + SIZE / 2);
-  const dotCount = exiting ? 0 : Math.max(0, Math.floor((travelled - TRAIL_GAP) / DOT_SPACING) + 1);
+  const dotCount = Math.max(0, Math.floor((travelled - TRAIL_GAP) / DOT_SPACING) + 1);
   const dots = Array.from({ length: dotCount }, (_, i) => startRef.current.x + SIZE / 2 + i * DOT_SPACING);
 
   return (
@@ -108,11 +118,10 @@ function RollExitIntro({ onExited }) {
           style={{
             position: "absolute",
             left: dx - DOT_SIZE / 2,
-            top: startRef.current.y - DOT_SIZE / 2,
+            top: dotTop,
             width: DOT_SIZE,
             height: DOT_SIZE,
-            opacity,
-            transition: exiting ? `opacity ${EXIT_MS}ms ease` : "none",
+            transition: phase === "rising" ? riseTransition : "none",
           }}
         />
       ))}
@@ -126,14 +135,13 @@ function RollExitIntro({ onExited }) {
           top,
           width: SIZE,
           height: SIZE,
-          opacity,
-          transform: `rotate(${rotationRef.current}deg) scale(${scale})`,
+          transform: `rotate(${rotation}deg) scale(${scale})`,
           transformOrigin: "center",
           transition:
             phase === "bounce"
               ? `transform ${BOUNCE_MS}ms ease`
-              : exiting
-              ? `top ${EXIT_MS}ms cubic-bezier(.4,0,1,1), opacity ${EXIT_MS}ms ease`
+              : phase === "rising"
+              ? `${riseTransition}, transform ${RISE_MS}ms cubic-bezier(.3,.7,.2,1)`
               : "none",
         }}
       />
@@ -146,10 +154,10 @@ function HomeTest() {
 
   return (
     <div style={{ minHeight: "100vh", background: "#FAF9F6" }}>
-      <RollExitIntro onExited={() => setRevealed(true)} />
+      <RollSettleIntro onSettled={() => setRevealed(true)} />
 
       {revealed && (
-        <div style={{ position: "fixed", inset: 0, zIndex: 10 }}>
+        <div style={{ position: "fixed", inset: 0, zIndex: 10, opacity: 0, animation: "homeTestIn 600ms ease forwards" }}>
           <video
             src="/onna-showreel.mp4"
             autoPlay
@@ -164,35 +172,76 @@ function HomeTest() {
             style={{
               position: "absolute",
               inset: 0,
-              background: "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 40%)",
+              background: "linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.1) 30%, rgba(0,0,0,0.1) 70%, rgba(0,0,0,0.4) 100%)",
               pointerEvents: "none",
             }}
           />
+
+          <div
+            style={{
+              position: "absolute",
+              top: HEADINGS_TOP,
+              right: MARGIN,
+              display: "flex",
+              gap: 36,
+              fontFamily: FONT,
+              zIndex: 40,
+            }}
+          >
+            {NAV_LINKS.map(({ label, to }) => (
+              <Link
+                key={label}
+                to={to}
+                className="home-nav-link home-hover-link"
+                style={{ letterSpacing: "0.04em", color: "#fff", textDecoration: "none", whiteSpace: "nowrap" }}
+              >
+                {label}
+              </Link>
+            ))}
+          </div>
 
           <p
             className="home-bio"
             style={{
               position: "absolute",
-              top: MARGIN,
-              left: MARGIN,
-              right: MARGIN,
+              top: "50%",
+              left: "50%",
+              transform: "translate(-50%, -50%)",
+              width: "100%",
+              maxWidth: 920,
               margin: 0,
+              padding: `0 ${MARGIN}px`,
+              textAlign: "center",
               fontFamily: FONT,
               lineHeight: 1.35,
               color: "#fff",
-              opacity: 0,
-              animation: "homeTestBioIn 600ms ease 150ms forwards",
             }}
           >
             {BIO}
           </p>
+
+          <div
+            className="home-nav-link"
+            style={{ position: "absolute", bottom: MARGIN, left: MARGIN, fontFamily: FONT, color: "#fff" }}
+          >
+            <span style={{ fontFamily: "\"Helvetica Neue\", Helvetica, Arial, sans-serif" }}>&copy;</span> 2027 ONNA.
+            All rights reserved
+          </div>
+
+          <Link
+            to="/privacy"
+            className="home-nav-link home-link"
+            style={{ position: "absolute", bottom: MARGIN, right: MARGIN, fontFamily: FONT, color: "#fff" }}
+          >
+            Privacy Policy
+          </Link>
         </div>
       )}
 
       <style>{`
-        @keyframes homeTestBioIn {
-          from { opacity: 0; transform: translateY(16px); }
-          to { opacity: 1; transform: translateY(0); }
+        @keyframes homeTestIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
         }
       `}</style>
     </div>
