@@ -3,7 +3,6 @@ import { FONT } from "../font";
 
 const NAV_LINKS = [
   { label: "Work", to: "/work" },
-  { label: "Projects", to: "/projects" },
   { label: "Information", to: "/information" },
   { label: "Careers", to: "/careers" },
 ];
@@ -28,15 +27,18 @@ function Nav() {
       }}
     >
       <Link to="/">
-        <img src="/onna-wordmark.png" alt="ONNA" style={{ width: "clamp(90px, 8vw, 140px)" }} />
+        {/* Same fixed-size classes as Home's nav — a mismatched clamp()
+            here vs. fixed px there is what made type visibly shrink when
+            navigating from "/" into any other route. */}
+        <img src="/onna-wordmark.png" alt="ONNA" className="home-logo" />
       </Link>
-      <div style={{ display: "flex", gap: "clamp(20px, 2vw, 32px)" }}>
+      <div style={{ display: "flex", gap: 36 }}>
         {NAV_LINKS.map(({ label, to }) => (
           <Link
             key={label}
             to={to}
+            className="home-nav-link"
             style={{
-              fontSize: "clamp(0.75rem, 0.85vw, 0.875rem)",
               letterSpacing: "0.04em",
               color: pathname === to ? "#A3A3A3" : "#111",
               textDecoration: "none",

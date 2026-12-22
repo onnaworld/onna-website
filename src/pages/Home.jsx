@@ -7,7 +7,6 @@ const BIO = `ONNA is an independent creative production company based in New Yor
 
 const NAV_LINKS = [
   { label: "Work", to: "/work" },
-  { label: "Projects", to: "/projects" },
   { label: "Information", to: "/information" },
   { label: "Careers", to: "/careers" },
 ];
