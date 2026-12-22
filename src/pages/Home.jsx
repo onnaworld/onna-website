@@ -43,14 +43,14 @@ function Home() {
           zIndex: 40,
         }}
       >
-        <img src="/onna-wordmark.png" alt="ONNA" style={{ width: 130 }} />
-        <div style={{ display: "flex", gap: 36 }}>
+        <img src="/onna-wordmark.png" alt="ONNA" className="home-logo" style={{ flexShrink: 0 }} />
+        <div style={{ display: "flex", gap: 36, flexShrink: 0 }}>
           {NAV_LINKS.map(({ label, to }) => (
             <Link
               key={label}
               to={to}
+              className="home-nav-link"
               style={{
-                fontSize: 18,
                 letterSpacing: "0.04em",
                 color: "#111",
                 textDecoration: "none",
@@ -64,6 +64,7 @@ function Home() {
       </nav>
 
       <p
+        className="home-bio"
         style={{
           position: "fixed",
           top: 120,
@@ -72,7 +73,6 @@ function Home() {
           maxWidth: "calc(100vw - 112px)",
           margin: 0,
           fontFamily: FONT,
-          fontSize: 34,
           lineHeight: 1.35,
           color: "#111",
           opacity: showBio ? 1 : 0,

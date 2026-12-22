@@ -283,3 +283,31 @@ img {
     font-size: 15px;
   }
 }
+
+/* Homepage nav/bio — fixed sizes per breakpoint, same approach as the
+   Information/Careers fix. These looked present-but-tiny on wide
+   monitors (nothing was actually missing/off-screen — small fixed px
+   just reads as "gone" against a lot of empty whitespace at 1280px+). */
+.home-logo {
+  width: 130px;
+}
+
+.home-nav-link {
+  font-size: 18px;
+}
+
+.home-bio {
+  font-size: 28px;
+}
+
+@media (min-width: 1280px) {
+  .home-logo {
+    width: 170px;
+  }
+  .home-nav-link {
+    font-size: 20px;
+  }
+  .home-bio {
+    font-size: 38px;
+  }
+}
