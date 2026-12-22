@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import IntroAnimation, { MARGIN, ROW1_TOP, HEADINGS_TOP, HEADINGS_RIGHT } from "../IntroAnimation";
+import IntroAnimation, { MARGIN, LOGO_TOP, LOGO_LEFT, HEADINGS_TOP, HEADINGS_RIGHT } from "../IntroAnimation";
 import { FONT } from "../font";
 
 // Unica77 is missing a proper glyph for ":" (renders as a stray dot),
@@ -61,8 +61,8 @@ function Home() {
         className="home-logo"
         style={{
           position: "fixed",
-          top: ROW1_TOP,
-          left: MARGIN,
+          top: LOGO_TOP,
+          left: LOGO_LEFT,
           opacity: showNav ? 1 : 0,
           transform: showNav ? "translateY(0)" : "translateY(-10px)",
           transition: "opacity 450ms ease, transform 450ms ease",
