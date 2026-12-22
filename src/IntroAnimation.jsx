@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-const SIZE = 26; // O diameter, px
+const SIZE = 44; // O diameter, px
 const START_X = -SIZE;
 // The roll covers the full width of the browser window in a FIXED total
 // duration, rather than at a fixed px/s speed — a constant speed takes
@@ -8,10 +8,10 @@ const START_X = -SIZE;
 // took over 15s), which read as "it doesn't reach the end" to anyone who
 // didn't wait that long. A fixed duration means it always finishes at the
 // same pace no matter how wide the window is.
-const ROLL_MS = 4500;
-const TOP = 20; // px from top of page
-const DOT_SPACING = 8; // px between trail dots, measured along the path
-const DOT_SIZE = 11; // trailing dot graphic
+const ROLL_MS = 8000;
+const TOP = 30; // px from top of page
+const DOT_SPACING = 10; // px between trail dots, measured along the path
+const DOT_SIZE = 16; // trailing dot graphic
 const TRAIL_GAP = 14; // px of clear space kept directly behind the O
 const EDGE_MARGIN = 24; // px gap kept from the right edge before bouncing
 const BOUNCE_MS = 220;
