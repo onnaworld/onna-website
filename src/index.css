@@ -314,5 +314,5 @@ img {
 }
 
 .home-bio {
-  font-size: clamp(32px, 4.2vw, 84px);
+  font-size: clamp(20px, 2.1vw, 38px);
 }

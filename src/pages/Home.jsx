@@ -17,12 +17,6 @@ function Home() {
   const [showreelOpen, setShowreelOpen] = useState(false);
 
   useEffect(() => {
-    if (!showBio) return;
-    const t = setTimeout(() => setShowNav(true), 500);
-    return () => clearTimeout(t);
-  }, [showBio]);
-
-  useEffect(() => {
     if (!showreelOpen) return;
     const onKey = (e) => {
       if (e.key === "Escape") setShowreelOpen(false);
@@ -33,12 +27,12 @@ function Home() {
 
   return (
     <div style={{ minHeight: "100vh", background: "#fff" }}>
-      <IntroAnimation onSettled={() => setShowBio(true)} />
+      <IntroAnimation onHeaderReveal={() => setShowNav(true)} onBioReveal={() => setShowBio(true)} />
 
       <nav
         style={{
           position: "fixed",
-          top: 188,
+          top: 226,
           left: 0,
           right: 0,
           display: "flex",
@@ -76,9 +70,9 @@ function Home() {
         className="home-bio"
         style={{
           position: "fixed",
-          top: 280,
+          top: 328,
           left: 56,
-          width: 1120,
+          width: 1400,
           maxWidth: "calc(100vw - 112px)",
           margin: 0,
           fontFamily: FONT,
@@ -94,7 +88,7 @@ function Home() {
 
       <div
         style={{
-          paddingTop: "clamp(560px, 48vw, 700px)",
+          paddingTop: "clamp(680px, 54vw, 820px)",
           paddingBottom: 140,
           paddingLeft: "clamp(20px, 4vw, 48px)",
           paddingRight: "clamp(20px, 4vw, 48px)",
@@ -107,7 +101,7 @@ function Home() {
           onClick={() => setShowreelOpen(true)}
           style={{
             width: "100%",
-            maxWidth: 960,
+            maxWidth: 1240,
             aspectRatio: "16 / 9",
             margin: "0 auto",
             background: "#f5f5f5",
