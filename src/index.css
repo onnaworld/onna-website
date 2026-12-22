@@ -97,3 +97,74 @@ img {
 .email-link:hover {
   background-size: 100% 1px;
 }
+
+.role-row {
+  cursor: pointer;
+}
+
+.role-row-head {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.9fr) minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr);
+  column-gap: 24px;
+  align-items: center;
+  padding: 24px 0;
+}
+
+@media (max-width: 1023px) {
+  .role-row-head {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 6px;
+  }
+}
+
+@media (max-width: 767px) {
+  .role-row-head {
+    grid-template-columns: 1fr;
+  }
+}
+
+.role-title {
+  color: #111111;
+  transition: color 200ms ease;
+}
+
+.role-row:hover .role-title {
+  color: #111111;
+}
+
+.role-action {
+  color: #a3a3a3;
+  transition: color 200ms ease, transform 200ms ease;
+  display: inline-block;
+}
+
+.role-row:hover .role-action {
+  color: #111111;
+  transform: translateX(4px);
+}
+
+.role-expand {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 250ms ease;
+}
+
+.role-expand.open {
+  grid-template-rows: 1fr;
+}
+
+.role-expand > div {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.role-expand-inner {
+  opacity: 0;
+  transition: opacity 200ms ease;
+  padding-bottom: 32px;
+}
+
+.role-expand.open .role-expand-inner {
+  opacity: 1;
+  transition: opacity 250ms ease 80ms;
+}
