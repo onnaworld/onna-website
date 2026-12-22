@@ -97,7 +97,7 @@ function Home() {
           zIndex: 40,
         }}
       >
-        <span style={{ fontFamily: "\"Helvetica Neue\", Helvetica, Arial, sans-serif" }}>&copy;</span> 2026 Onna. All rights reserved.
+        <span style={{ fontFamily: "\"Helvetica Neue\", Helvetica, Arial, sans-serif" }}>&copy;</span> 2027 ONNA. All rights reserved
       </div>
 
       <Link
