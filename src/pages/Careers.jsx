@@ -53,9 +53,6 @@ const ROLES = [
   },
 ];
 
-const LABEL = { fontSize: "clamp(0.75rem, 0.8vw, 0.8125rem)", color: "#a3a3a3", letterSpacing: "-0.02em" };
-const MICRO_HEADING = { fontSize: "clamp(0.75rem, 0.8vw, 0.8125rem)", color: "#a3a3a3", letterSpacing: "0.02em", textTransform: "uppercase" };
-const BODY = { fontSize: "clamp(0.9375rem, 1.05vw, 1.125rem)", lineHeight: 1.55, color: "#333" };
 const DIVIDER = { borderTop: "1px solid #eaeaea" };
 
 function mailto(subject) {
@@ -66,10 +63,10 @@ function RoleRow({ role, isOpen, onToggle }) {
   return (
     <div className="role-row" style={DIVIDER} onClick={onToggle}>
       <div className="role-row-head">
-        <div className="role-title" style={{ fontSize: "clamp(0.9375rem, 1.05vw, 1.125rem)" }}>{role.title}</div>
-        <div style={{ fontSize: "clamp(0.875rem, 0.95vw, 0.9375rem)", color: "#737373" }}>{role.location}</div>
-        <div style={{ fontSize: "clamp(0.875rem, 0.95vw, 0.9375rem)", color: "#737373" }}>{role.type}</div>
-        <div className="role-action" style={{ fontSize: "clamp(0.875rem, 0.95vw, 0.9375rem)" }}>
+        <div className="role-title">{role.title}</div>
+        <div className="role-meta">{role.location}</div>
+        <div className="role-meta">{role.type}</div>
+        <div className="role-action">
           {isOpen ? "Close –" : "View Role +"}
         </div>
       </div>
@@ -116,15 +113,15 @@ function Careers() {
   const [openIndex, setOpenIndex] = useState(null);
 
   return (
-    <div style={{ minHeight: "100vh", background: "#fff", fontFamily: FONT, letterSpacing: "-0.02em" }}>
+    <div style={{ minHeight: "100vh", background: "#fff", fontFamily: FONT }}>
       <Nav />
 
       <div className="page-container" style={{ paddingTop: 140, paddingBottom: 120 }}>
         {/* Row 1 — Intro */}
         <div className="info-grid">
-          <div style={LABEL}>Careers</div>
+          <div className="info-label">Careers</div>
           <div>
-            <p style={{ ...BODY, maxWidth: "34rem", margin: 0 }}>
+            <p className="info-about" style={{ fontWeight: 400 }}>
               We are constantly seeking high-level creative and technical talent who operate at the intersection of
               precision and cinematic storytelling. Whether you are based in New York, Dubai, or globally, we look for
               individuals who prioritize the integrity of the process as much as the quality of the outcome.
@@ -136,13 +133,13 @@ function Careers() {
 
         {/* Row 2 — Open Roles */}
         <div className="info-grid" style={{ marginTop: 32 }}>
-          <div style={LABEL}>Open Roles</div>
+          <div className="info-label">Open Roles</div>
           <div>
             <div className="role-row-head" style={{ padding: "0 0 16px" }}>
-              <div style={MICRO_HEADING}>Role</div>
-              <div style={MICRO_HEADING}>Location</div>
-              <div style={MICRO_HEADING}>Type</div>
-              <div style={MICRO_HEADING}>Action</div>
+              <div className="info-micro">Role</div>
+              <div className="info-micro">Location</div>
+              <div className="info-micro">Type</div>
+              <div className="info-micro">Action</div>
             </div>
             {ROLES.map((role, i) => (
               <RoleRow
@@ -159,16 +156,16 @@ function Careers() {
 
         {/* Row 3 — Roster */}
         <div className="info-grid" style={{ marginTop: 32 }}>
-          <div style={LABEL}>Roster</div>
+          <div className="info-label">Roster</div>
           <div>
-            <p style={{ maxWidth: 520, margin: "0 0 20px", fontSize: "clamp(0.875rem, 0.95vw, 1rem)", color: "#737373", lineHeight: 1.6 }}>
+            <p className="info-body-muted" style={{ maxWidth: 520, margin: "0 0 20px" }}>
               We are always expanding our global roster of line producers, production coordinators, art buyers,
               casting directors, and crew across New York, Dubai, and international shoot locations.
             </p>
-            <p style={{ margin: "0 0 4px", fontSize: "clamp(0.875rem, 0.95vw, 1rem)", color: "#737373" }}>
+            <p className="info-body-muted" style={{ margin: "0 0 4px" }}>
               Please send your CV, portfolio &amp; day rate to:
             </p>
-            <a href={mailto("Roster Submission — [Role / City]")} className="email-link" style={{ fontSize: "clamp(0.9375rem, 1.05vw, 1.125rem)" }}>
+            <a href={mailto("Roster Submission — [Role / City]")} className="email-link">
               {CONTACT_EMAIL}
             </a>
           </div>

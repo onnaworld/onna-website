@@ -29,15 +29,12 @@ const PILLARS = [
 ];
 
 const CLIENTS = [
-  ["3 Magazine", "Aman", "Amansamar", "Bvlgari", "Charlotte Tilbury"],
-  ["Cipriani", "Columbia", "Esquire", "Guess", "Harvey Nichols"],
-  ["Hourglass", "JA Resort", "Janu", "Jumeirah", "Mastercard"],
-  ["Nike", "One&Only", "Oysho", "Porter", "Vogue Arabia"],
+  ["3 Magazine", "Aman", "Bvlgari", "Cipriani"],
+  ["Columbia", "Harvey Nichols", "JA Resort", "Janu"],
+  ["Jumeirah", "Mastercard", "Nike", "NOE"],
+  ["One&Only", "Oysho", "Vogue Arabia"],
 ];
 
-const LABEL = { fontSize: "clamp(0.75rem, 0.8vw, 0.8125rem)", color: "#a3a3a3", letterSpacing: "-0.02em" };
-const MICRO_HEADING = { fontSize: "clamp(0.75rem, 0.8vw, 0.8125rem)", color: "#a3a3a3", letterSpacing: "0.02em", textTransform: "uppercase", marginBottom: 12 };
-const BODY = { fontSize: "clamp(0.9375rem, 1.05vw, 1.125rem)", lineHeight: 1.55, color: "#111" };
 const DIVIDER = { borderTop: "1px solid #eaeaea", margin: "56px 0" };
 
 function useClock(timeZone) {
@@ -51,7 +48,7 @@ function useClock(timeZone) {
 
 function formatTime(timeZone) {
   try {
-    return new Intl.DateTimeFormat("en-US", { timeZone, hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
+    return new Intl.DateTimeFormat("en-US", { timeZone, hour: "numeric", minute: "2-digit", hour12: true }).format(new Date());
   } catch {
     return "";
   }
@@ -62,20 +59,16 @@ function Information() {
   const dubai = useClock("Asia/Dubai");
 
   return (
-    <div style={{ minHeight: "100vh", background: "#fff", fontFamily: FONT, letterSpacing: "-0.02em" }}>
+    <div style={{ minHeight: "100vh", background: "#fff", fontFamily: FONT }}>
       <Nav />
 
       <div className="page-container" style={{ paddingTop: 140, paddingBottom: 120 }}>
         {/* Row 1 — About */}
         <div className="info-grid">
-          <div style={LABEL}>About</div>
+          <div className="info-label">About</div>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 24 }}>
-            <p style={{ ...BODY, maxWidth: 680, margin: 0 }}>{BIO}</p>
-            <img
-              src="/onna-mark.png"
-              alt=""
-              style={{ width: "clamp(56px, 6vw, 80px)", flexShrink: 0 }}
-            />
+            <p className="info-about">{BIO}</p>
+            <img src="/onna-mark.png" alt="" className="info-o-mark" style={{ flexShrink: 0 }} />
           </div>
         </div>
 
@@ -83,12 +76,12 @@ function Information() {
 
         {/* Row 2 — Pillars */}
         <div className="info-grid">
-          <div style={LABEL}>Pillars</div>
+          <div className="info-label">Pillars</div>
           <div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", columnGap: 24, marginBottom: 20 }}>
-              <div style={MICRO_HEADING}>Offers</div>
-              <div style={MICRO_HEADING}>Description</div>
-              <div style={MICRO_HEADING}>Services</div>
+              <div className="info-micro">Offers</div>
+              <div className="info-micro">Description</div>
+              <div className="info-micro">Services</div>
             </div>
             <div className="pillars">
               {PILLARS.map((p) => (
@@ -103,9 +96,9 @@ function Information() {
                     borderTop: "1px solid #eaeaea",
                   }}
                 >
-                  <div style={{ fontSize: "clamp(0.9375rem, 1.05vw, 1.125rem)" }}>{p.offer}</div>
-                  <div style={{ fontSize: "clamp(0.875rem, 0.95vw, 0.9375rem)", color: "#737373", paddingRight: 24 }}>{p.description}</div>
-                  <div style={{ fontSize: "clamp(0.875rem, 0.95vw, 0.9375rem)", lineHeight: 1.8 }}>
+                  <div className="info-heading">{p.offer}</div>
+                  <div className="info-body-muted" style={{ paddingRight: 24 }}>{p.description}</div>
+                  <div className="info-body" style={{ lineHeight: 1.8 }}>
                     {p.services.map((s) => (
                       <div key={s}>{s}</div>
                     ))}
@@ -120,12 +113,12 @@ function Information() {
 
         {/* Row 3 — Clients */}
         <div className="info-grid">
-          <div style={LABEL}>Clients</div>
+          <div className="info-label">Clients</div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", columnGap: 24, rowGap: 12 }}>
             {CLIENTS.map((col, i) => (
               <div key={i}>
                 {col.map((name) => (
-                  <div key={name} className="client-name" style={{ fontSize: "clamp(0.9375rem, 1.05vw, 1.0625rem)", lineHeight: 2 }}>
+                  <div key={name} className="client-name" style={{ lineHeight: 2 }}>
                     {name}
                   </div>
                 ))}
@@ -138,19 +131,27 @@ function Information() {
 
         {/* Row 4 — Contact */}
         <div className="info-grid">
-          <div style={LABEL}>Contact</div>
+          <div className="info-label">Contact</div>
           <div>
-            <p style={{ margin: "0 0 8px", fontSize: "clamp(0.875rem, 0.95vw, 1rem)", color: "#737373" }}>
+            <p className="info-body-muted" style={{ margin: "0 0 8px" }}>
               For general inquiries and commissions, please email:
             </p>
-            <a href="mailto:hello@onnaproduction.com" className="email-link" style={{ fontSize: "clamp(0.9375rem, 1.05vw, 1.125rem)" }}>
+            <a href="mailto:hello@onnaproduction.com" className="email-link">
               hello@onnaproduction.com
             </a>
-            <p style={{ margin: "20px 0 0", fontSize: "clamp(0.75rem, 0.8vw, 0.8125rem)", color: "#a3a3a3" }}>
-              New York &middot; Dubai
-              <br />
-              NYC {nyc} &middot; DXB {dubai}
-            </p>
+
+            <div className="contact-studios">
+              <div>
+                <div style={{ fontWeight: 600, color: "#111111", fontSize: 16, marginBottom: 2 }}>New York</div>
+                <div className="info-label">Brooklyn</div>
+                <div className="info-label">NYC {nyc}</div>
+              </div>
+              <div>
+                <div style={{ fontWeight: 600, color: "#111111", fontSize: 16, marginBottom: 2 }}>Dubai</div>
+                <div className="info-label">Business Bay</div>
+                <div className="info-label">DXB {dubai}</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
