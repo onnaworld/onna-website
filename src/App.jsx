@@ -30,7 +30,7 @@ function App() {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          padding: "28px 48px",
+          padding: "clamp(18px, 2.2vw, 44px) clamp(24px, 3vw, 64px)",
           fontFamily: FONT,
           opacity: showNav ? 1 : 0,
           transform: showNav ? "translateY(0)" : "translateY(-10px)",
@@ -38,16 +38,17 @@ function App() {
           zIndex: 40,
         }}
       >
-        <img src="/onna-wordmark.png" alt="ONNA" style={{ width: 90 }} />
-        <div style={{ display: "flex", gap: 36 }}>
+        <img src="/onna-wordmark.png" alt="ONNA" style={{ width: "clamp(80px, 7vw, 170px)" }} />
+        <div style={{ display: "flex", gap: "clamp(20px, 2.6vw, 48px)" }}>
           {NAV_LINKS.map((label) => (
             <span
               key={label}
               style={{
-                fontSize: 14,
+                fontSize: "clamp(13px, 1.1vw, 22px)",
                 letterSpacing: "0.04em",
                 color: "#111",
                 cursor: "pointer",
+                whiteSpace: "nowrap",
               }}
             >
               {label}
@@ -59,12 +60,13 @@ function App() {
       <p
         style={{
           position: "fixed",
-          top: 110,
-          left: 48,
-          width: "min(620px, calc(100vw - 96px))",
+          top: "clamp(90px, 9vw, 180px)",
+          left: "clamp(24px, 3vw, 64px)",
+          width: "min(900px, 46vw)",
+          minWidth: 280,
           margin: 0,
           fontFamily: FONT,
-          fontSize: "clamp(28px, 4vw, 48px)",
+          fontSize: "clamp(22px, 2.6vw, 64px)",
           lineHeight: 1.3,
           color: "#111",
           opacity: showBio ? 1 : 0,
