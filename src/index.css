@@ -290,13 +290,13 @@ img {
    past any single breakpoint so it stays proportionate to the actual
    screen instead of capping out early. */
 .home-logo {
-  width: clamp(130px, 9vw, 260px);
+  width: clamp(160px, 15vw, 440px);
 }
 
 .home-nav-link {
-  font-size: clamp(16px, 1.3vw, 26px);
+  font-size: clamp(18px, 2.1vw, 42px);
 }
 
 .home-bio {
-  font-size: clamp(26px, 2.6vw, 56px);
+  font-size: clamp(32px, 4.2vw, 84px);
 }

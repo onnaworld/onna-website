@@ -66,9 +66,9 @@ function Home() {
         className="home-bio"
         style={{
           position: "fixed",
-          top: 120,
+          top: 140,
           left: 56,
-          width: 760,
+          width: 1120,
           maxWidth: "calc(100vw - 112px)",
           margin: 0,
           fontFamily: FONT,

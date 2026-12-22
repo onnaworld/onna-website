@@ -8,7 +8,7 @@ const SPEED = 1500; // px per second — constant roll speed (wider screens just
 // fixed px value that reads as tiny on a big/wide monitor. Computed once
 // from the real viewport width at the moment it settles (not continuously
 // reactive — same reasoning as the rolling-phase size staying fixed).
-const finalSizeFor = (vw) => Math.min(320, Math.max(150, vw * 0.1));
+const finalSizeFor = (vw) => Math.min(460, Math.max(180, vw * 0.16));
 const TOP = 110; // final resting distance from the top of the page, px
 const DOT_SPACING = 20; // px between trail dots, measured along the path
 const DOT_SIZE = 42; // trailing dot graphic
