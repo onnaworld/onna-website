@@ -75,24 +75,23 @@ function IntroAnimation() {
         zIndex: 50,
       }}
     >
-      {dotsRef.current
-        .filter((d) => frontX - d.x > TRAIL_GAP)
-        .map((d) => (
-          <img
-            key={d.id}
-            src="/onna-mark.png"
-            alt=""
-            style={{
-              position: "absolute",
-              left: d.x - DOT_SIZE / 2,
-              top: TOP + SIZE / 2 - DOT_SIZE / 2,
-              width: DOT_SIZE,
-              height: DOT_SIZE,
-              opacity: phase === "reveal" ? 0 : 1,
-              transition: "opacity 0.4s ease",
-            }}
-          />
-        ))}
+      {phase !== "reveal" &&
+        dotsRef.current
+          .filter((d) => frontX - d.x > TRAIL_GAP)
+          .map((d) => (
+            <img
+              key={d.id}
+              src="/dot-small.svg"
+              alt=""
+              style={{
+                position: "absolute",
+                left: d.x - DOT_SIZE / 2,
+                top: TOP + SIZE / 2 - DOT_SIZE / 2,
+                width: DOT_SIZE,
+                height: DOT_SIZE,
+              }}
+            />
+          ))}
 
       {phase !== "reveal" && (
         <img
@@ -120,9 +119,7 @@ function IntroAnimation() {
             right: EDGE_MARGIN,
             top: TOP + SIZE / 2,
             width: WORDMARK_WIDTH,
-            transform: "translateY(-50%) scale(1)",
-            opacity: 1,
-            animation: "onna-reveal 0.5s ease",
+            transform: "translateY(-50%)",
           }}
         />
       )}
