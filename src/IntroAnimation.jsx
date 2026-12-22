@@ -1,95 +1,63 @@
 import { useEffect, useRef, useState } from "react";
 
-const SIZE = 140; // O diameter while rolling, px — confirmed right size, don't scale this by viewport
-const START_X = -SIZE;
-const SPEED = 1500; // px per second — constant roll speed (wider screens just take longer)
-// Landing page only: the O rolls near the top of the page (not the
-// vertical middle) so its dotted trail reads as a permanent horizontal
-// rule across the top, with the header sitting underneath it. There is
-// no corner-settle on this page anymore — the O itself fades out at the
-// end and only the trail remains.
-const ROLL_CENTER_Y = 100;
-const DOT_SPACING = 20; // px between trail dots, measured along the path
-const DOT_SIZE = 42; // trailing dot graphic
-const TRAIL_GAP = 20; // px of clear space kept directly behind the O
-const EDGE_MARGIN = 24; // px gap kept from the right edge before bouncing
-const BOUNCE_MS = 220;
-const FADE_MS = 350; // O fades out in place instead of sliding to a corner
-// Browsers throttle/pause requestAnimationFrame while a tab is backgrounded
-// (switching apps, switching browser tabs). Without a cap, the next frame's
-// `dt` can be seconds long, producing one giant jump in x with no dots
-// filled in along the way — a visible gap in the trail. Clamping dt means a
-// backgrounded tab just pauses the animation instead of jumping it forward.
-const MAX_DT = 40; // ms
+const CENTER_SIZE = 140; // O diameter while centered on first load, px
+const DOCK_SIZE = 44; // O diameter once docked above the header, px
+const DOCK_LEFT = 56; // matches the nav/page-container's left inset at desktop
+const DOCK_TOP = 16;
+const PAUSE_MS = 450; // beat where the O sits centered before moving
+const MOVE_MS = 850; // travel from center to dock
+const BOUNCE_MS = 180; // squash on landing
+const ROLL_DEG = 540; // rotation applied over the move, for a "rolling" feel
+
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
 
 function IntroAnimation({ onSettled }) {
-  const [, setTick] = useState(0);
-  // rolling (across the top) -> bounce (squash at the end) ->
-  // fadeOut (O fades away in place, dots remain) -> settled (trail only)
-  const [phase, setPhase] = useState("rolling");
+  const reducedRef = useRef(prefersReducedMotion());
+  const reduced = reducedRef.current;
+  const [phase, setPhase] = useState(reduced ? "docked" : "center");
 
-  const xRef = useRef(START_X);
-  const rotationRef = useRef(0);
-  const lastFrameRef = useRef(null);
-  const rafRef = useRef(null);
-  const phaseRef = useRef("rolling");
+  // Starting position is read once at mount — this is a one-shot intro,
+  // not something that needs to track live window resizes.
+  const centerRef = useRef(null);
+  if (centerRef.current == null) {
+    const w = typeof window !== "undefined" ? window.innerWidth : 1200;
+    const h = typeof window !== "undefined" ? window.innerHeight : 800;
+    centerRef.current = { left: w / 2 - CENTER_SIZE / 2, top: h / 2 - CENTER_SIZE / 2 };
+  }
 
   useEffect(() => {
-    // Read the current window width every frame rather than once at mount —
-    // a width captured only on mount goes stale if the window is resized
-    // (or hasn't settled to its final size yet) before the O reaches it,
-    // making the bounce happen short of — or past — the actual right edge.
-    const step = (now) => {
-      if (phaseRef.current !== "rolling") return;
-      if (lastFrameRef.current == null) lastFrameRef.current = now;
-      const dt = Math.min(now - lastFrameRef.current, MAX_DT);
-      lastFrameRef.current = now;
-
-      const endX = window.innerWidth - SIZE - EDGE_MARGIN;
-      const travel = (SPEED * dt) / 1000;
-      let x = xRef.current + travel;
-      if (x >= endX) x = endX;
-      xRef.current = x;
-
-      const degPerPx = 180 / (Math.PI * (SIZE / 2));
-      rotationRef.current = (rotationRef.current + travel * degPerPx) % 360;
-
-      setTick((t) => t + 1);
-
-      if (x >= endX) {
-        phaseRef.current = "bounce";
-        setPhase("bounce");
-        setTimeout(() => {
-          phaseRef.current = "fadeOut";
-          setPhase("fadeOut");
-          setTimeout(() => {
-            phaseRef.current = "settled";
-            setPhase("settled");
-            onSettled?.();
-          }, FADE_MS);
-        }, BOUNCE_MS);
-        return;
-      }
-      rafRef.current = requestAnimationFrame(step);
+    if (reduced) {
+      // Render already docked, no animation — call onSettled immediately
+      // so the rest of the page (bio, nav) appears without waiting on a
+      // motion sequence the user has asked not to see.
+      onSettled?.();
+      return;
+    }
+    const t1 = setTimeout(() => setPhase("moving"), PAUSE_MS);
+    const t2 = setTimeout(() => setPhase("bounce"), PAUSE_MS + MOVE_MS);
+    const t3 = setTimeout(() => {
+      setPhase("docked");
+      onSettled?.();
+    }, PAUSE_MS + MOVE_MS + BOUNCE_MS);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
     };
-    rafRef.current = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(rafRef.current);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [onSettled]);
+  }, []);
 
-  // Dot positions are derived from distance travelled, not pushed
-  // incrementally frame-by-frame — every dot sits on a fixed DOT_SPACING
-  // grid from the start, so spacing is exact regardless of frame timing.
-  const frontX = xRef.current + SIZE / 2;
-  const travelled = frontX - (START_X + SIZE / 2);
-  const dotCount = Math.max(0, Math.floor((travelled - TRAIL_GAP) / DOT_SPACING) + 1);
-  const dots = Array.from({ length: dotCount }, (_, i) => START_X + SIZE / 2 + i * DOT_SPACING);
-
-  // The O travels across the top of the page and fades out in place once
-  // it reaches the right edge — the dotted trail stays behind permanently
-  // as a horizontal rule, with the header appearing underneath it.
-  const centerY = ROLL_CENTER_Y;
-  const oOpacity = phase === "fadeOut" || phase === "settled" ? 0 : 1;
+  const docked = phase === "moving" || phase === "bounce" || phase === "docked";
+  const size = docked ? DOCK_SIZE : CENTER_SIZE;
+  const left = docked ? DOCK_LEFT : centerRef.current.left;
+  const top = docked ? DOCK_TOP : centerRef.current.top;
+  const rotation = docked && !reduced ? ROLL_DEG : 0;
 
   return (
     <div
@@ -97,43 +65,26 @@ function IntroAnimation({ onSettled }) {
       style={{
         position: "fixed",
         inset: 0,
-        overflow: "hidden",
         pointerEvents: "none",
         zIndex: 50,
       }}
     >
-      {dots.map((dx, i) => (
-        <img
-          key={i}
-          src="/dot-small.svg"
-          alt=""
-          style={{
-            position: "absolute",
-            left: dx - DOT_SIZE / 2,
-            top: centerY + SIZE / 2 - DOT_SIZE / 2 - 5,
-            width: DOT_SIZE,
-            height: DOT_SIZE,
-          }}
-        />
-      ))}
-
       <img
         src="/onna-mark.png"
         alt=""
         style={{
           position: "absolute",
-          left: xRef.current,
-          top: centerY - SIZE / 2,
-          width: SIZE,
-          height: SIZE,
-          opacity: oOpacity,
-          transform: `rotate(${rotationRef.current}deg) scale(${phase === "bounce" ? "0.72,1.18" : "1,1"})`,
+          left,
+          top,
+          width: size,
+          height: size,
+          transform: `rotate(${rotation}deg) scale(${phase === "bounce" ? "0.8,1.15" : "1,1"})`,
           transformOrigin: "center",
           transition:
-            phase === "bounce"
+            phase === "moving"
+              ? `left ${MOVE_MS}ms cubic-bezier(.3,.7,.2,1), top ${MOVE_MS}ms cubic-bezier(.3,.7,.2,1), width ${MOVE_MS}ms cubic-bezier(.3,.7,.2,1), height ${MOVE_MS}ms cubic-bezier(.3,.7,.2,1), transform ${MOVE_MS}ms cubic-bezier(.3,.7,.2,1)`
+              : phase === "bounce"
               ? `transform ${BOUNCE_MS}ms ease`
-              : phase === "fadeOut"
-              ? `opacity ${FADE_MS}ms ease`
               : "none",
         }}
       />

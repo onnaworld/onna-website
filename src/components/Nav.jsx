@@ -17,22 +17,27 @@ function Nav() {
         top: 0,
         left: 0,
         right: 0,
-        padding: "32px clamp(20px, 4vw, 48px)",
         fontFamily: FONT,
         zIndex: 40,
         background: "#fff",
       }}
     >
-      {/* Same max-width/centering as .page-container so the logo and
-          nav links line up with the content edges below them. */}
-      <div className="nav-shell">
+      {/* Docked O, statically in place — subpages skip the center-to-top
+          intro and just render with it already parked here. */}
+      <img
+        src="/onna-mark.png"
+        alt=""
+        aria-hidden="true"
+        style={{ position: "absolute", left: 56, top: 16, width: 44, height: 44 }}
+      />
+      <div className="nav-shell" style={{ padding: "72px clamp(32px, 4vw, 56px) 32px" }}>
         <Link to="/">
           {/* Same fixed-size classes as Home's nav — a mismatched clamp()
               here vs. fixed px there is what made type visibly shrink when
               navigating from "/" into any other route. */}
           <img src="/onna-wordmark.png" alt="ONNA" className="home-logo" />
         </Link>
-        <div style={{ display: "flex", gap: 36 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 36 }}>
           {NAV_LINKS.map(({ label, to }) => (
             <Link
               key={label}
@@ -48,6 +53,10 @@ function Nav() {
               {label}
             </Link>
           ))}
+          <span
+            aria-hidden="true"
+            style={{ width: 18, height: 18, borderRadius: "50%", border: "1.5px solid #111", flexShrink: 0 }}
+          />
         </div>
       </div>
     </nav>
