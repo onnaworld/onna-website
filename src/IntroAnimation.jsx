@@ -1,41 +1,44 @@
 import { useEffect, useRef, useState } from "react";
 
 const SIZE = 140; // O diameter while rolling, px — confirmed right size, don't scale this by viewport
-export const MARGIN = 64; // unified page frame margin — left/right/top/bottom everywhere
-export const ROW1_TOP = 72; // top offset for the row holding ONNA (left) and the settled O (right)
-export const DOTS_Y = 200; // the dotted roll line's vertical center — sits below row 1
-export const HEADINGS_TOP = 280; // top offset for the Work/Information/Careers row, below the dots
+export const MARGIN = 80; // unified page frame margin — left/right/top/bottom everywhere
+export const ROW1_TOP = 96; // top offset for the row holding ONNA (left) and the settled O (right)
+export const LINE_Y = 206; // the PERMANENT static divider line's vertical center — below row 1
+export const HEADINGS_TOP = 276; // top offset for the Work/Information/Careers row, below that line
+export const HEADINGS_RIGHT = MARGIN + 96; // headings sit further in from the edge than the logo/O
 const SPEED = 1500; // px per second — constant roll speed (wider screens just take longer)
-const ROLL_START_FRACTION = 0.6; // roll starts partway across the page, not dead-center
 const DOT_SPACING = 20; // px between trail dots, measured along the path
 const DOT_SIZE = 42; // trailing dot graphic
-const TRAIL_GAP = 20; // px of clear space kept directly behind the O
+const TRAIL_GAP = 70; // px of clear space kept directly behind the O
 const BOUNCE_MS = 220;
 const RISE_MS = 550; // bounce -> slides up to row 1, rotation resets upright
 const MAX_DT = 40; // ms — see comment in the rolling step below
 
-// Vertical model: ONNA logo sits in row 1 (above the dotted line). The O
-// rolls along the dotted line itself — same height as the dots, not
-// above them — starting partway across the page, then at the right
-// margin it bounces and slides UP into row 1 next to where ONNA sits,
-// landing upright. The Work/Information/Careers row sits below the
-// dotted line, not in row 1. All of this (and the fade-in chain after
-// onSettled) uses the same MARGIN on every edge.
+// Two separate things share the word "dotted line" here, worth keeping
+// straight:
+//  1. The ROLL TRAIL — ephemeral dots left behind by the O as it rolls,
+//     only visible during the intro, starting off the left edge at the
+//     vertical MIDDLE of the page (not near the header) and rolling
+//     right to the margin, where it bounces then slides up to settle
+//     next to ONNA in row 1, upright.
+//  2. The PERMANENT divider line (LINE_Y, rendered by Home.jsx, not
+//     here) that sits below row 1 and above the Work/Information/
+//     Careers row for good, unrelated to the animation's path.
 function IntroAnimation({ onSettled }) {
   const [, setTick] = useState(0);
   const [phase, setPhase] = useState("rolling"); // rolling -> bounce -> rising -> settled
 
-  const startXRef = useRef(null);
+  const startRef = useRef(null); // { x, y } — mid-height roll start, read once at mount
   const xRef = useRef(0);
   const rotationRef = useRef(0);
   const lastFrameRef = useRef(null);
   const rafRef = useRef(null);
   const phaseRef = useRef("rolling");
 
-  if (startXRef.current == null) {
-    const w = typeof window !== "undefined" ? window.innerWidth : 1200;
-    startXRef.current = w * ROLL_START_FRACTION - SIZE / 2;
-    xRef.current = startXRef.current;
+  if (startRef.current == null) {
+    const h = typeof window !== "undefined" ? window.innerHeight : 800;
+    startRef.current = { x: -SIZE, y: h / 2 };
+    xRef.current = startRef.current.x;
   }
 
   useEffect(() => {
@@ -77,13 +80,14 @@ function IntroAnimation({ onSettled }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const showTrail = phase === "rolling" || phase === "bounce";
   const frontX = xRef.current + SIZE / 2;
-  const travelled = frontX - (startXRef.current + SIZE / 2);
-  const dotCount = Math.max(0, Math.floor((travelled - TRAIL_GAP) / DOT_SPACING) + 1);
-  const dots = Array.from({ length: dotCount }, (_, i) => startXRef.current + SIZE / 2 + i * DOT_SPACING);
+  const travelled = frontX - (startRef.current.x + SIZE / 2);
+  const dotCount = showTrail ? Math.max(0, Math.floor((travelled - TRAIL_GAP) / DOT_SPACING) + 1) : 0;
+  const dots = Array.from({ length: dotCount }, (_, i) => startRef.current.x + SIZE / 2 + i * DOT_SPACING);
 
   const risenOrSettled = phase === "rising" || phase === "settled";
-  const top = risenOrSettled ? ROW1_TOP : DOTS_Y - SIZE / 2;
+  const top = risenOrSettled ? ROW1_TOP : startRef.current.y - SIZE / 2;
   const rotation = risenOrSettled ? 0 : rotationRef.current;
   const scale = phase === "bounce" ? "0.72,1.18" : "1,1";
 
@@ -106,7 +110,7 @@ function IntroAnimation({ onSettled }) {
           style={{
             position: "absolute",
             left: dx - DOT_SIZE / 2,
-            top: DOTS_Y - DOT_SIZE / 2,
+            top: startRef.current.y - DOT_SIZE / 2,
             width: DOT_SIZE,
             height: DOT_SIZE,
           }}

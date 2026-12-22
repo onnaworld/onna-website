@@ -20,14 +20,13 @@ function Footer() {
 
       <Link
         to="/privacy"
-        className="home-nav-link"
+        className="home-nav-link home-link"
         style={{
           position: "fixed",
           bottom: 28,
           right: 56,
           fontFamily: FONT,
           color: "#111",
-          textDecoration: "none",
           zIndex: 40,
         }}
       >

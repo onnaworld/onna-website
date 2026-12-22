@@ -37,11 +37,10 @@ function Nav() {
             <Link
               key={label}
               to={to}
-              className="home-nav-link"
+              className="home-nav-link home-link"
               style={{
                 letterSpacing: "0.04em",
                 color: pathname === to ? "#A3A3A3" : "#111",
-                textDecoration: "none",
                 whiteSpace: "nowrap",
               }}
             >
