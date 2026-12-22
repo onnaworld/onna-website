@@ -1,30 +1,38 @@
 import { useEffect, useRef, useState } from "react";
 
 const SIZE = 140; // O diameter while rolling, px — confirmed right size, don't scale this by viewport
-const START_X = -SIZE;
+export const PAGE_PAD = 48; // unified page frame margin — left/right/top/bottom everywhere
+const ROLL_LINE_Y = 200; // the roll/trail line's vertical center, px — sits below the header row
 const SPEED = 1500; // px per second — constant roll speed (wider screens just take longer)
-const ROLL_CENTER_Y = 100; // the top rule line's vertical center, px
 const DOT_SPACING = 20; // px between trail dots, measured along the path
 const DOT_SIZE = 42; // trailing dot graphic
 const TRAIL_GAP = 20; // px of clear space kept directly behind the O
-const EDGE_MARGIN = 24; // px gap kept from the right edge before bouncing
 const BOUNCE_MS = 220;
+const RISE_MS = 550; // bounce -> slides up to the top, rotation resets upright
 const MAX_DT = 40; // ms — see comment in the rolling step below
 
-// Animation order: O rolls left-to-right across the top -> bounces and
-// settles, staying visible, parked in the corner -> THEN the header
-// (ONNA + nav) fades in -> then the bio -> then the showreel. Only the
-// first beat (roll -> settle) lives here; the rest is a plain
-// sequential fade chain the caller runs off onSettled.
+// Animation order: O starts halfway across the page and rolls right
+// along a line below the header -> bounces at the (page-padding) right
+// edge -> slides straight up to the top, landing upright (no leftover
+// tilt from the roll) -> THEN the header (ONNA + nav) fades in above
+// that settled position and the dotted trail below it, then the bio,
+// then the showreel.
 function IntroAnimation({ onSettled }) {
   const [, setTick] = useState(0);
-  const [phase, setPhase] = useState("rolling");
+  const [phase, setPhase] = useState("rolling"); // rolling -> bounce -> rising -> settled
 
-  const xRef = useRef(START_X);
+  const startXRef = useRef(null);
+  const xRef = useRef(0);
   const rotationRef = useRef(0);
   const lastFrameRef = useRef(null);
   const rafRef = useRef(null);
   const phaseRef = useRef("rolling");
+
+  if (startXRef.current == null) {
+    const w = typeof window !== "undefined" ? window.innerWidth : 1200;
+    startXRef.current = w / 2 - SIZE / 2;
+    xRef.current = startXRef.current;
+  }
 
   useEffect(() => {
     const step = (now) => {
@@ -33,7 +41,7 @@ function IntroAnimation({ onSettled }) {
       const dt = Math.min(now - lastFrameRef.current, MAX_DT);
       lastFrameRef.current = now;
 
-      const endX = window.innerWidth - SIZE - EDGE_MARGIN;
+      const endX = window.innerWidth - PAGE_PAD - SIZE;
       const travel = (SPEED * dt) / 1000;
       let x = xRef.current + travel;
       if (x >= endX) x = endX;
@@ -48,9 +56,13 @@ function IntroAnimation({ onSettled }) {
         phaseRef.current = "bounce";
         setPhase("bounce");
         setTimeout(() => {
-          phaseRef.current = "settled";
-          setPhase("settled");
-          onSettled?.();
+          phaseRef.current = "rising";
+          setPhase("rising");
+          setTimeout(() => {
+            phaseRef.current = "settled";
+            setPhase("settled");
+            onSettled?.();
+          }, RISE_MS);
         }, BOUNCE_MS);
         return;
       }
@@ -62,9 +74,14 @@ function IntroAnimation({ onSettled }) {
   }, []);
 
   const frontX = xRef.current + SIZE / 2;
-  const travelled = frontX - (START_X + SIZE / 2);
+  const travelled = frontX - (startXRef.current + SIZE / 2);
   const dotCount = Math.max(0, Math.floor((travelled - TRAIL_GAP) / DOT_SPACING) + 1);
-  const dots = Array.from({ length: dotCount }, (_, i) => START_X + SIZE / 2 + i * DOT_SPACING);
+  const dots = Array.from({ length: dotCount }, (_, i) => startXRef.current + SIZE / 2 + i * DOT_SPACING);
+
+  const risenOrSettled = phase === "rising" || phase === "settled";
+  const top = risenOrSettled ? PAGE_PAD : ROLL_LINE_Y - SIZE / 2;
+  const rotation = risenOrSettled ? 0 : rotationRef.current;
+  const scale = phase === "bounce" ? "0.72,1.18" : "1,1";
 
   return (
     <div
@@ -85,7 +102,7 @@ function IntroAnimation({ onSettled }) {
           style={{
             position: "absolute",
             left: dx - DOT_SIZE / 2,
-            top: ROLL_CENTER_Y + SIZE / 2 - DOT_SIZE / 2 - 5,
+            top: ROLL_LINE_Y + SIZE / 2 - DOT_SIZE / 2 - 5,
             width: DOT_SIZE,
             height: DOT_SIZE,
           }}
@@ -98,12 +115,17 @@ function IntroAnimation({ onSettled }) {
         style={{
           position: "absolute",
           left: xRef.current,
-          top: ROLL_CENTER_Y - SIZE / 2,
+          top,
           width: SIZE,
           height: SIZE,
-          transform: `rotate(${rotationRef.current}deg) scale(${phase === "bounce" ? "0.72,1.18" : "1,1"})`,
+          transform: `rotate(${rotation}deg) scale(${scale})`,
           transformOrigin: "center",
-          transition: phase === "bounce" ? `transform ${BOUNCE_MS}ms ease` : "none",
+          transition:
+            phase === "bounce"
+              ? `transform ${BOUNCE_MS}ms ease`
+              : phase === "rising"
+              ? `top ${RISE_MS}ms cubic-bezier(.3,.7,.2,1), transform ${RISE_MS}ms cubic-bezier(.3,.7,.2,1)`
+              : "none",
         }}
       />
     </div>

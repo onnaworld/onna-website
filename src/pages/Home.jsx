@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import IntroAnimation from "../IntroAnimation";
+import IntroAnimation, { PAGE_PAD } from "../IntroAnimation";
 import { FONT } from "../font";
 
 const BIO = `ONNA is a creative production company based in New York and Dubai. Working across fashion, luxury, hospitality, and culture, the studio produces campaigns, films, photography, and branded content designed to translate across international markets.`;
@@ -31,17 +31,20 @@ function Home() {
     <div style={{ minHeight: "100vh", background: "#fff" }}>
       <IntroAnimation onSettled={handleSettled} />
 
+      {/* Sits at the same PAGE_PAD top/right the settled O lands on, so
+          "Careers" and the O share the same right margin, and this row
+          renders above the dotted roll line instead of underneath it. */}
       <nav
         style={{
           position: "fixed",
-          top: 226,
+          top: PAGE_PAD,
           left: 0,
           right: 0,
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
           gap: 48,
-          padding: "0 40px",
+          padding: `0 ${PAGE_PAD}px`,
           fontFamily: FONT,
           opacity: showNav ? 1 : 0,
           transform: showNav ? "translateY(0)" : "translateY(-10px)",
@@ -73,10 +76,10 @@ function Home() {
         className="home-bio"
         style={{
           position: "fixed",
-          top: 480,
-          left: 40,
+          top: 300,
+          left: PAGE_PAD,
           width: 1400,
-          maxWidth: "calc(100vw - 80px)",
+          maxWidth: `calc(100vw - ${PAGE_PAD * 2}px)`,
           margin: 0,
           fontFamily: FONT,
           lineHeight: 1.35,
@@ -91,10 +94,10 @@ function Home() {
 
       <div
         style={{
-          paddingTop: "clamp(860px, 62vw, 1000px)",
-          paddingBottom: 140,
-          paddingLeft: "clamp(20px, 4vw, 40px)",
-          paddingRight: "clamp(20px, 4vw, 40px)",
+          paddingTop: "clamp(920px, 66vw, 1080px)",
+          paddingBottom: PAGE_PAD,
+          paddingLeft: `clamp(20px, 4vw, ${PAGE_PAD}px)`,
+          paddingRight: `clamp(20px, 4vw, ${PAGE_PAD}px)`,
           opacity: showShowreel ? 1 : 0,
           transform: showShowreel ? "translateY(0)" : "translateY(24px)",
           transition: "opacity 600ms ease, transform 600ms ease",
@@ -103,7 +106,7 @@ function Home() {
         <div
           style={{
             width: "100%",
-            maxWidth: 1760,
+            maxWidth: 1900,
             aspectRatio: "16 / 9",
             margin: "0 auto",
             position: "relative",
@@ -127,8 +130,8 @@ function Home() {
         className="home-nav-link"
         style={{
           position: "fixed",
-          bottom: 28,
-          left: 40,
+          bottom: PAGE_PAD,
+          left: PAGE_PAD,
           fontFamily: FONT,
           color: "#111",
           opacity: showNav ? 1 : 0,
@@ -145,8 +148,8 @@ function Home() {
         className="home-nav-link"
         style={{
           position: "fixed",
-          bottom: 28,
-          right: 40,
+          bottom: PAGE_PAD,
+          right: PAGE_PAD,
           fontFamily: FONT,
           color: "#111",
           textDecoration: "none",
