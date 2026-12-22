@@ -5,13 +5,13 @@ function Footer() {
   return (
     <>
       <div
+        className="home-nav-link"
         style={{
           position: "fixed",
           bottom: 28,
           left: 56,
           fontFamily: FONT,
-          fontSize: 13,
-          color: "#777",
+          color: "#111",
           zIndex: 40,
         }}
       >
@@ -20,13 +20,13 @@ function Footer() {
 
       <Link
         to="/privacy"
+        className="home-nav-link"
         style={{
           position: "fixed",
           bottom: 28,
           right: 56,
           fontFamily: FONT,
-          fontSize: 13,
-          color: "#777",
+          color: "#111",
           textDecoration: "none",
           zIndex: 40,
         }}

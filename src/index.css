@@ -16,11 +16,11 @@ html, body {
   background: #ffffff;
   color: #000000;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  cursor: url("/onna-cursor.png") 16 16, auto;
+  cursor: url("/onna-cursor.png") 8 8, auto;
 }
 
 a, button, [role="button"] {
-  cursor: url("/onna-cursor.png") 16 16, pointer;
+  cursor: url("/onna-cursor.png") 8 8, pointer;
 }
 
 img {
@@ -306,7 +306,7 @@ img {
    past any single breakpoint so it stays proportionate to the actual
    screen instead of capping out early. */
 .home-logo {
-  width: clamp(160px, 15vw, 440px);
+  width: clamp(130px, 11vw, 320px);
 }
 
 .home-nav-link {
@@ -314,5 +314,5 @@ img {
 }
 
 .home-bio {
-  font-size: clamp(20px, 2.1vw, 38px);
+  font-size: clamp(26px, 2.6vw, 48px);
 }

@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from "react";
 const SIZE = 140; // O diameter while rolling, px — confirmed right size, don't scale this by viewport
 const SPEED = 1500; // px per second — constant roll speed once the actual rolling begins
 // Landing page only, three-stage intro:
-//  1. O starts centered in the viewport, then slides straight up onto
-//     the top rule line.
+//  1. O starts off the left side of the screen (vertically centered),
+//     then slides straight up onto the top rule line.
 //  2. The moment it lands on that line, the header (ONNA + nav) fades
 //     in, and the O keeps rolling left-to-right across the top,
 //     trailing dots, toward the right edge.
@@ -40,9 +40,8 @@ function IntroAnimation({ onHeaderReveal, onBioReveal }) {
   const phaseRef = useRef("center");
 
   if (startRef.current == null) {
-    const w = typeof window !== "undefined" ? window.innerWidth : 1200;
     const h = typeof window !== "undefined" ? window.innerHeight : 800;
-    startRef.current = { left: w / 2 - SIZE / 2, top: h / 2 - SIZE / 2 };
+    startRef.current = { left: 40, top: h / 2 - SIZE / 2 };
     xRef.current = startRef.current.left;
   }
 

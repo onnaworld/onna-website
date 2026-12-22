@@ -70,7 +70,7 @@ function Home() {
         className="home-bio"
         style={{
           position: "fixed",
-          top: 328,
+          top: 480,
           left: 56,
           width: 1400,
           maxWidth: "calc(100vw - 112px)",
@@ -88,7 +88,7 @@ function Home() {
 
       <div
         style={{
-          paddingTop: "clamp(680px, 54vw, 820px)",
+          paddingTop: "clamp(860px, 62vw, 1000px)",
           paddingBottom: 140,
           paddingLeft: "clamp(20px, 4vw, 48px)",
           paddingRight: "clamp(20px, 4vw, 48px)",
@@ -101,19 +101,46 @@ function Home() {
           onClick={() => setShowreelOpen(true)}
           style={{
             width: "100%",
-            maxWidth: 1240,
+            maxWidth: 1520,
             aspectRatio: "16 / 9",
             margin: "0 auto",
-            background: "#f5f5f5",
+            position: "relative",
+            background: "#111",
             border: "1px solid #eaeaea",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
+            overflow: "hidden",
             cursor: "pointer",
           }}
         >
-          <span style={{ fontFamily: FONT, fontSize: 15, letterSpacing: "0.04em", color: "#737373" }}>
-            Showreel &mdash; Play
+          <video
+            src="/onna-showreel.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+          />
+          <span
+            style={{
+              position: "absolute",
+              left: "50%",
+              top: "50%",
+              transform: "translate(-50%, -50%)",
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              padding: "14px 28px",
+              borderRadius: 999,
+              background: "rgba(255,255,255,0.18)",
+              border: "1px solid rgba(255,255,255,0.5)",
+              backdropFilter: "blur(2px)",
+              fontFamily: FONT,
+              fontSize: 14,
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              color: "#fff",
+            }}
+          >
+            &#9658; Play Reel
           </span>
         </div>
       </div>
@@ -124,7 +151,7 @@ function Home() {
           style={{
             position: "fixed",
             inset: 0,
-            background: "rgba(0,0,0,0.85)",
+            background: "rgba(0,0,0,0.9)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -136,16 +163,19 @@ function Home() {
             onClick={(e) => e.stopPropagation()}
             style={{
               width: "100%",
-              maxWidth: 1200,
+              maxWidth: 1400,
               aspectRatio: "16 / 9",
               background: "#111",
               position: "relative",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
             }}
           >
-            <span style={{ fontFamily: FONT, fontSize: 15, color: "#aaa" }}>Showreel placeholder</span>
+            <video
+              src="/onna-showreel.mp4"
+              autoPlay
+              loop
+              controls
+              style={{ width: "100%", height: "100%" }}
+            />
             <button
               onClick={() => setShowreelOpen(false)}
               aria-label="Close"
@@ -168,13 +198,13 @@ function Home() {
       )}
 
       <div
+        className="home-nav-link"
         style={{
           position: "fixed",
           bottom: 28,
           left: 56,
           fontFamily: FONT,
-          fontSize: 13,
-          color: "#777",
+          color: "#111",
           opacity: showNav ? 1 : 0,
           transform: showNav ? "translateY(0)" : "translateY(10px)",
           transition: "opacity 450ms ease, transform 450ms ease",
@@ -186,13 +216,13 @@ function Home() {
 
       <Link
         to="/privacy"
+        className="home-nav-link"
         style={{
           position: "fixed",
           bottom: 28,
           right: 56,
           fontFamily: FONT,
-          fontSize: 13,
-          color: "#777",
+          color: "#111",
           textDecoration: "none",
           opacity: showNav ? 1 : 0,
           transform: showNav ? "translateY(0)" : "translateY(10px)",
