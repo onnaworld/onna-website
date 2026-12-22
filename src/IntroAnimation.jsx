@@ -3,12 +3,13 @@ import { useEffect, useRef, useState } from "react";
 const SIZE = 72; // O diameter, px
 const START_X = -SIZE;
 const SPEED = 230; // px per second — constant roll speed (wider screens just take longer)
-const TOP = 36; // px from top of page
+const TOP = 36; // final resting distance from the top of the page, px
 const DOT_SPACING = 20; // px between trail dots, measured along the path
 const DOT_SIZE = 22; // trailing dot graphic
 const TRAIL_GAP = 20; // px of clear space kept directly behind the O
 const EDGE_MARGIN = 24; // px gap kept from the right edge before bouncing
 const BOUNCE_MS = 220;
+const PUSH_UP_MS = 500;
 const WORDMARK_WIDTH = 110;
 // Browsers throttle/pause requestAnimationFrame while a tab is backgrounded
 // (switching apps, switching browser tabs). Without a cap, the next frame's
@@ -17,9 +18,11 @@ const WORDMARK_WIDTH = 110;
 // backgrounded tab just pauses the animation instead of jumping it forward.
 const MAX_DT = 40; // ms
 
-function IntroAnimation() {
+function IntroAnimation({ onSettled }) {
   const [, setTick] = useState(0);
-  const [phase, setPhase] = useState("rolling"); // rolling -> bounce -> reveal
+  // rolling (across the middle) -> bounce (squash at the end) ->
+  // pushUp (slides up to the top) -> settled (ONNA revealed up top)
+  const [phase, setPhase] = useState("rolling");
   const xRef = useRef(START_X);
   const rotationRef = useRef(0);
   const lastFrameRef = useRef(null);
@@ -52,8 +55,13 @@ function IntroAnimation() {
         phaseRef.current = "bounce";
         setPhase("bounce");
         setTimeout(() => {
-          phaseRef.current = "reveal";
-          setPhase("reveal");
+          phaseRef.current = "pushUp";
+          setPhase("pushUp");
+          setTimeout(() => {
+            phaseRef.current = "settled";
+            setPhase("settled");
+            onSettled?.();
+          }, PUSH_UP_MS);
         }, BOUNCE_MS);
         return;
       }
@@ -61,7 +69,7 @@ function IntroAnimation() {
     };
     rafRef.current = requestAnimationFrame(step);
     return () => cancelAnimationFrame(rafRef.current);
-  }, []);
+  }, [onSettled]);
 
   // Dot positions are derived from distance travelled, not pushed
   // incrementally frame-by-frame — every dot sits on a fixed DOT_SPACING
@@ -71,19 +79,24 @@ function IntroAnimation() {
   const dotCount = Math.max(0, Math.floor((travelled - TRAIL_GAP) / DOT_SPACING) + 1);
   const dots = Array.from({ length: dotCount }, (_, i) => START_X + SIZE / 2 + i * DOT_SPACING);
 
+  // The O travels across the vertical middle of the page, then — once it
+  // hits the end — slides up to its final resting spot near the top.
+  const centerY = phase === "rolling" || phase === "bounce" ? window.innerHeight / 2 : TOP + SIZE / 2;
+  const showDots = phase === "rolling" || phase === "bounce";
+  const showO = phase !== "settled";
+
   return (
     <div
       aria-hidden="true"
       style={{
         position: "fixed",
-        inset: "0 0 auto 0",
-        height: TOP * 2 + SIZE,
+        inset: 0,
         overflow: "hidden",
         pointerEvents: "none",
         zIndex: 50,
       }}
     >
-      {phase !== "reveal" &&
+      {showDots &&
         dots.map((dx, i) => (
           <img
             key={i}
@@ -92,31 +105,36 @@ function IntroAnimation() {
             style={{
               position: "absolute",
               left: dx - DOT_SIZE / 2,
-              top: TOP + SIZE - DOT_SIZE / 2 - 5,
+              top: centerY + SIZE / 2 - DOT_SIZE / 2 - 5,
               width: DOT_SIZE,
               height: DOT_SIZE,
             }}
           />
         ))}
 
-      {phase !== "reveal" && (
+      {showO && (
         <img
           src="/onna-mark.png"
           alt=""
           style={{
             position: "absolute",
             left: xRef.current,
-            top: TOP,
+            top: centerY - SIZE / 2,
             width: SIZE,
             height: SIZE,
             transform: `rotate(${rotationRef.current}deg) scale(${phase === "bounce" ? "0.72,1.18" : "1,1"})`,
             transformOrigin: "center",
-            transition: phase === "bounce" ? `transform ${BOUNCE_MS}ms ease` : "none",
+            transition:
+              phase === "bounce"
+                ? `transform ${BOUNCE_MS}ms ease`
+                : phase === "pushUp"
+                ? `top ${PUSH_UP_MS}ms ease`
+                : "none",
           }}
         />
       )}
 
-      {phase === "reveal" && (
+      {phase === "settled" && (
         <img
           src="/onna-wordmark.png"
           alt="ONNA"
