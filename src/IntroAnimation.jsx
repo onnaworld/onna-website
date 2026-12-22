@@ -3,12 +3,18 @@ import { useEffect, useRef, useState } from "react";
 const SIZE = 22; // O diameter, px
 const SPEED = 160; // px per second
 const TOP = 20; // px from top of page
-const DOT_SPACING = 5; // px between trail dots
+const DOT_SPACING = 10; // px between trail dots
 const DOT_SIZE = 10; // trailing dot graphic
 const TRAIL_GAP = 20; // px of clear space kept directly behind the O
 const EDGE_MARGIN = 24; // px gap kept from the right edge before bouncing
 const BOUNCE_MS = 220;
 const WORDMARK_WIDTH = 72;
+// Browsers throttle/pause requestAnimationFrame while a tab is backgrounded
+// (switching apps, switching browser tabs). Without a cap, the next frame's
+// `dt` can be seconds long, producing one giant jump in x with no dots
+// filled in along the way — a visible gap in the trail. Clamping dt means a
+// backgrounded tab just pauses the animation instead of jumping it forward.
+const MAX_DT = 40; // ms
 
 function IntroAnimation() {
   const [, setTick] = useState(0);
@@ -27,7 +33,7 @@ function IntroAnimation() {
     const step = (now) => {
       if (phaseRef.current !== "rolling") return;
       if (lastFrameRef.current == null) lastFrameRef.current = now;
-      const dt = now - lastFrameRef.current;
+      const dt = Math.min(now - lastFrameRef.current, MAX_DT);
       lastFrameRef.current = now;
 
       const travel = (SPEED * dt) / 1000;
@@ -86,7 +92,7 @@ function IntroAnimation() {
               style={{
                 position: "absolute",
                 left: d.x - DOT_SIZE / 2,
-                top: TOP + SIZE,
+                top: TOP + SIZE - DOT_SIZE / 2,
                 width: DOT_SIZE,
                 height: DOT_SIZE,
               }}
