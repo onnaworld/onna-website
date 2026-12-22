@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import IntroAnimation from "../IntroAnimation";
 import { FONT } from "../font";
@@ -11,23 +11,25 @@ const NAV_LINKS = [
   { label: "Careers", to: "/careers" },
 ];
 
-function Home() {
-  const [showBio, setShowBio] = useState(false);
-  const [showNav, setShowNav] = useState(false);
-  const [showreelOpen, setShowreelOpen] = useState(false);
+// Sequential fade chain once the O settles: header -> bio -> showreel.
+const HEADER_DELAY_MS = 150;
+const BIO_DELAY_MS = 550;
+const SHOWREEL_DELAY_MS = 950;
 
-  useEffect(() => {
-    if (!showreelOpen) return;
-    const onKey = (e) => {
-      if (e.key === "Escape") setShowreelOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [showreelOpen]);
+function Home() {
+  const [showNav, setShowNav] = useState(false);
+  const [showBio, setShowBio] = useState(false);
+  const [showShowreel, setShowShowreel] = useState(false);
+
+  const handleSettled = () => {
+    setTimeout(() => setShowNav(true), HEADER_DELAY_MS);
+    setTimeout(() => setShowBio(true), BIO_DELAY_MS);
+    setTimeout(() => setShowShowreel(true), SHOWREEL_DELAY_MS);
+  };
 
   return (
     <div style={{ minHeight: "100vh", background: "#fff" }}>
-      <IntroAnimation onHeaderReveal={() => setShowNav(true)} onBioReveal={() => setShowBio(true)} />
+      <IntroAnimation onSettled={handleSettled} />
 
       <nav
         style={{
@@ -38,7 +40,8 @@ function Home() {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          padding: "0 56px",
+          gap: 48,
+          padding: "0 40px",
           fontFamily: FONT,
           opacity: showNav ? 1 : 0,
           transform: showNav ? "translateY(0)" : "translateY(-10px)",
@@ -71,9 +74,9 @@ function Home() {
         style={{
           position: "fixed",
           top: 480,
-          left: 56,
+          left: 40,
           width: 1400,
-          maxWidth: "calc(100vw - 112px)",
+          maxWidth: "calc(100vw - 80px)",
           margin: 0,
           fontFamily: FONT,
           lineHeight: 1.35,
@@ -90,25 +93,23 @@ function Home() {
         style={{
           paddingTop: "clamp(860px, 62vw, 1000px)",
           paddingBottom: 140,
-          paddingLeft: "clamp(20px, 4vw, 48px)",
-          paddingRight: "clamp(20px, 4vw, 48px)",
-          opacity: showBio ? 1 : 0,
-          transform: showBio ? "translateY(0)" : "translateY(24px)",
-          transition: "opacity 600ms ease 150ms, transform 600ms ease 150ms",
+          paddingLeft: "clamp(20px, 4vw, 40px)",
+          paddingRight: "clamp(20px, 4vw, 40px)",
+          opacity: showShowreel ? 1 : 0,
+          transform: showShowreel ? "translateY(0)" : "translateY(24px)",
+          transition: "opacity 600ms ease, transform 600ms ease",
         }}
       >
         <div
-          onClick={() => setShowreelOpen(true)}
           style={{
             width: "100%",
-            maxWidth: 1520,
+            maxWidth: 1760,
             aspectRatio: "16 / 9",
             margin: "0 auto",
             position: "relative",
             background: "#111",
             border: "1px solid #eaeaea",
             overflow: "hidden",
-            cursor: "pointer",
           }}
         >
           <video
@@ -119,90 +120,15 @@ function Home() {
             playsInline
             style={{ width: "100%", height: "100%", objectFit: "cover" }}
           />
-          <span
-            style={{
-              position: "absolute",
-              left: "50%",
-              top: "50%",
-              transform: "translate(-50%, -50%)",
-              display: "flex",
-              alignItems: "center",
-              gap: 10,
-              padding: "14px 28px",
-              borderRadius: 999,
-              background: "rgba(255,255,255,0.18)",
-              border: "1px solid rgba(255,255,255,0.5)",
-              backdropFilter: "blur(2px)",
-              fontFamily: FONT,
-              fontSize: 14,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              color: "#fff",
-            }}
-          >
-            &#9658; Play Reel
-          </span>
         </div>
       </div>
-
-      {showreelOpen && (
-        <div
-          onClick={() => setShowreelOpen(false)}
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(0,0,0,0.9)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            zIndex: 100,
-            padding: "clamp(20px, 4vw, 48px)",
-          }}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              width: "100%",
-              maxWidth: 1400,
-              aspectRatio: "16 / 9",
-              background: "#111",
-              position: "relative",
-            }}
-          >
-            <video
-              src="/onna-showreel.mp4"
-              autoPlay
-              loop
-              controls
-              style={{ width: "100%", height: "100%" }}
-            />
-            <button
-              onClick={() => setShowreelOpen(false)}
-              aria-label="Close"
-              style={{
-                position: "absolute",
-                top: -40,
-                right: 0,
-                background: "none",
-                border: "none",
-                color: "#fff",
-                fontFamily: FONT,
-                fontSize: 15,
-                cursor: "pointer",
-              }}
-            >
-              Close &times;
-            </button>
-          </div>
-        </div>
-      )}
 
       <div
         className="home-nav-link"
         style={{
           position: "fixed",
           bottom: 28,
-          left: 56,
+          left: 40,
           fontFamily: FONT,
           color: "#111",
           opacity: showNav ? 1 : 0,
@@ -220,7 +146,7 @@ function Home() {
         style={{
           position: "fixed",
           bottom: 28,
-          right: 56,
+          right: 40,
           fontFamily: FONT,
           color: "#111",
           textDecoration: "none",
