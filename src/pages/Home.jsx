@@ -5,7 +5,12 @@ import { FONT } from "../font";
 
 const BIO = `ONNA is an independent creative production company based in New York and Dubai. Working across fashion, luxury, hospitality, and culture, the studio produces campaigns, films, photography, and branded content designed to translate across international markets.`;
 
-const NAV_LINKS = ["Work", "Projects", "Information", "Careers"];
+const NAV_LINKS = [
+  { label: "Work", to: "/work" },
+  { label: "Projects", to: "/projects" },
+  { label: "Information", to: "/information" },
+  { label: "Careers", to: "/careers" },
+];
 
 function Home() {
   const [showBio, setShowBio] = useState(false);
@@ -40,19 +45,20 @@ function Home() {
       >
         <img src="/onna-wordmark.png" alt="ONNA" style={{ width: 130 }} />
         <div style={{ display: "flex", gap: 36 }}>
-          {NAV_LINKS.map((label) => (
-            <span
+          {NAV_LINKS.map(({ label, to }) => (
+            <Link
               key={label}
+              to={to}
               style={{
                 fontSize: 18,
                 letterSpacing: "0.04em",
                 color: "#111",
-                cursor: "pointer",
+                textDecoration: "none",
                 whiteSpace: "nowrap",
               }}
             >
               {label}
-            </span>
+            </Link>
           ))}
         </div>
       </nav>
