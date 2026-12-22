@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 
 const SIZE = 22; // O diameter, px
-const SPEED = 160; // px per second
+const SPEED = 380; // px per second
 const TOP = 20; // px from top of page
 const DOT_SPACING = 8; // px between trail dots
-const DOT_SIZE = 10; // trailing dot graphic
+const DOT_SIZE = 7; // trailing dot graphic
 const TRAIL_GAP = 14; // px of clear space kept directly behind the O
 const EDGE_MARGIN = 24; // px gap kept from the right edge before bouncing
 const BOUNCE_MS = 220;
