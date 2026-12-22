@@ -22,3 +22,12 @@ img {
   max-width: 100%;
   display: block;
 }
+
+@keyframes onna-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
