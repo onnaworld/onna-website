@@ -159,6 +159,10 @@ function RollSettleIntro({ onSettled }) {
           top,
           width: SIZE,
           height: SIZE,
+          // Only once it's parked over the video — during the opener it's
+          // still against the plain off-white background, where this
+          // blend mode would make a pure-black shape disappear entirely.
+          mixBlendMode: phase === "settled" ? "difference" : "normal",
           transform: `rotate(${rotation}deg) scale(${scale})`,
           transformOrigin: "center",
           transition:
@@ -226,16 +230,17 @@ function HomeTest() {
             ))}
           </div>
 
+          {/* Bottom-left stack: bio sits directly above the copyright line. */}
           <div
             style={{
               position: "absolute",
-              top: "50%",
-              left: "50%",
-              transform: "translate(-50%, -50%)",
-              width: "100%",
+              bottom: MARGIN,
+              left: MARGIN,
               maxWidth: 1840,
-              padding: `0 ${MARGIN}px`,
-              textAlign: "center",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "flex-start",
+              gap: 24,
             }}
           >
             <p
@@ -245,20 +250,31 @@ function HomeTest() {
                 fontFamily: FONT,
                 lineHeight: 1.35,
                 color: "#fff",
+                textAlign: "left",
               }}
             >
               {BIO}
             </p>
 
-            <div
-              style={{
-                marginTop: 32,
-                display: "flex",
-                justifyContent: "center",
-                gap: 48,
-                fontFamily: SYSTEM_FONT,
-              }}
-            >
+            <div className="home-nav-link" style={{ fontFamily: FONT, color: "#fff", mixBlendMode: "difference" }}>
+              <span style={{ fontFamily: "\"Helvetica Neue\", Helvetica, Arial, sans-serif" }}>&copy;</span> 2027 ONNA.
+              All rights reserved
+            </div>
+          </div>
+
+          {/* Bottom-right stack: clocks sit directly above Privacy Policy. */}
+          <div
+            style={{
+              position: "absolute",
+              bottom: MARGIN,
+              right: MARGIN,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "flex-end",
+              gap: 24,
+            }}
+          >
+            <div style={{ display: "flex", gap: 48, fontFamily: SYSTEM_FONT }}>
               <span className="home-bio" style={{ color: "#fff" }}>
                 DXB {dxb}
               </span>
@@ -266,23 +282,15 @@ function HomeTest() {
                 NYC {nyc}
               </span>
             </div>
-          </div>
 
-          <div
-            className="home-nav-link"
-            style={{ position: "absolute", bottom: MARGIN, left: MARGIN, fontFamily: FONT, color: "#fff" }}
-          >
-            <span style={{ fontFamily: "\"Helvetica Neue\", Helvetica, Arial, sans-serif" }}>&copy;</span> 2027 ONNA.
-            All rights reserved
+            <Link
+              to="/privacy"
+              className="home-nav-link home-link"
+              style={{ fontFamily: FONT, color: "#fff", mixBlendMode: "difference" }}
+            >
+              Privacy Policy
+            </Link>
           </div>
-
-          <Link
-            to="/privacy"
-            className="home-nav-link home-link"
-            style={{ position: "absolute", bottom: MARGIN, right: MARGIN, fontFamily: FONT, color: "#fff" }}
-          >
-            Privacy Policy
-          </Link>
         </div>
       )}
 
