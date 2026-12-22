@@ -2,6 +2,28 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { FONT } from "../font";
 
+// Unica77 is missing a proper glyph for ":" (renders as a stray dot) —
+// same bug as elsewhere on the site, so the clocks need the system
+// font stack instead.
+const SYSTEM_FONT = "\"Helvetica Neue\", Helvetica, Arial, sans-serif";
+
+function useClock(timeZone) {
+  const [time, setTime] = useState(() => formatTime(timeZone));
+  useEffect(() => {
+    const id = setInterval(() => setTime(formatTime(timeZone)), 30000);
+    return () => clearInterval(id);
+  }, [timeZone]);
+  return time;
+}
+
+function formatTime(timeZone) {
+  try {
+    return new Intl.DateTimeFormat("en-US", { timeZone, hour: "numeric", minute: "2-digit", hour12: true }).format(new Date());
+  } catch {
+    return "";
+  }
+}
+
 // Experimental alternative to Home.jsx, kept at /home-test for
 // comparison rather than replacing the live homepage. Same rolling O
 // as the real site (off the left edge, across the vertical middle,
@@ -95,14 +117,17 @@ function RollSettleIntro({ onSettled }) {
 
   const risenOrSettled = phase === "rising" || phase === "settled";
   const top = risenOrSettled ? MARGIN : startRef.current.y - SIZE / 2;
-  const dotTop = risenOrSettled ? MARGIN + SIZE / 2 - DOT_SIZE / 2 : startRef.current.y - DOT_SIZE / 2;
+  const dotTop = startRef.current.y - DOT_SIZE / 2;
   const rotation = risenOrSettled ? 0 : rotationRef.current;
   const scale = phase === "bounce" ? "0.72,1.18" : "1,1";
   const riseTransition = `top ${RISE_MS}ms cubic-bezier(.3,.7,.2,1)`;
 
+  // Dots are an opener-only flourish — they don't rise with the O, just
+  // disappear once it starts settling into the corner.
+  const showDots = phase === "rolling" || phase === "bounce";
   const frontX = xRef.current + SIZE / 2;
   const travelled = frontX - (startRef.current.x + SIZE / 2);
-  const dotCount = Math.max(0, Math.floor((travelled - TRAIL_GAP) / DOT_SPACING) + 1);
+  const dotCount = showDots ? Math.max(0, Math.floor((travelled - TRAIL_GAP) / DOT_SPACING) + 1) : 0;
   const dots = Array.from({ length: dotCount }, (_, i) => startRef.current.x + SIZE / 2 + i * DOT_SPACING);
 
   return (
@@ -121,7 +146,6 @@ function RollSettleIntro({ onSettled }) {
             top: dotTop,
             width: DOT_SIZE,
             height: DOT_SIZE,
-            transition: phase === "rising" ? riseTransition : "none",
           }}
         />
       ))}
@@ -151,6 +175,8 @@ function RollSettleIntro({ onSettled }) {
 
 function HomeTest() {
   const [revealed, setRevealed] = useState(false);
+  const dxb = useClock("Asia/Dubai");
+  const nyc = useClock("America/New_York");
 
   return (
     <div style={{ minHeight: "100vh", background: "#FAF9F6" }}>
@@ -200,25 +226,47 @@ function HomeTest() {
             ))}
           </div>
 
-          <p
-            className="home-bio"
+          <div
             style={{
               position: "absolute",
               top: "50%",
               left: "50%",
               transform: "translate(-50%, -50%)",
               width: "100%",
-              maxWidth: 920,
-              margin: 0,
+              maxWidth: 1840,
               padding: `0 ${MARGIN}px`,
               textAlign: "center",
-              fontFamily: FONT,
-              lineHeight: 1.35,
-              color: "#fff",
             }}
           >
-            {BIO}
-          </p>
+            <p
+              className="home-bio"
+              style={{
+                margin: 0,
+                fontFamily: FONT,
+                lineHeight: 1.35,
+                color: "#fff",
+              }}
+            >
+              {BIO}
+            </p>
+
+            <div
+              style={{
+                marginTop: 32,
+                display: "flex",
+                justifyContent: "center",
+                gap: 48,
+                fontFamily: SYSTEM_FONT,
+              }}
+            >
+              <span className="home-bio" style={{ color: "#fff" }}>
+                DXB {dxb}
+              </span>
+              <span className="home-bio" style={{ color: "#fff" }}>
+                NYC {nyc}
+              </span>
+            </div>
+          </div>
 
           <div
             className="home-nav-link"
