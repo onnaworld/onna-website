@@ -3,12 +3,12 @@ import { useEffect, useRef, useState } from "react";
 const SIZE = 22; // O diameter, px
 const SPEED = 160; // px per second
 const TOP = 20; // px from top of page
-const DOT_SPACING = 16; // px between trail dots
-const DOT_SIZE = 3;
+const DOT_SPACING = 8; // px between trail dots
+const DOT_SIZE = 7; // tiny trailing O graphic
 const TRAIL_GAP = 20; // px of clear space kept directly behind the O
 const EDGE_MARGIN = 24; // px gap kept from the right edge before bouncing
 const BOUNCE_MS = 220;
-const WORDMARK_WIDTH = 150;
+const WORDMARK_WIDTH = 72;
 
 function IntroAnimation() {
   const [, setTick] = useState(0);
@@ -78,16 +78,16 @@ function IntroAnimation() {
       {dotsRef.current
         .filter((d) => frontX - d.x > TRAIL_GAP)
         .map((d) => (
-          <div
+          <img
             key={d.id}
+            src="/onna-mark.png"
+            alt=""
             style={{
               position: "absolute",
               left: d.x - DOT_SIZE / 2,
               top: TOP + SIZE / 2 - DOT_SIZE / 2,
               width: DOT_SIZE,
               height: DOT_SIZE,
-              borderRadius: "50%",
-              background: "#000",
               opacity: phase === "reveal" ? 0 : 1,
               transition: "opacity 0.4s ease",
             }}
