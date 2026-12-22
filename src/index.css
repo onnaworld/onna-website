@@ -23,9 +23,11 @@ img {
   display: block;
 }
 
+/* Full-bleed to match Nav exactly (Nav has no max-width cap either) —
+   a max-width here while Nav has none made the content column look
+   tiny/centered on wide screens, misaligned from the ONNA wordmark. */
 .page-container {
-  max-width: 1440px;
-  margin: 0 auto;
+  width: 100%;
   padding-left: clamp(20px, 4vw, 48px);
   padding-right: clamp(20px, 4vw, 48px);
 }

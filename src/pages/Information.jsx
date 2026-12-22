@@ -70,11 +70,11 @@ function Information() {
         <div className="info-grid">
           <div style={LABEL}>About</div>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 24 }}>
-            <p style={{ ...BODY, maxWidth: "34rem", margin: 0 }}>{BIO}</p>
+            <p style={{ ...BODY, maxWidth: 680, margin: 0 }}>{BIO}</p>
             <img
               src="/onna-mark.png"
               alt=""
-              style={{ width: "clamp(44px, 5.5vw, 88px)", flexShrink: 0 }}
+              style={{ width: "clamp(56px, 6vw, 80px)", flexShrink: 0 }}
             />
           </div>
         </div>
