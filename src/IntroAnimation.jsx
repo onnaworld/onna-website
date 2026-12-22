@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 const SIZE = 140; // O diameter while rolling, px — confirmed right size, don't scale this by viewport
 export const MARGIN = 80; // unified page frame margin — left/right/top/bottom everywhere
-export const ROW1_TOP = 96; // top offset for the row holding ONNA, the dotted trail, and the settled O
+export const ROW1_TOP = 108; // top offset for the row holding ONNA, the dotted trail, and the settled O
 export const HEADINGS_TOP = 276; // top offset for the Work/Information/Careers row, below row 1
 export const HEADINGS_RIGHT = MARGIN + 96; // headings sit further in from the edge than the logo/O
 const SPEED = 1500; // px per second — constant roll speed (wider screens just take longer)
@@ -77,7 +77,11 @@ function IntroAnimation({ onSettled }) {
   const frontX = xRef.current + SIZE / 2;
   const travelled = frontX - (startRef.current.x + SIZE / 2);
   const dotCount = Math.max(0, Math.floor((travelled - TRAIL_GAP) / DOT_SPACING) + 1);
-  const dots = Array.from({ length: dotCount }, (_, i) => startRef.current.x + SIZE / 2 + i * DOT_SPACING);
+  // Clipped to MARGIN so the trail never renders past the page's left
+  // inset, same as everything else.
+  const dots = Array.from({ length: dotCount }, (_, i) => startRef.current.x + SIZE / 2 + i * DOT_SPACING).filter(
+    (dx) => dx - DOT_SIZE / 2 >= MARGIN
+  );
 
   const risenOrSettled = phase === "rising" || phase === "settled";
   const top = risenOrSettled ? ROW1_TOP : startRef.current.y - SIZE / 2;

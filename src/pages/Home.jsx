@@ -3,7 +3,10 @@ import { Link } from "react-router-dom";
 import IntroAnimation, { MARGIN, ROW1_TOP, HEADINGS_TOP, HEADINGS_RIGHT } from "../IntroAnimation";
 import { FONT } from "../font";
 
-const BIO = `ONNA is a creative production company based in New York and Dubai. Working across fashion, luxury, hospitality, and culture, the studio produces campaigns, films, photography, and branded content designed to translate across international markets.`;
+// Unica77 is missing a proper glyph for ":" (renders as a stray dot),
+// same bug documented on Information/Careers — the clock column needs
+// the system stack instead.
+const SYSTEM_FONT = "\"Helvetica Neue\", Helvetica, Arial, sans-serif";
 
 const NAV_LINKS = [
   { label: "Work", to: "/work" },
@@ -125,14 +128,16 @@ function Home() {
             color: "#111",
           }}
         >
-          {BIO}
+          ONNA is a creative production company based in <strong>Dubai</strong> and <strong>New York</strong>. Working
+          across fashion, luxury, hospitality, and culture, the studio produces campaigns, films, photography, and
+          branded content designed to translate across international markets.
         </p>
 
-        <div style={{ fontFamily: FONT, flexShrink: 0 }}>
-          <div className="home-nav-link" style={{ color: "#111" }}>
+        <div style={{ fontFamily: SYSTEM_FONT, flexShrink: 0 }}>
+          <div className="home-bio" style={{ color: "#111" }}>
             DXB {dxb}
           </div>
-          <div className="home-nav-link" style={{ color: "#111", marginTop: 8 }}>
+          <div className="home-bio" style={{ color: "#111", marginTop: "1em" }}>
             NYC {nyc}
           </div>
         </div>
