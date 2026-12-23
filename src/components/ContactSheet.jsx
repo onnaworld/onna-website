@@ -14,6 +14,11 @@ const NEAR_MARGIN = "1200px 0px";
 const VIEW_MARGIN = "100px 0px";
 const FILL = { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" };
 
+// Cache-buster: bump whenever an existing /work file is replaced under
+// the same name, so browsers holding the old copy fetch the new one.
+const ASSET_VERSION = "2";
+const bust = (url) => `${url}?v=${ASSET_VERSION}`;
+
 function useInView(ref, rootMargin, once) {
   const [inView, setInView] = useState(false);
   useEffect(() => {
@@ -54,7 +59,7 @@ function Media({ src }) {
     else v.pause();
   }, [visible, mountVideo]);
 
-  const still = isVideo ? src.replace(/\.mp4$/, ".jpg") : src;
+  const still = bust(isVideo ? src.replace(/\.mp4$/, ".jpg") : src);
 
   return (
     <div ref={boxRef} style={{ position: "relative", width: "100%", height: "100%", background: "#efefed" }}>
@@ -62,7 +67,7 @@ function Media({ src }) {
       {mountVideo && (
         <video
           ref={videoRef}
-          src={src}
+          src={bust(src)}
           muted
           loop
           playsInline

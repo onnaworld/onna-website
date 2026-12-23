@@ -426,3 +426,25 @@ ul > li::before {
     flex: 0 0 calc(124vw + 10px);
   }
 }
+
+/* Information > About: the two registered entities, side by side
+   under the About copy; stacked on a phone. */
+.entities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  column-gap: 64px;
+  row-gap: 28px;
+  margin-top: 36px;
+}
+
+@media (max-width: 767px) {
+  .entities {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Pillar service lists run at line-height 1.8, so centre the O
+   bullet on that taller line (half the line minus half the 9px mark). */
+.pillar-row li::before {
+  top: calc(0.9em - 4.5px);
+}

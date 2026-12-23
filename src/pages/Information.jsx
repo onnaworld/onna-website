@@ -8,7 +8,15 @@ import EmailLink from "../components/EmailLink";
 // content instead.
 const FONT = "\"Helvetica Neue\", Helvetica, Arial, sans-serif";
 
-const BIO = `ONNA is a creative production company based in Dubai and New York, working across fashion, luxury, hospitality, and culture. We produce stills & motion campaigns, editorials and branded content designed to translate across international markets.`;
+// Distinct from the homepage bio (which already introduces who ONNA is),
+// this one is about how the studio works.
+const ABOUT = `We turn ambitious ideas into finished work. ONNA leads every production from first budget to final delivery, pairing a trusted network of crews, talent and locations across the Gulf, the United States and beyond with the calm, exacting process that the world's leading luxury and hospitality brands expect.`;
+
+// Registered entities, shown beneath the About copy.
+const ENTITIES = [
+  { city: "Dubai", name: "ONNA Film TV Radio Production Services LLC", address: "Business Bay, Dubai" },
+  { city: "New York", name: "ONNA Production LLC", address: "Brooklyn, New York" },
+];
 
 const PILLARS = [
   {
@@ -53,7 +61,18 @@ function Information() {
         {/* Row 1 — About */}
         <div className="info-grid">
           <div className="strip-label">01. About</div>
-          <p className="info-about">{BIO}</p>
+          <div>
+            <p className="info-about">{ABOUT}</p>
+            <div className="entities">
+              {ENTITIES.map((e) => (
+                <div key={e.city}>
+                  <div className="info-micro" style={{ marginBottom: 10 }}>{e.city}</div>
+                  <div className="info-body" style={{ color: "#111" }}>{e.name}</div>
+                  <div className="info-body-muted">{e.address}</div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div style={DIVIDER} />
@@ -99,11 +118,13 @@ function Information() {
                 >
                   <div className="info-heading">{p.offer}</div>
                   <div className="info-body-muted" style={{ paddingRight: 24 }}>{p.description}</div>
-                  <div className="info-body" style={{ lineHeight: 1.8 }}>
+                  {/* Plain <ul>: the site-wide list style gives each
+                      service the O mark as its bullet. */}
+                  <ul className="info-body" style={{ lineHeight: 1.8, margin: 0, padding: 0 }}>
                     {p.services.map((s) => (
-                      <div key={s}>{s}</div>
+                      <li key={s}>{s}</li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               ))}
             </div>
