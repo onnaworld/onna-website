@@ -208,7 +208,6 @@ function Frame({ number, marked, hovered, dimmed, src, onClick, onHoverStart, on
   return (
     <div
       style={{
-        flex: "1 1 0",
         minWidth: 0,
         opacity: dimmed ? 0.75 : 1,
         transition: "opacity 250ms ease",
@@ -278,7 +277,7 @@ function Strip({ index, project }) {
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div style={{ display: "flex", gap: 12, width: "100%" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(5, minmax(0, 1fr))", gap: 12, width: "100%" }}>
         {frames.map((frame, i) => (
           <Frame
             key={i}
