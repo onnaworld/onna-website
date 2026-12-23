@@ -2,8 +2,10 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 
 // Archival contact-sheet strips: a fixed-height row per project, every
-// frame hard-locked to 16:9 (object-fit: cover, zero border-radius) —
+// frame hard-locked to 3:2 (object-fit: cover, zero border-radius) —
 // one uniform grid template for every strip, stills or motion alike.
+// 3:2 (rather than 16:9) so a landscape tile sits closer in height to
+// the portrait stills' 4:5 box without touching each column's width.
 // A frame's own native aspect ratio (stored on project.frames for a
 // future /work/[slug] case-study page's diptych/triptych spreads) is
 // never used for this page's layout. Monospace frame numbers
@@ -24,7 +26,7 @@ const PORTRAIT = 3 / 4;
 // Every contact-sheet tile's enforced display aspect, keyed by a
 // frame's own orientation — independent of its stored native aspect
 // (kept on frame.aspect for a future case-study page's spreads).
-const ORIENTATION_ASPECT = { landscape: 16 / 9, portrait: 4 / 5 };
+const ORIENTATION_ASPECT = { landscape: 3 / 2, portrait: 4 / 5 };
 
 // Shared left-rail geometry lives in index.css (.ws-row): every row
 // (strip, Selected Covers, Archive) uses the same fixed 280px left
@@ -45,6 +47,10 @@ const ORIENTATION_ASPECT = { landscape: 16 / 9, portrait: 4 / 5 };
 // { src, aspect }. Projects with no frames yet (real assets pending)
 // still render as placeholder tiles; frames: [] is the one honest way
 // to say "not shot yet" rather than faking a count.
+//
+// Rule: whenever a project's frame set includes a logo/wordmark gif
+// (e.g. Aman, One&Only, Columbia, Nike), that frame always goes first
+// — it's the strip's thumbnail, not just one clip among five.
 export const PROJECTS = [
   {
     slug: "moonlight-basin",
@@ -85,10 +91,10 @@ export const PROJECTS = [
     featured: true,
     frames: [
       { src: "/work/cipriani/1.gif", aspect: LANDSCAPE },
-      { src: "/work/cipriani/2.jpg", aspect: 933 / 1400 },
-      { src: "/work/cipriani/3.jpg", aspect: 933 / 1400 },
-      { src: "/work/cipriani/4.jpg", aspect: 1400 / 933 },
-      { src: "/work/cipriani/5.jpg", aspect: 933 / 1400 },
+      { src: "/work/cipriani/2.gif", aspect: LANDSCAPE },
+      { src: "/work/cipriani/3.gif", aspect: LANDSCAPE },
+      { src: "/work/cipriani/4.gif", aspect: LANDSCAPE },
+      { src: "/work/cipriani/5.gif", aspect: LANDSCAPE },
     ],
   },
   {
@@ -104,6 +110,36 @@ export const PROJECTS = [
       { src: "/work/aman-new-york/3.gif", aspect: LANDSCAPE },
       { src: "/work/aman-new-york/4.gif", aspect: LANDSCAPE },
       { src: "/work/aman-new-york/5.gif", aspect: LANDSCAPE },
+    ],
+  },
+  {
+    slug: "nike",
+    title: "Nike, Vomero 18",
+    category: "Commercial",
+    location: null,
+    year: null,
+    featured: true,
+    frames: [
+      { src: "/work/nike/1.gif", aspect: LANDSCAPE },
+      { src: "/work/nike/2.gif", aspect: LANDSCAPE },
+      { src: "/work/nike/3.gif", aspect: LANDSCAPE },
+      { src: "/work/nike/4.gif", aspect: LANDSCAPE },
+      { src: "/work/nike/5.gif", aspect: LANDSCAPE },
+    ],
+  },
+  {
+    slug: "columbia",
+    title: "Columbia, Ramadan Activation",
+    category: "Commercial",
+    location: null,
+    year: null,
+    featured: true,
+    frames: [
+      { src: "/work/columbia/1.gif", aspect: LANDSCAPE },
+      { src: "/work/columbia/2.gif", aspect: LANDSCAPE },
+      { src: "/work/columbia/3.gif", aspect: LANDSCAPE },
+      { src: "/work/columbia/4.gif", aspect: LANDSCAPE },
+      { src: "/work/columbia/5.gif", aspect: LANDSCAPE },
     ],
   },
   {
@@ -146,21 +182,6 @@ export const PROJECTS = [
     frames: [], // real frames pending
   },
   {
-    slug: "nike",
-    title: "Nike, Vomero 18",
-    category: "Commercial",
-    location: null,
-    year: null,
-    featured: true,
-    frames: [
-      { src: "/work/nike/1.jpg", aspect: 1049 / 1400 },
-      { src: "/work/nike/2.gif", aspect: LANDSCAPE },
-      { src: "/work/nike/3.gif", aspect: LANDSCAPE },
-      { src: "/work/nike/4.jpg", aspect: 1120 / 1400 },
-      { src: "/work/nike/5.jpg", aspect: 1120 / 1400 },
-    ],
-  },
-  {
     slug: "hh-sunrise-valley",
     title: "H&H, Sunrise Valley",
     category: "Hospitality",
@@ -168,21 +189,6 @@ export const PROJECTS = [
     year: null,
     featured: false,
     frames: [], // real frames pending
-  },
-  {
-    slug: "columbia",
-    title: "Columbia, Ramadan Activation",
-    category: "Commercial",
-    location: null,
-    year: null,
-    featured: true,
-    frames: [
-      { src: "/work/columbia/1.gif", aspect: LANDSCAPE },
-      { src: "/work/columbia/2.gif", aspect: LANDSCAPE },
-      { src: "/work/columbia/3.gif", aspect: LANDSCAPE },
-      { src: "/work/columbia/4.gif", aspect: LANDSCAPE },
-      { src: "/work/columbia/5.gif", aspect: LANDSCAPE },
-    ],
   },
 ];
 
@@ -216,7 +222,7 @@ const PLACEHOLDER_FRAMES = Array.from({ length: 5 }, () => ({ src: null, orienta
 // deliberately hand-curated rather than random/jittery.
 const MARK_PATTERN = [2, 0, 3, 1, 4];
 
-// Each frame is hard-locked to its orientation's box — 16:9 by
+// Each frame is hard-locked to its orientation's box — 3:2 by
 // default, 4:5 for a project/frame explicitly marked portrait — equal
 // grid columns divide the row evenly regardless, object-fit: cover
 // crops whatever the source's native ratio actually is.
@@ -235,7 +241,7 @@ function Frame({ number, marked, hovered, dimmed, src, orientation = "landscape"
       <div
         style={{
           fontFamily: MONO,
-          fontSize: 11,
+          fontSize: 12,
           lineHeight: 1.2,
           letterSpacing: "0.03em",
           color: "#111",
@@ -283,7 +289,7 @@ function Frame({ number, marked, hovered, dimmed, src, orientation = "landscape"
               <span
                 style={{
                   fontFamily: MONO,
-                  fontSize: 9,
+                  fontSize: 10,
                   letterSpacing: "0.04em",
                   color: "#a3a3a3",
                   textAlign: "center",
@@ -318,8 +324,8 @@ function Strip({ index, project }) {
       <div
         style={{
           fontFamily: MONO,
-          fontSize: 11,
-          letterSpacing: "0.04em",
+          fontSize: 14,
+          letterSpacing: "0.03em",
           color: "#111",
           textTransform: "uppercase",
           whiteSpace: "nowrap",
@@ -360,8 +366,8 @@ function CoversShelf() {
       <div
         style={{
           fontFamily: MONO,
-          fontSize: 11,
-          letterSpacing: "0.04em",
+          fontSize: 13,
+          letterSpacing: "0.03em",
           color: "#a3a3a3",
           textTransform: "uppercase",
           whiteSpace: "nowrap",
@@ -394,7 +400,7 @@ function CoversShelf() {
                 style={{
                   marginTop: 6,
                   fontFamily: MONO,
-                  fontSize: 11,
+                  fontSize: 13,
                   letterSpacing: "0.03em",
                   color: "#111",
                   textTransform: "uppercase",
@@ -408,7 +414,7 @@ function CoversShelf() {
                 style={{
                   marginTop: 2,
                   fontFamily: MONO,
-                  fontSize: 10,
+                  fontSize: 12,
                   letterSpacing: "0.03em",
                   color: "#a3a3a3",
                   textTransform: "uppercase",
@@ -440,8 +446,8 @@ function ArchiveTable() {
       <div
         style={{
           fontFamily: MONO,
-          fontSize: 11,
-          letterSpacing: "0.04em",
+          fontSize: 13,
+          letterSpacing: "0.03em",
           color: "#a3a3a3",
           textTransform: "uppercase",
           whiteSpace: "nowrap",
@@ -457,8 +463,8 @@ function ArchiveTable() {
             padding: "0 0 10px",
             borderBottom: "1px solid #eaeaea",
             fontFamily: MONO,
-            fontSize: 10,
-            letterSpacing: "0.04em",
+            fontSize: 12,
+            letterSpacing: "0.03em",
             color: "#a3a3a3",
             textTransform: "uppercase",
           }}
@@ -478,7 +484,7 @@ function ArchiveTable() {
               padding: "10px 0",
               borderBottom: "1px solid #eaeaea",
               fontFamily: MONO,
-              fontSize: 12,
+              fontSize: 14,
               letterSpacing: "0.02em",
               color: "#737373",
             }}
