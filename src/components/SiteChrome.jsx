@@ -204,6 +204,10 @@ function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", 
 
       {fade && (
         <>
+          {/* Sized to actually clear the real chrome (the O sits
+              MARGIN..MARGIN+SIZE, nav links sit at HEADINGS_TOP), not
+              just a generic header height — solid through that zone,
+              then a soft fade toward the content below. */}
           <div
             aria-hidden="true"
             style={{
@@ -211,10 +215,10 @@ function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", 
               top: 0,
               left: 0,
               right: 0,
-              height: 150,
-              background: `linear-gradient(to bottom, rgba(${fadeColor},0.9) 0%, rgba(${fadeColor},0) 100%)`,
+              height: 340,
+              background: `linear-gradient(to bottom, rgba(${fadeColor},1) 0px, rgba(${fadeColor},1) 280px, rgba(${fadeColor},0) 340px)`,
               pointerEvents: "none",
-              zIndex: 30,
+              zIndex: 40,
             }}
           />
           <div
@@ -224,10 +228,10 @@ function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", 
               bottom: 0,
               left: 0,
               right: 0,
-              height: 120,
-              background: `linear-gradient(to top, rgba(${fadeColor},0.9) 0%, rgba(${fadeColor},0) 100%)`,
+              height: 240,
+              background: `linear-gradient(to top, rgba(${fadeColor},1) 0px, rgba(${fadeColor},1) 190px, rgba(${fadeColor},0) 240px)`,
               pointerEvents: "none",
-              zIndex: 30,
+              zIndex: 40,
             }}
           />
         </>
@@ -243,7 +247,7 @@ function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", 
           fontFamily: FONT,
           opacity: showChrome ? 1 : 0,
           transition: "opacity 450ms ease",
-          zIndex: 40,
+          zIndex: 50,
         }}
       >
         {NAV_LINKS.map(({ label, to }) => (
@@ -278,7 +282,7 @@ function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", 
           gap: 36,
           opacity: showChrome ? 1 : 0,
           transition: "opacity 450ms ease",
-          zIndex: 40,
+          zIndex: 50,
         }}
       >
         {leftExtra}
@@ -300,7 +304,7 @@ function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", 
           gap: 24,
           opacity: showChrome ? 1 : 0,
           transition: "opacity 450ms ease",
-          zIndex: 40,
+          zIndex: 50,
         }}
       >
         <div style={{ display: "flex", gap: 48, fontFamily: SYSTEM_FONT }}>

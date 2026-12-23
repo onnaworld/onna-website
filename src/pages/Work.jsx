@@ -14,7 +14,7 @@ function Work() {
           maxWidth: 1440,
           margin: "0 auto",
           paddingTop: CONTENT_TOP,
-          paddingBottom: MARGIN,
+          paddingBottom: MARGIN + 160, // clears the fixed footer's fade band + its own text block
           paddingLeft: "clamp(24px, 4vw, 64px)",
           paddingRight: "clamp(24px, 4vw, 64px)",
           opacity: showContent ? 1 : 0,

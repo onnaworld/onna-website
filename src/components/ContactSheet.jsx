@@ -45,7 +45,11 @@ export const PROJECTS = [
     media: ["/work/oysho/1.png", "/work/oysho/2.png", "/work/oysho/3.png", "/work/oysho/4.png", "/work/oysho/5.png"],
   },
   { title: "Nike, Vomero Launch" },
-  { title: "Aman, Amansamar" },
+  {
+    title: "Aman, Amansamar",
+    aspects: [LANDSCAPE, LANDSCAPE, LANDSCAPE, LANDSCAPE, 1096 / 1400], // last frame is the real portrait still
+    media: ["/work/aman/1.gif", "/work/aman/2.gif", "/work/aman/3.gif", "/work/aman/4.gif", "/work/aman/5.jpg"],
+  },
   { title: "Vogue Arabia, Yasmin Mansoor" },
   { title: "Columbia, Ramadan" },
   { title: "Cipriani, Mr. C Residences" },
@@ -68,11 +72,30 @@ function defaultAspects(rowIndex) {
 // deliberately hand-curated rather than random/jittery.
 const MARK_PATTERN = [2, 0, 3, 1, 4];
 
-function Frame({ number, aspect, marked, media, onClick }) {
-  const isPortrait = aspect < 1;
-
+// Hand-ruled single-stroke frame: each edge is its own slightly bowed
+// line that overshoots past the corner, the way a marker line drawn
+// against a straightedge doesn't quite stop clean. non-scaling-stroke
+// keeps the line weight even though the viewBox is stretched to a
+// non-square tile.
+function MarkerBorder() {
+  const stroke = { fill: "none", stroke: "rgba(20,20,20,0.82)", strokeWidth: 1.3, strokeLinecap: "round", vectorEffect: "non-scaling-stroke" };
   return (
-    <div style={isPortrait ? { flex: "0 0 auto", height: "100%" } : { flex: "1 1 0", minWidth: 0, height: "100%" }}>
+    <svg
+      viewBox="0 0 100 100"
+      preserveAspectRatio="none"
+      style={{ position: "absolute", inset: -4, width: "calc(100% + 8px)", height: "calc(100% + 8px)", pointerEvents: "none" }}
+    >
+      <path d="M -3 3.5 Q 50 1.5 103 2.5" {...stroke} />
+      <path d="M 97.5 -3 Q 99.5 50 98.5 103" {...stroke} />
+      <path d="M 103 96.5 Q 50 98.5 -3 97.5" {...stroke} />
+      <path d="M 2.5 103 Q 0.5 50 1.5 -3" {...stroke} />
+    </svg>
+  );
+}
+
+function Frame({ number, aspect, marked, media, onClick }) {
+  return (
+    <div style={{ flex: "0 0 auto", height: "100%" }}>
       <div
         style={{
           fontFamily: MONO,
@@ -92,29 +115,29 @@ function Frame({ number, aspect, marked, media, onClick }) {
         style={{
           position: "relative",
           height: `calc(${STRIP_HEIGHT} - 1.2em - 6px)`,
-          ...(isPortrait ? { aspectRatio: aspect } : { width: "100%" }),
+          aspectRatio: aspect,
           cursor: "pointer",
-          border: marked ? "1px solid rgba(20,20,20,0.75)" : "1px solid transparent",
-          boxSizing: "border-box",
-          overflow: "hidden",
         }}
       >
-        {media ? (
-          <img
-            src={media}
-            alt=""
-            loading="lazy"
-            style={{ width: "100%", height: "100%", objectFit: "cover", filter: VIBRANT_FILTER }}
-          />
-        ) : (
-          <div
-            style={{
-              width: "100%",
-              height: "100%",
-              background: "linear-gradient(145deg, #ededeb, #d8d6d2)",
-            }}
-          />
-        )}
+        <div style={{ width: "100%", height: "100%", overflow: "hidden" }}>
+          {media ? (
+            <img
+              src={media}
+              alt=""
+              loading="lazy"
+              style={{ width: "100%", height: "100%", objectFit: "cover", filter: VIBRANT_FILTER }}
+            />
+          ) : (
+            <div
+              style={{
+                width: "100%",
+                height: "100%",
+                background: "linear-gradient(145deg, #ededeb, #d8d6d2)",
+              }}
+            />
+          )}
+        </div>
+        {marked && <MarkerBorder />}
       </div>
     </div>
   );
