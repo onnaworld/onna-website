@@ -151,7 +151,7 @@ const cellStyle = { textAlign: "left", verticalAlign: "top", padding: "14px 20px
 
 function Table({ rows }) {
   return (
-    <table style={{ width: "100%", borderCollapse: "collapse", margin: "24px 0", fontSize: 16 }}>
+    <table style={{ width: "100%", borderCollapse: "collapse", margin: "24px 0", fontSize: 15 }}>
       <thead>
         <tr>
           <th style={{ ...cellStyle, fontWeight: 600, borderBottom: "2px solid #111" }}>Purpose</th>

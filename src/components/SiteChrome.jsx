@@ -21,8 +21,8 @@ export const BREAKPOINT = 767;
 function computeMetrics(isMobile) {
   const MARGIN = isMobile ? 16 : 48;
   const SIZE = isMobile ? 36 : 52; // the O mark — slick and thin, not a hero-sized logo
-  const HEADER_BAR = isMobile ? 74 : 104;
-  const FOOTER_BAR = isMobile ? 62 : 82;
+  const HEADER_BAR = isMobile ? 64 : 88;
+  const FOOTER_BAR = isMobile ? 54 : 68;
   const oTop = (HEADER_BAR - SIZE) / 2 - (isMobile ? 10 : 14); // nudged up slightly so the nav line sits under it within the same bar, both roughly centered as a pair
   return {
     isMobile,

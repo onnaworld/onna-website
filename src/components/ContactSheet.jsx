@@ -451,7 +451,7 @@ function ArchiveRow({ item, index, isOpen, onToggle }) {
                     key={i}
                     style={{
                       width: "100%",
-                      aspectRatio: LANDSCAPE,
+                      aspectRatio: tileAspect,
                       overflow: "hidden",
                       boxSizing: "border-box",
                     }}
