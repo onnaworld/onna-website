@@ -180,10 +180,11 @@ function Privacy() {
       <div
         style={{
           maxWidth: 1200,
-          paddingTop: CONTENT_TOP,
-          paddingBottom: FOOTER_BAR + 48,
+          paddingTop: CONTENT_TOP + 24,
+          paddingBottom: FOOTER_BAR + 72,
           paddingLeft: CONTENT_MARGIN,
           paddingRight: CONTENT_MARGIN,
+          zoom: 0.9,
         }}
       >
         <Link to="/" className="info-label" style={{ display: "inline-block", marginBottom: 32, textDecoration: "none" }}>

@@ -418,3 +418,11 @@ ul > li::before {
     min-width: 100%;
   }
 }
+
+/* A frame spanning two columns (e.g. Yasmin Mansour's wide shot) keeps
+   double width in the mobile swipe strip too. */
+@media (max-width: 767px) {
+  .ws-frame-tile.ws-frame-wide {
+    flex: 0 0 calc(124vw + 10px);
+  }
+}

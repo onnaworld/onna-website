@@ -13,13 +13,14 @@ function Work() {
       <div
         style={{
           maxWidth: 1440,
-          paddingTop: CONTENT_TOP,
-          paddingBottom: FOOTER_BAR + 24, // clears the thin fixed footer bar
+          paddingTop: CONTENT_TOP + 24,
+          paddingBottom: FOOTER_BAR + 48, // clears the thin fixed footer bar, plus extra breathing room
           paddingLeft: CONTENT_MARGIN,
           paddingRight: CONTENT_MARGIN,
           opacity: showContent ? 1 : 0,
           transform: showContent ? "translateY(0)" : "translateY(8px)",
           transition: "opacity 250ms ease, transform 250ms ease",
+          zoom: 0.9,
         }}
       >
         <ContactSheet />

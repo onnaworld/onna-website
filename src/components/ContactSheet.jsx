@@ -268,8 +268,10 @@ export const PROJECTS = [
       { src: "/work/yasmin-mansoor/3.jpg", aspect: 908 / 1400, orientation: "portrait" },
       { src: "/work/yasmin-mansoor/4.jpg", aspect: 933 / 1400, orientation: "portrait" },
       { src: "/work/yasmin-mansoor/5.jpg", aspect: 933 / 1400, orientation: "portrait" },
-      { src: "/work/yasmin-mansoor/2.jpg", aspect: 1400 / 934, orientation: "portrait" },
-      { src: "/work/yasmin-mansoor/1.jpg", aspect: 1400 / 942, orientation: "portrait" },
+      // The wide shot (subject far right) spans the last two columns as
+      // one landscape tile, same height as the 4:5 tiles, so she isn't
+      // cropped out the way a single 4:5 box cut her off.
+      { src: "/work/yasmin-mansoor/1.jpg", aspect: 1400 / 942, orientation: "portrait", span: 2 },
     ],
   },
 ];
@@ -359,12 +361,16 @@ const MARK_PATTERN = [2, 0, 3, 1, 4];
 // default, 4:5 for a project/frame explicitly marked portrait — equal
 // grid columns divide the row evenly regardless, object-fit: cover
 // crops whatever the source's native ratio actually is.
-function Frame({ number, marked, hovered, dimmed, src, orientation = "landscape", onClick, onHoverStart, onHoverEnd }) {
+function Frame({ number, marked, hovered, dimmed, src, orientation = "landscape", span = 1, onClick, onHoverStart, onHoverEnd }) {
+  // A spanning tile (span > 1) takes several grid columns and simply
+  // stretches to the row height its 4:5/3:2 neighbours set.
+  const wide = span > 1;
   return (
     <div
-      className="ws-frame-tile"
+      className={`ws-frame-tile${wide ? " ws-frame-wide" : ""}`}
       style={{
         minWidth: 0,
+        ...(wide && { gridColumn: `span ${span}`, display: "flex", flexDirection: "column" }),
         opacity: dimmed ? 0.75 : 1,
         transition: "opacity 250ms ease",
       }}
@@ -390,7 +396,7 @@ function Frame({ number, marked, hovered, dimmed, src, orientation = "landscape"
         style={{
           position: "relative",
           width: "100%",
-          aspectRatio: ORIENTATION_ASPECT[orientation],
+          ...(wide ? { flex: 1, minHeight: 0 } : { aspectRatio: ORIENTATION_ASPECT[orientation] }),
           cursor: 'url("/onna-cursor.png") 8 8, pointer',
           boxSizing: "border-box",
           border: marked || hovered ? "1.5px solid #111111" : "1.5px solid transparent",
@@ -468,6 +474,7 @@ function Strip({ index, project }) {
             dimmed={hoveredIndex !== null && hoveredIndex !== i}
             src={frame.src}
             orientation={frame.orientation}
+            span={frame.span}
             onClick={() => setMarked(i)}
             onHoverStart={() => setHoveredIndex(i)}
             onHoverEnd={() => setHoveredIndex(null)}

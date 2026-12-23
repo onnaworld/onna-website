@@ -40,13 +40,14 @@ function Information() {
       <div
         style={{
           maxWidth: 1200,
-          paddingTop: CONTENT_TOP,
-          paddingBottom: FOOTER_BAR + 24,
+          paddingTop: CONTENT_TOP + 24,
+          paddingBottom: FOOTER_BAR + 48,
           paddingLeft: CONTENT_MARGIN,
           paddingRight: CONTENT_MARGIN,
           opacity: showContent ? 1 : 0,
           transform: showContent ? "translateY(0)" : "translateY(8px)",
           transition: "opacity 250ms ease, transform 250ms ease",
+          zoom: 0.9,
         }}
       >
         {/* Row 1 — About */}
