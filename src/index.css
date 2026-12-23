@@ -13,7 +13,7 @@
 html, body {
   margin: 0;
   padding: 0;
-  background: #ffffff;
+  background: #FAF9F6;
   color: #000000;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   cursor: url("/onna-cursor.png") 8 8, auto;
@@ -388,12 +388,18 @@ ul > li::before {
 }
 
 @media (max-width: 767px) {
+  /* Each piece gets its own grid area — two items can't share one area
+     without both getting "blockified" into overlapping full-size
+     boxes, so discipline/location/action each take their own row
+     instead of trying to combine any of them onto one line. */
   .ws-archive-row.ws-archive-data {
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto 1fr;
     grid-template-areas:
-      "index title title"
-      ".     meta  action";
-    row-gap: 4px;
+      "index    title"
+      "discipline discipline"
+      "location location"
+      "action   action";
+    row-gap: 2px;
     column-gap: 10px;
   }
   .ws-archive-row.ws-archive-data > *:nth-child(1) {
@@ -402,20 +408,16 @@ ul > li::before {
   .ws-archive-row.ws-archive-data > *:nth-child(2) {
     grid-area: title;
   }
+  .ws-archive-row.ws-archive-data > *:nth-child(3) {
+    grid-area: discipline;
+  }
+  .ws-archive-row.ws-archive-data > *:nth-child(4) {
+    grid-area: location;
+  }
   .ws-archive-row.ws-archive-data > *:nth-child(5) {
     grid-area: action;
-    justify-self: end;
-  }
-  /* Discipline + Location combine onto one muted meta line instead of
-     their own aligned columns — there's no width to spare for those
-     as separate columns once the row isn't scrolling sideways. */
-  .ws-archive-row.ws-archive-data > *:nth-child(3),
-  .ws-archive-row.ws-archive-data > *:nth-child(4) {
-    grid-area: meta;
-    display: inline;
-  }
-  .ws-archive-row.ws-archive-data > *:nth-child(3)::after {
-    content: " | ";
+    justify-self: start;
+    margin-top: 2px;
   }
   /* The header row (Index/Title/Discipline/Location/Assets) has no
      title/location data to combine — keep its five labels on one

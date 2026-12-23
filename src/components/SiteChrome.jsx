@@ -74,9 +74,9 @@ export function useChromeMetrics() {
   return computeMetrics(isMobile);
 }
 
-const SPEED = 1200; // px/s during the roll (slowed ~20% from 1500)
-const BOUNCE_MS = 250;
-const RISE_MS = 620; // bounce -> rises to the corner, upright
+const SPEED = 950; // px/s during the roll (slowed again from 1200)
+const BOUNCE_MS = 290;
+const RISE_MS = 760; // bounce -> rises to the corner, upright
 const MAX_DT = 40;
 const SEEN_KEY = "onna-intro-seen"; // sessionStorage — one play per browser session, site-wide
 
@@ -251,7 +251,7 @@ function RollSettleIntro({ onSettled, invert, metrics }) {
 // matching whatever the page's background actually is everywhere
 // else, so the bar genuinely hides scrolled content behind it instead
 // of a blur/fade trying to approximate that.
-function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", invertO = false, barColor = "#fff" }) {
+function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", invertO = false, barColor = "#FAF9F6" }) {
   const { pathname } = useLocation();
   const [showChrome, setShowChrome] = useState(false);
   const dxb = useClock("Asia/Dubai");

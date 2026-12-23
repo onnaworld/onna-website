@@ -81,7 +81,7 @@ function EmailPopup({ subject, body, onClose }) {
         aria-modal="true"
         aria-label="Email ONNA"
         onClick={(e) => e.stopPropagation()}
-        style={{ width: "100%", maxWidth: 420, background: "#fff", border: "1px solid #111", padding: "22px 24px 8px" }}
+        style={{ width: "100%", maxWidth: 420, background: "#FAF9F6", border: "1px solid #111", padding: "22px 24px 8px" }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 18 }}>
           <span style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "0.03em", textTransform: "uppercase", color: "#111" }}>

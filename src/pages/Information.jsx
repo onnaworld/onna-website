@@ -40,8 +40,8 @@ function Information() {
   const { CONTENT_MARGIN, CONTENT_TOP, FOOTER_BAR } = useChromeMetrics();
 
   return (
-    <div style={{ minHeight: "100vh", position: "relative", background: "#fff", fontFamily: FONT }}>
-      <SiteChrome onReady={() => setShowContent(true)} barColor="#fff" />
+    <div style={{ minHeight: "100vh", position: "relative", background: "#FAF9F6", fontFamily: FONT }}>
+      <SiteChrome onReady={() => setShowContent(true)} barColor="#FAF9F6" />
 
       <div
         style={{

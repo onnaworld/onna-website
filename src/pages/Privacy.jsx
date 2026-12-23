@@ -175,8 +175,8 @@ function Privacy() {
   const { CONTENT_MARGIN, CONTENT_TOP, FOOTER_BAR } = useChromeMetrics();
 
   return (
-    <div style={{ minHeight: "100vh", position: "relative", background: "#fff", fontFamily: FONT, color: "#111" }}>
-      <SiteChrome barColor="#fff" />
+    <div style={{ minHeight: "100vh", position: "relative", background: "#FAF9F6", fontFamily: FONT, color: "#111" }}>
+      <SiteChrome barColor="#FAF9F6" />
 
       <div
         style={{
