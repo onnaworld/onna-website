@@ -1,6 +1,5 @@
 import { useState } from "react";
-import SiteHeader from "../components/SiteHeader";
-import { MARGIN, LOGO_LEFT, CONTENT_TOP } from "../IntroAnimation";
+import SiteChrome, { MARGIN, CONTENT_TOP } from "../components/SiteChrome";
 
 const FONT = "\"Helvetica Neue\", Helvetica, Arial, sans-serif";
 
@@ -26,20 +25,20 @@ function Work() {
 
   return (
     <div style={{ minHeight: "100vh", background: "#fff", fontFamily: FONT }}>
-      <SiteHeader onReady={() => setShowContent(true)} />
+      <SiteChrome onReady={() => setShowContent(true)} />
 
       <div
         style={{
           paddingTop: CONTENT_TOP,
           paddingBottom: MARGIN,
-          paddingLeft: LOGO_LEFT,
+          paddingLeft: MARGIN,
           paddingRight: MARGIN,
           opacity: showContent ? 1 : 0,
           transform: showContent ? "translateY(0)" : "translateY(24px)",
           transition: "opacity 450ms ease, transform 450ms ease",
         }}
       >
-        <div style={{ display: "flex", gap: 28, borderBottom: "1px solid #eaeaea", paddingBottom: 16, marginBottom: 8 }}>
+        <div style={{ display: "flex", gap: 40, borderBottom: "1px solid #eaeaea", paddingBottom: 24, marginBottom: 12 }}>
           {CATEGORIES.map((c) => (
             <button
               key={c}
@@ -68,7 +67,7 @@ function Work() {
               justifyContent: "space-between",
               alignItems: "baseline",
               borderBottom: "1px solid #eaeaea",
-              padding: "22px 0",
+              padding: "32px 0",
             }}
           >
             <div className="info-heading">{p.title}</div>

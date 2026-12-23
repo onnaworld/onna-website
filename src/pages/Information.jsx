@@ -1,6 +1,5 @@
-import { useEffect, useState } from "react";
-import SiteHeader from "../components/SiteHeader";
-import { MARGIN, LOGO_LEFT, CONTENT_TOP } from "../IntroAnimation";
+import { useState } from "react";
+import SiteChrome, { useClock, MARGIN, CONTENT_TOP } from "../components/SiteChrome";
 
 // Content here includes &, @, and : — the Unica77 trial font is missing
 // proper glyphs for those (they render as a stray bullet), same issue
@@ -35,24 +34,7 @@ const CLIENTS = [
   ["One&Only", "Oysho", "Vogue Arabia"],
 ];
 
-const DIVIDER = { borderTop: "1px solid #eaeaea", margin: "56px 0" };
-
-function useClock(timeZone) {
-  const [time, setTime] = useState(() => formatTime(timeZone));
-  useEffect(() => {
-    const id = setInterval(() => setTime(formatTime(timeZone)), 30000);
-    return () => clearInterval(id);
-  }, [timeZone]);
-  return time;
-}
-
-function formatTime(timeZone) {
-  try {
-    return new Intl.DateTimeFormat("en-US", { timeZone, hour: "numeric", minute: "2-digit", hour12: true }).format(new Date());
-  } catch {
-    return "";
-  }
-}
+const DIVIDER = { borderTop: "1px solid #eaeaea", margin: "72px 0" };
 
 function Information() {
   const nyc = useClock("America/New_York");
@@ -61,13 +43,13 @@ function Information() {
 
   return (
     <div style={{ minHeight: "100vh", background: "#fff", fontFamily: FONT }}>
-      <SiteHeader onReady={() => setShowContent(true)} />
+      <SiteChrome onReady={() => setShowContent(true)} />
 
       <div
         style={{
           paddingTop: CONTENT_TOP,
           paddingBottom: MARGIN,
-          paddingLeft: LOGO_LEFT,
+          paddingLeft: MARGIN,
           paddingRight: MARGIN,
           opacity: showContent ? 1 : 0,
           transform: showContent ? "translateY(0)" : "translateY(24px)",
@@ -77,10 +59,7 @@ function Information() {
         {/* Row 1 — About */}
         <div className="info-grid">
           <div className="info-label">About</div>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 24 }}>
-            <p className="info-about">{BIO}</p>
-            <img src="/onna-mark.png" alt="" className="info-o-mark" style={{ flexShrink: 0 }} />
-          </div>
+          <p className="info-about">{BIO}</p>
         </div>
 
         <div style={DIVIDER} />
@@ -89,7 +68,7 @@ function Information() {
         <div className="info-grid">
           <div className="info-label">Pillars</div>
           <div>
-            <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)", columnGap: 24, marginBottom: 20 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)", columnGap: 40, marginBottom: 28 }}>
               <div className="info-micro">Offers</div>
               <div className="info-micro">Description</div>
               <div className="info-micro">Services</div>
@@ -102,8 +81,8 @@ function Information() {
                   style={{
                     display: "grid",
                     gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)",
-                    columnGap: 24,
-                    padding: "24px 0",
+                    columnGap: 40,
+                    padding: "36px 0",
                     borderTop: "1px solid #eaeaea",
                   }}
                 >
@@ -125,7 +104,7 @@ function Information() {
         {/* Row 3 — Clients */}
         <div className="info-grid">
           <div className="info-label">Clients</div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", columnGap: 24, rowGap: 12 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", columnGap: 40, rowGap: 16 }}>
             {CLIENTS.map((col, i) => (
               <div key={i}>
                 {col.map((name) => (
@@ -144,7 +123,7 @@ function Information() {
         <div className="info-grid">
           <div className="info-label">Contact</div>
           <div>
-            <p className="info-body-muted" style={{ margin: "0 0 8px" }}>
+            <p className="info-body-muted" style={{ margin: "0 0 12px" }}>
               For general inquiries and commissions, please email:
             </p>
             <a href="mailto:hello@onnaproduction.com" className="email-link">
@@ -153,12 +132,12 @@ function Information() {
 
             <div className="contact-studios">
               <div>
-                <div style={{ fontWeight: 600, color: "#111111", fontSize: 18, marginBottom: 2 }}>New York</div>
+                <div style={{ fontWeight: 600, color: "#111111", fontSize: "clamp(22px, 2vw, 34px)", marginBottom: 4 }}>New York</div>
                 <div className="info-label">Brooklyn</div>
                 <div className="info-label">NYC {nyc}</div>
               </div>
               <div>
-                <div style={{ fontWeight: 600, color: "#111111", fontSize: 18, marginBottom: 2 }}>Dubai</div>
+                <div style={{ fontWeight: 600, color: "#111111", fontSize: "clamp(22px, 2vw, 34px)", marginBottom: 4 }}>Dubai</div>
                 <div className="info-label">Business Bay</div>
                 <div className="info-label">DXB {dubai}</div>
               </div>

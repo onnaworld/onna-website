@@ -1,6 +1,5 @@
 import { useState } from "react";
-import SiteHeader from "../components/SiteHeader";
-import { MARGIN, LOGO_LEFT, CONTENT_TOP } from "../IntroAnimation";
+import SiteChrome, { MARGIN, CONTENT_TOP } from "../components/SiteChrome";
 
 // System font — avoids the Unica77 trial's missing glyphs (@, :, &, —)
 // found on the Privacy/Information pages.
@@ -74,31 +73,31 @@ function RoleRow({ role, isOpen, onToggle }) {
       <div className={`role-expand${isOpen ? " open" : ""}`}>
         <div>
           <div className="role-expand-inner" onClick={(e) => e.stopPropagation()}>
-            <div style={{ maxWidth: 640 }}>
-              <h4 style={{ fontSize: 14, color: "#a3a3a3", textTransform: "uppercase", letterSpacing: "0.02em", margin: "0 0 8px" }}>
+            <div style={{ maxWidth: 900 }}>
+              <h4 style={{ fontSize: "clamp(16px, 1.3vw, 20px)", color: "#a3a3a3", textTransform: "uppercase", letterSpacing: "0.02em", margin: "0 0 12px" }}>
                 Overview
               </h4>
-              <p style={{ fontSize: 15, lineHeight: 1.6, color: "#333", margin: "0 0 24px" }}>{role.overview}</p>
+              <p style={{ fontSize: "clamp(19px, 1.7vw, 28px)", lineHeight: 1.6, color: "#333", margin: "0 0 32px" }}>{role.overview}</p>
 
-              <h4 style={{ fontSize: 14, color: "#a3a3a3", textTransform: "uppercase", letterSpacing: "0.02em", margin: "0 0 8px" }}>
+              <h4 style={{ fontSize: "clamp(16px, 1.3vw, 20px)", color: "#a3a3a3", textTransform: "uppercase", letterSpacing: "0.02em", margin: "0 0 12px" }}>
                 Key Responsibilities
               </h4>
-              <ul style={{ margin: "0 0 24px", padding: "0 0 0 18px", fontSize: 15, lineHeight: 1.6, color: "#333" }}>
+              <ul style={{ margin: "0 0 32px", padding: "0 0 0 24px", fontSize: "clamp(19px, 1.7vw, 28px)", lineHeight: 1.6, color: "#333" }}>
                 {role.responsibilities.map((r) => (
-                  <li key={r} style={{ marginBottom: 6 }}>{r}</li>
+                  <li key={r} style={{ marginBottom: 8 }}>{r}</li>
                 ))}
               </ul>
 
-              <h4 style={{ fontSize: 14, color: "#a3a3a3", textTransform: "uppercase", letterSpacing: "0.02em", margin: "0 0 8px" }}>
+              <h4 style={{ fontSize: "clamp(16px, 1.3vw, 20px)", color: "#a3a3a3", textTransform: "uppercase", letterSpacing: "0.02em", margin: "0 0 12px" }}>
                 What We Look For
               </h4>
-              <ul style={{ margin: "0 0 28px", padding: "0 0 0 18px", fontSize: 15, lineHeight: 1.6, color: "#333" }}>
+              <ul style={{ margin: "0 0 36px", padding: "0 0 0 24px", fontSize: "clamp(19px, 1.7vw, 28px)", lineHeight: 1.6, color: "#333" }}>
                 {role.lookFor.map((r) => (
-                  <li key={r} style={{ marginBottom: 6 }}>{r}</li>
+                  <li key={r} style={{ marginBottom: 8 }}>{r}</li>
                 ))}
               </ul>
 
-              <a href={mailto(role.applySubject)} className="email-link" style={{ fontSize: 15, fontWeight: 600 }}>
+              <a href={mailto(role.applySubject)} className="email-link" style={{ fontWeight: 600 }}>
                 {role.applyLabel} &rarr;
               </a>
             </div>
@@ -115,13 +114,13 @@ function Careers() {
 
   return (
     <div style={{ minHeight: "100vh", background: "#fff", fontFamily: FONT }}>
-      <SiteHeader onReady={() => setShowContent(true)} />
+      <SiteChrome onReady={() => setShowContent(true)} />
 
       <div
         style={{
           paddingTop: CONTENT_TOP,
           paddingBottom: MARGIN,
-          paddingLeft: LOGO_LEFT,
+          paddingLeft: MARGIN,
           paddingRight: MARGIN,
           opacity: showContent ? 1 : 0,
           transform: showContent ? "translateY(0)" : "translateY(24px)",
@@ -131,22 +130,20 @@ function Careers() {
         {/* Row 1 — Intro */}
         <div className="info-grid">
           <div className="info-label">Careers</div>
-          <div>
-            <p className="info-about" style={{ fontWeight: 400 }}>
-              We are constantly seeking high-level creative and technical talent who operate at the intersection of
-              precision and cinematic storytelling. Whether you are based in New York, Dubai, or globally, we look for
-              individuals who prioritize the integrity of the process as much as the quality of the outcome.
-            </p>
-          </div>
+          <p className="info-about" style={{ fontWeight: 400 }}>
+            We are constantly seeking high-level creative and technical talent who operate at the intersection of
+            precision and cinematic storytelling. Whether you are based in New York, Dubai, or globally, we look for
+            individuals who prioritize the integrity of the process as much as the quality of the outcome.
+          </p>
         </div>
 
-        <div style={{ ...DIVIDER, margin: "56px 0 0" }} />
+        <div style={{ ...DIVIDER, margin: "72px 0 0" }} />
 
         {/* Row 2 — Open Roles */}
-        <div className="info-grid" style={{ marginTop: 32 }}>
+        <div className="info-grid" style={{ marginTop: 48 }}>
           <div className="info-label">Open Roles</div>
           <div>
-            <div className="role-row-head" style={{ padding: "0 0 16px" }}>
+            <div className="role-row-head" style={{ padding: "0 0 20px" }}>
               <div className="info-micro">Role</div>
               <div className="info-micro">Location</div>
               <div className="info-micro">Type</div>
@@ -163,17 +160,17 @@ function Careers() {
           </div>
         </div>
 
-        <div style={{ ...DIVIDER, margin: "56px 0 0" }} />
+        <div style={{ ...DIVIDER, margin: "72px 0 0" }} />
 
         {/* Row 3 — Roster */}
-        <div className="info-grid" style={{ marginTop: 32 }}>
+        <div className="info-grid" style={{ marginTop: 48 }}>
           <div className="info-label">Roster</div>
           <div>
-            <p className="info-body-muted" style={{ maxWidth: 520, margin: "0 0 20px" }}>
+            <p className="info-body-muted" style={{ maxWidth: 760, margin: "0 0 28px" }}>
               We are always expanding our global roster of line producers, production coordinators, art buyers,
               casting directors, and crew across New York, Dubai, and international shoot locations.
             </p>
-            <p className="info-body-muted" style={{ margin: "0 0 4px" }}>
+            <p className="info-body-muted" style={{ margin: "0 0 8px" }}>
               Please send your CV, portfolio &amp; day rate to:
             </p>
             <a href={mailto("Roster Submission — [Role / City]")} className="email-link">
