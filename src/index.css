@@ -76,7 +76,7 @@ img {
 
 .client-name {
   color: #111111;
-  font-size: clamp(24px, 2.2vw, 38px);
+  font-size: 14px;
   transition: color 200ms ease;
 }
 
@@ -86,7 +86,7 @@ img {
 
 .email-link {
   color: #111111 !important;
-  font-size: clamp(22px, 2vw, 34px);
+  font-size: 14px;
   text-decoration: none;
   background-image: linear-gradient(#111111, #111111);
   background-size: 0% 1px;
@@ -103,36 +103,32 @@ img {
   cursor: pointer;
 }
 
+/* 3-column, matching Information's Pillars sub-grid exactly (Role
+   Title | Location / Type | Brief status-or-link). */
 .role-row-head {
   display: grid;
-  grid-template-columns: minmax(120px, 0.9fr) minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
   column-gap: 40px;
   align-items: center;
-  padding: 36px 0;
-}
-
-@media (max-width: 1023px) {
-  .role-row-head {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    row-gap: 6px;
-  }
+  padding: 24px 0;
 }
 
 @media (max-width: 767px) {
   .role-row-head {
     grid-template-columns: minmax(0, 1fr);
+    row-gap: 6px;
   }
 }
 
 .role-title {
   color: #111111;
-  font-size: clamp(26px, 2.4vw, 42px);
+  font-size: 17px;
   transition: color 200ms ease;
 }
 
 .role-meta {
   color: #737373;
-  font-size: clamp(18px, 1.6vw, 26px);
+  font-size: 13px;
 }
 
 .role-row:hover .role-title {
@@ -141,7 +137,7 @@ img {
 
 .role-action {
   color: #a3a3a3;
-  font-size: clamp(18px, 1.6vw, 26px);
+  font-size: 13px;
   transition: color 200ms ease, transform 200ms ease;
   display: inline-block;
 }
@@ -177,44 +173,46 @@ img {
   transition: opacity 250ms ease 80ms;
 }
 
-/* Editorial type scale for Information/Careers/Work — matched to the
-   same clamp() scale as the homepage bio (.home-bio) per an explicit
-   ask to make the main content "massively bigger" to match it. */
+/* Editorial type scale for Information/Careers — a readable, modest
+   scale rather than matching the homepage bio: monospace for left-rail
+   labels/metadata, sans for the lead intro and body copy. */
 .info-label {
-  font-size: clamp(20px, 1.8vw, 30px);
+  font-family: "JetBrains Mono", "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  letter-spacing: 0.03em;
   color: #a3a3a3;
-  letter-spacing: -0.02em;
 }
 
 .info-micro {
-  font-size: clamp(16px, 1.2vw, 22px);
+  font-family: "JetBrains Mono", "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 0.03em;
   color: #a3a3a3;
-  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 
 .info-about {
-  font-size: clamp(34px, 3.4vw, 64px);
+  font-size: clamp(20px, 1.4vw, 24px);
   line-height: 1.35;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   color: #111111;
-  max-width: 1200px;
+  max-width: 68ch;
   margin: 0;
 }
 
 .info-heading {
-  font-size: clamp(28px, 2.6vw, 48px);
+  font-size: 17px;
   color: #111111;
 }
 
 .info-body {
-  font-size: clamp(20px, 1.8vw, 30px);
+  font-size: 14px;
   line-height: 1.6;
-  color: #333333;
+  color: #222222;
 }
 
 .info-body-muted {
-  font-size: clamp(20px, 1.8vw, 30px);
+  font-size: 14px;
   line-height: 1.6;
   color: #737373;
 }

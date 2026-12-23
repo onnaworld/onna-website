@@ -34,7 +34,7 @@ const CLIENTS = [
   ["One&Only", "Oysho", "Vogue Arabia"],
 ];
 
-const DIVIDER = { borderTop: "1px solid #eaeaea", margin: "72px 0" };
+const DIVIDER = { borderTop: "1px solid #eaeaea", margin: "56px 0" };
 
 function Information() {
   const nyc = useClock("America/New_York");
@@ -82,7 +82,7 @@ function Information() {
                     display: "grid",
                     gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)",
                     columnGap: 40,
-                    padding: "36px 0",
+                    padding: "24px 0",
                     borderTop: "1px solid #eaeaea",
                   }}
                 >
@@ -132,12 +132,12 @@ function Information() {
 
             <div className="contact-studios">
               <div>
-                <div style={{ fontWeight: 600, color: "#111111", fontSize: "clamp(22px, 2vw, 34px)", marginBottom: 4 }}>New York</div>
+                <div style={{ fontWeight: 600, color: "#111111", fontSize: 17, marginBottom: 4 }}>New York</div>
                 <div className="info-label">Brooklyn</div>
                 <div className="info-label">NYC {nyc}</div>
               </div>
               <div>
-                <div style={{ fontWeight: 600, color: "#111111", fontSize: "clamp(22px, 2vw, 34px)", marginBottom: 4 }}>Dubai</div>
+                <div style={{ fontWeight: 600, color: "#111111", fontSize: 17, marginBottom: 4 }}>Dubai</div>
                 <div className="info-label">Business Bay</div>
                 <div className="info-label">DXB {dubai}</div>
               </div>

@@ -63,35 +63,34 @@ function RoleRow({ role, isOpen, onToggle }) {
     <div className="role-row" style={DIVIDER} onClick={onToggle}>
       <div className="role-row-head">
         <div className="role-title">{role.title}</div>
-        <div className="role-meta">{role.location}</div>
-        <div className="role-meta">{role.type}</div>
-        <div className="role-action">
-          {isOpen ? "Close –" : "View Role +"}
+        <div className="role-meta">
+          {role.location} — {role.type}
         </div>
+        <div className="role-action">{isOpen ? "Close –" : "View Role +"}</div>
       </div>
 
       <div className={`role-expand${isOpen ? " open" : ""}`}>
         <div>
           <div className="role-expand-inner" onClick={(e) => e.stopPropagation()}>
             <div style={{ maxWidth: 900 }}>
-              <h4 style={{ fontSize: "clamp(16px, 1.3vw, 20px)", color: "#a3a3a3", textTransform: "uppercase", letterSpacing: "0.02em", margin: "0 0 12px" }}>
+              <h4 className="info-micro" style={{ margin: "0 0 12px" }}>
                 Overview
               </h4>
-              <p style={{ fontSize: "clamp(19px, 1.7vw, 28px)", lineHeight: 1.6, color: "#333", margin: "0 0 32px" }}>{role.overview}</p>
+              <p className="info-body" style={{ margin: "0 0 32px" }}>{role.overview}</p>
 
-              <h4 style={{ fontSize: "clamp(16px, 1.3vw, 20px)", color: "#a3a3a3", textTransform: "uppercase", letterSpacing: "0.02em", margin: "0 0 12px" }}>
+              <h4 className="info-micro" style={{ margin: "0 0 12px" }}>
                 Key Responsibilities
               </h4>
-              <ul style={{ margin: "0 0 32px", padding: "0 0 0 24px", fontSize: "clamp(19px, 1.7vw, 28px)", lineHeight: 1.6, color: "#333" }}>
+              <ul className="info-body" style={{ margin: "0 0 32px", padding: "0 0 0 24px" }}>
                 {role.responsibilities.map((r) => (
                   <li key={r} style={{ marginBottom: 8 }}>{r}</li>
                 ))}
               </ul>
 
-              <h4 style={{ fontSize: "clamp(16px, 1.3vw, 20px)", color: "#a3a3a3", textTransform: "uppercase", letterSpacing: "0.02em", margin: "0 0 12px" }}>
+              <h4 className="info-micro" style={{ margin: "0 0 12px" }}>
                 What We Look For
               </h4>
-              <ul style={{ margin: "0 0 36px", padding: "0 0 0 24px", fontSize: "clamp(19px, 1.7vw, 28px)", lineHeight: 1.6, color: "#333" }}>
+              <ul className="info-body" style={{ margin: "0 0 36px", padding: "0 0 0 24px" }}>
                 {role.lookFor.map((r) => (
                   <li key={r} style={{ marginBottom: 8 }}>{r}</li>
                 ))}
@@ -127,27 +126,26 @@ function Careers() {
           transition: "opacity 450ms ease, transform 450ms ease",
         }}
       >
-        {/* Row 1 — Intro */}
+        {/* Row 1 — About */}
         <div className="info-grid">
-          <div className="info-label">Careers</div>
-          <p className="info-about" style={{ fontWeight: 400 }}>
+          <div className="info-label">About</div>
+          <p className="info-about">
             We are constantly seeking high-level creative and technical talent who operate at the intersection of
             precision and cinematic storytelling. Whether you are based in New York, Dubai, or globally, we look for
             individuals who prioritize the integrity of the process as much as the quality of the outcome.
           </p>
         </div>
 
-        <div style={{ ...DIVIDER, margin: "72px 0 0" }} />
+        <div style={{ ...DIVIDER, margin: "56px 0 0" }} />
 
-        {/* Row 2 — Open Roles */}
+        {/* Row 2 — Open Roles (same 3-column sub-grid as Information's Pillars) */}
         <div className="info-grid" style={{ marginTop: 48 }}>
           <div className="info-label">Open Roles</div>
           <div>
-            <div className="role-row-head" style={{ padding: "0 0 20px" }}>
+            <div className="role-row-head" style={{ padding: "0 0 16px" }}>
               <div className="info-micro">Role</div>
-              <div className="info-micro">Location</div>
-              <div className="info-micro">Type</div>
-              <div className="info-micro">Action</div>
+              <div className="info-micro">Location / Type</div>
+              <div className="info-micro">Status</div>
             </div>
             {ROLES.map((role, i) => (
               <RoleRow
@@ -160,17 +158,17 @@ function Careers() {
           </div>
         </div>
 
-        <div style={{ ...DIVIDER, margin: "72px 0 0" }} />
+        <div style={{ ...DIVIDER, margin: "56px 0 0" }} />
 
-        {/* Row 3 — Roster */}
-        <div className="info-grid" style={{ marginTop: 48 }}>
-          <div className="info-label">Roster</div>
+        {/* Row 3 — General (inquiries + portfolio submissions) */}
+        <div className="info-grid" style={{ marginTop: 48, marginBottom: 48 }}>
+          <div className="info-label">General</div>
           <div>
-            <p className="info-body-muted" style={{ maxWidth: 760, margin: "0 0 28px" }}>
+            <p className="info-body-muted" style={{ maxWidth: 760, margin: "0 0 20px" }}>
               We are always expanding our global roster of line producers, production coordinators, art buyers,
               casting directors, and crew across New York, Dubai, and international shoot locations.
             </p>
-            <p className="info-body-muted" style={{ margin: "0 0 8px" }}>
+            <p className="info-body-muted" style={{ margin: "0 0 6px" }}>
               Please send your CV, portfolio &amp; day rate to:
             </p>
             <a href={mailto("Roster Submission — [Role / City]")} className="email-link">
