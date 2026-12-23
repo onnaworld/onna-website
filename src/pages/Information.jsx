@@ -92,6 +92,14 @@ function Information() {
             >
               Instagram
             </a>
+            <a
+              href="https://uk.linkedin.com/company/onnaproduction"
+              target="_blank"
+              rel="noreferrer"
+              className="contact-link"
+            >
+              LinkedIn
+            </a>
           </div>
         </div>
 
