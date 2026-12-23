@@ -21,6 +21,7 @@ function Home() {
         onReady={() => setRevealed(true)}
         textColor="#fff"
         blend="difference"
+        invertO
         leftExtra={
           <p
             className="home-bio"

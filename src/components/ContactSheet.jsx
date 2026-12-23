@@ -1,22 +1,22 @@
-import { useMemo, useState } from "react";
-import SiteChrome, { MARGIN, CONTENT_TOP } from "../components/SiteChrome";
+import { useState } from "react";
 
-// Archival contact-sheet mockup. Same shell as the live homepage
-// (SiteChrome: rolling O, nav, footer, clocks) — no extra nav
-// elements, filter tags, or intro heading, pure white background.
+// Archival contact-sheet strips — 5 placeholder frames per project,
+// locked to the same height with width:auto so mixed aspect ratios
+// (16:9 landscape, 4:5/3:4 portrait) sit flush without cropping, a
+// monospace frame number above each, and the project title
+// bottom-right under the 5th frame. One frame per row gets a
+// randomized SVG "china-marker" border, never the same column twice
+// in a row; clicking any frame moves it there.
 //
-// No real project stills exist yet, so each frame is a muted
-// placeholder rectangle at the aspect ratio that frame would be shot
-// in (mostly 16:9 landscape, a few 4:5/3:4 portrait, per the brief) —
-// swap in real assets by replacing the `img` field with a URL.
+// No real project stills exist yet — swap the placeholder gradient in
+// Frame for a real <img src=...> once assets are ready.
 
 const FONT = "\"Helvetica Neue\", Helvetica, Arial, sans-serif";
 const MONO = "\"SF Mono\", \"Menlo\", \"Consolas\", monospace";
-
 const FRAME_H = "clamp(160px, 18vw, 240px)";
 
 // Public, released work only — prestige order, renumbered 01-12.
-const PROJECTS = [
+export const PROJECTS = [
   { title: "One&Only, Moonlight Basin", aspects: ["16/9", "4/5", "16/9", "16/9", "3/4"] },
   { title: "Bvlgari × Vogue Arabia, Advertorial", aspects: ["3/4", "16/9", "16/9", "4/5", "16/9"] },
   { title: "Nike Vomero Launch", aspects: ["16/9", "16/9", "4/5", "16/9", "16/9"] },
@@ -132,32 +132,14 @@ function Strip({ index, project }) {
   );
 }
 
-function Projects() {
-  const [showContent, setShowContent] = useState(false);
-  // Randomized once per mount, not on every render.
-  const rows = useMemo(() => PROJECTS, []);
-
+function ContactSheet() {
   return (
-    <div style={{ minHeight: "100vh", background: "#fff", fontFamily: FONT }}>
-      <SiteChrome onReady={() => setShowContent(true)} />
-
-      <div
-        style={{
-          paddingTop: CONTENT_TOP,
-          paddingBottom: MARGIN,
-          paddingLeft: MARGIN,
-          paddingRight: MARGIN,
-          opacity: showContent ? 1 : 0,
-          transform: showContent ? "translateY(0)" : "translateY(24px)",
-          transition: "opacity 450ms ease, transform 450ms ease",
-        }}
-      >
-        {rows.map((p, i) => (
-          <Strip key={p.title} index={i} project={p} />
-        ))}
-      </div>
+    <div style={{ fontFamily: FONT }}>
+      {PROJECTS.map((p, i) => (
+        <Strip key={p.title} index={i} project={p} />
+      ))}
     </div>
   );
 }
 
-export default Projects;
+export default ContactSheet;

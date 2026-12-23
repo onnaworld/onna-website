@@ -47,7 +47,7 @@ function formatTime(timeZone) {
   }
 }
 
-function RollSettleIntro({ onSettled }) {
+function RollSettleIntro({ onSettled, invert }) {
   const [, setTick] = useState(0);
   const alreadySeenRef = useRef(
     typeof window !== "undefined" && window.sessionStorage?.getItem(SEEN_KEY) === "1"
@@ -156,11 +156,12 @@ function RollSettleIntro({ onSettled }) {
           top,
           width: SIZE,
           height: SIZE,
-          // Only once it's parked in the corner — invert(1) first turns
-          // the black ring white, so blended with "difference" it reads
-          // as a true color inversion of whatever's behind it.
-          filter: phase === "settled" ? "invert(1)" : "none",
-          mixBlendMode: phase === "settled" ? "difference" : "normal",
+          // Only on the homepage, once it's parked in the corner —
+          // invert(1) first turns the black ring white, so blended with
+          // "difference" it reads as a true color inversion of the video
+          // behind it. Every other route just keeps it plain black.
+          filter: invert && phase === "settled" ? "invert(1)" : "none",
+          mixBlendMode: invert && phase === "settled" ? "difference" : "normal",
           transform: `rotate(${rotation}deg) scale(${scale})`,
           transformOrigin: "center",
           transition:
@@ -177,7 +178,7 @@ function RollSettleIntro({ onSettled }) {
 
 // textColor/blend let Home (over video) use white+difference while
 // subpages (over a plain white background) use plain black text.
-function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal" }) {
+function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", invertO = false }) {
   const { pathname } = useLocation();
   const [showChrome, setShowChrome] = useState(false);
   const dxb = useClock("Asia/Dubai");
@@ -190,7 +191,7 @@ function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal" }
 
   return (
     <>
-      <RollSettleIntro onSettled={handleSettled} />
+      <RollSettleIntro onSettled={handleSettled} invert={invertO} />
 
       <div
         style={{
