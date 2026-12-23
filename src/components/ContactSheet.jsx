@@ -472,7 +472,7 @@ function Strip({ index, project }) {
   return (
     <motion.div
       className="ws-row"
-      style={{ marginBottom: isMobile ? 16 : 28 }}
+      style={{ marginBottom: isMobile ? 12 : 28 }}
       initial={{ opacity: 0, y: 6 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.05 }}

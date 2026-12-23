@@ -378,7 +378,7 @@ ul > li::before {
 @media (max-width: 767px) {
   .ws-row {
     grid-template-columns: 1fr;
-    row-gap: 10px;
+    row-gap: 6px;
   }
 }
 
@@ -398,7 +398,7 @@ ul > li::before {
    gives each one a bit more width within that same outer edge. */
 @media (max-width: 767px) {
   .ws-frames {
-    gap: 6px;
+    gap: 4px;
   }
 }
 
