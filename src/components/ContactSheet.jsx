@@ -314,8 +314,9 @@ const ARCHIVE = [
     category: "Hospitality",
     location: "Maldives & Dubai",
     year: null,
-    // Landscape-shot campaign: shown at the default 3:2, not 4:5.
-    frames: [1, 2, 3, 4, 5].map((n) => ({ src: `/work/ja-resorts/${n}.jpg`, aspect: LANDSCAPE })),
+    // Motion clips from the master edit, cut at 3:2 (logo end card
+    // framed right so the JA mark stays in), with .jpg posters.
+    frames: [1, 2, 3, 4, 5].map((n) => ({ src: `/work/ja-resorts/${n}.mp4`, aspect: LANDSCAPE })),
   },
   {
     title: "The Cliffs",
