@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import SiteChrome, { useChromeMetrics } from "../components/SiteChrome";
+import { withEmailLinks } from "../components/EmailLink";
 
 // Dense legal copy is full of &, curly quotes, and dashes — the Unica77
 // trial font is missing glyphs for several of those (they render as a
@@ -207,7 +208,7 @@ function Privacy() {
             {section.body.map(([sub, text], i) => (
               <div key={i} style={{ marginBottom: 14 }}>
                 {sub && <h3 className="info-body" style={{ fontWeight: 600, margin: "0 0 6px" }}>{sub}</h3>}
-                <p className="info-body" style={{ lineHeight: 1.7, margin: 0, whiteSpace: "pre-line" }}>{text}</p>
+                <p className="info-body" style={{ lineHeight: 1.7, margin: 0, whiteSpace: "pre-line" }}>{withEmailLinks(text, { subject: "Privacy Request", className: "home-link" })}</p>
               </div>
             ))}
             {section.table1 && (

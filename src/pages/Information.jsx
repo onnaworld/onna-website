@@ -1,5 +1,6 @@
 import { useState } from "react";
 import SiteChrome, { useChromeMetrics } from "../components/SiteChrome";
+import EmailLink from "../components/EmailLink";
 
 // Content here includes &, @, and : — the Unica77 trial font is missing
 // proper glyphs for those (they render as a stray bullet), same issue
@@ -61,9 +62,9 @@ function Information() {
         <div className="info-grid">
           <div className="strip-label">02. Contact</div>
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-            <a href="mailto:hello@onnaproduction.com" className="contact-link">
+            <EmailLink subject="Enquiry" className="contact-link">
               hello@onnaproduction.com
-            </a>
+            </EmailLink>
             <a
               href="https://www.instagram.com/onnaproduction/"
               target="_blank"

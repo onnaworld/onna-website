@@ -74,9 +74,9 @@ export function useChromeMetrics() {
   return computeMetrics(isMobile);
 }
 
-const SPEED = 1500; // px/s during the roll
-const BOUNCE_MS = 220;
-const RISE_MS = 550; // bounce -> rises to the corner, upright
+const SPEED = 1200; // px/s during the roll (slowed ~20% from 1500)
+const BOUNCE_MS = 250;
+const RISE_MS = 620; // bounce -> rises to the corner, upright
 const MAX_DT = 40;
 const SEEN_KEY = "onna-intro-seen"; // sessionStorage — one play per browser session, site-wide
 

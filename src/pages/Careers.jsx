@@ -1,5 +1,6 @@
 import { useState } from "react";
 import SiteChrome, { useChromeMetrics } from "../components/SiteChrome";
+import EmailLink from "../components/EmailLink";
 
 // System font — avoids the Unica77 trial's missing glyphs (@, :, &, —)
 // found on the Privacy/Information pages.
@@ -27,7 +28,7 @@ const ROLES = [
       "Calm under pressure, solution-oriented, and committed to the details.",
     ],
     applyLabel: "Apply for New York",
-    applySubject: "Freelance Producer — New York",
+    applySubject: "Application | Freelance Producer, New York",
   },
   {
     title: "Freelance Producer",
@@ -48,15 +49,14 @@ const ROLES = [
       "High taste level, operational rigor, and steady presence on set.",
     ],
     applyLabel: "Apply for Dubai",
-    applySubject: "Freelance Producer — Dubai",
+    applySubject: "Application | Freelance Producer, Dubai",
   },
 ];
 
 const DIVIDER = { borderTop: "1px solid #eaeaea" };
 
-function mailto(subject) {
-  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
-}
+// Pre-filled message body for applications and roster submissions.
+const APPLY_BODY = "Name:\nBased in:\nPortfolio / website:\nDay rate:\n\nPlease attach your CV.\n";
 
 function RoleRow({ role, isOpen, onToggle }) {
   return (
@@ -96,9 +96,9 @@ function RoleRow({ role, isOpen, onToggle }) {
                 ))}
               </ul>
 
-              <a href={mailto(role.applySubject)} className="email-link" style={{ fontWeight: 600 }}>
+              <EmailLink subject={role.applySubject} body={APPLY_BODY} className="email-link" style={{ fontWeight: 600 }}>
                 {role.applyLabel} &rarr;
-              </a>
+              </EmailLink>
             </div>
           </div>
         </div>
@@ -173,9 +173,9 @@ function Careers() {
             <p className="info-body-muted" style={{ margin: "0 0 6px" }}>
               Please send your CV, portfolio &amp; day rate to:
             </p>
-            <a href={mailto("Roster Submission — [Role / City]")} className="email-link">
+            <EmailLink subject="Roster Submission | [Role, City]" body={APPLY_BODY} className="email-link">
               {CONTACT_EMAIL}
-            </a>
+            </EmailLink>
           </div>
         </div>
       </div>
