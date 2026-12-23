@@ -186,7 +186,7 @@ export const PROJECTS = [
 const ARCHIVE = [
   { title: "Bvlgari × Vogue Arabia", category: "Fashion & Editorial", location: "Dubai", year: null },
   { title: "J.Crew", category: "Fashion & Editorial", location: "Leeds, England", year: null },
-  { title: "JA Resort, Maldives & Dubai", category: "Hospitality", location: "Maldives & Dubai", year: null },
+  { title: "JA Resort Global Campaign", category: "Hospitality", location: "Maldives & Dubai", year: null },
   { title: "The Cliffs", category: "Hospitality", location: "Dubai", year: null },
   { title: "Jumeirah, Al Bahar Villas", category: "Hospitality", location: "Dubai", year: null },
   { title: "Mastercard × SailGP, Luís Figo", category: "Commercial", location: "Abu Dhabi", year: null },
