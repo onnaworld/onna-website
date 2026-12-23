@@ -307,9 +307,30 @@ const ARCHIVE = [
       { src: "/work/j-crew/5.mp4", aspect: LANDSCAPE },
     ],
   },
-  { title: "JA Resort Global Campaign", category: "Hospitality", location: "Maldives & Dubai", year: null, frames: [] },
-  { title: "The Cliffs", category: "Hospitality", location: "Dubai", year: null, frames: [] },
-  { title: "Jumeirah, Al Bahar Villas", category: "Hospitality", location: "Dubai", year: null, frames: [] },
+  {
+    title: "JA Resort Global Campaign",
+    category: "Hospitality",
+    location: "Maldives & Dubai",
+    year: null,
+    // Landscape-shot campaign: shown at the default 3:2, not 4:5.
+    frames: [1, 2, 3, 4, 5].map((n) => ({ src: `/work/ja-resorts/${n}.jpg`, aspect: LANDSCAPE })),
+  },
+  {
+    title: "The Cliffs",
+    category: "Hospitality",
+    location: "Dubai",
+    year: null,
+    stills: true, // portrait stills, 4:5 like Bvlgari
+    frames: [1, 2, 3, 4, 5].map((n) => ({ src: `/work/the-cliffs/${n}.jpg`, aspect: LANDSCAPE })),
+  },
+  {
+    title: "Jumeirah, Al Bahar Villas",
+    category: "Hospitality",
+    location: "Dubai",
+    year: null,
+    stills: true, // portrait stills, 4:5 like Bvlgari
+    frames: [1, 2, 3, 4, 5].map((n) => ({ src: `/work/jumeirah/${n}.jpg`, aspect: LANDSCAPE })),
+  },
   {
     title: "Mastercard × SailGP, Luís Figo",
     category: "Commercial",
