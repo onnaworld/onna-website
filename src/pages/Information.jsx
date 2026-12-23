@@ -39,6 +39,7 @@ function Information() {
 
       <div
         style={{
+          maxWidth: 1200,
           paddingTop: CONTENT_TOP,
           paddingBottom: FOOTER_BAR + 24,
           paddingLeft: CONTENT_MARGIN,

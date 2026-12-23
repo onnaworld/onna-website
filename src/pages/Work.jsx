@@ -12,6 +12,7 @@ function Work() {
 
       <div
         style={{
+          maxWidth: 1200,
           paddingTop: CONTENT_TOP,
           paddingBottom: FOOTER_BAR + 24, // clears the thin fixed footer bar
           paddingLeft: CONTENT_MARGIN,

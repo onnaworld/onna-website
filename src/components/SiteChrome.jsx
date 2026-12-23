@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { FONT } from "../font";
 
 // The real homepage's chrome (rolling O, Work/Information/Careers,
 // footer), shared so every route is pixel-identical — no separate
@@ -81,8 +80,11 @@ const RISE_MS = 550; // bounce -> rises to the corner, upright
 const MAX_DT = 40;
 const SEEN_KEY = "onna-intro-seen"; // sessionStorage — one play per browser session, site-wide
 
-// Unica77 is missing a proper glyph for ":" (renders as a stray dot) —
-// the clocks need the system stack instead.
+// The whole fixed header/footer bar — nav links, copyright, clocks,
+// Privacy Policy — uses this one system stack, not the Unica77 display
+// font every other page already abandoned (missing glyphs for ":",
+// "&", "@", "©"). Keeps the chrome's typeface consistent with itself
+// and with the body copy on every page beneath it.
 export const SYSTEM_FONT = "\"Helvetica Neue\", Helvetica, Arial, sans-serif";
 
 const NAV_LINKS = [
@@ -262,17 +264,9 @@ function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", 
     onReady?.();
   };
 
-  // A barely-there fade only in the last few px at each bar's inner
-  // edge — not the old blur wash, just enough to avoid a razor-hard
-  // cutoff on a bar that's otherwise flat, solid color.
-  const headerBarBg =
-    barColor === "transparent"
-      ? "transparent"
-      : `linear-gradient(to bottom, ${barColor} 0px, ${barColor} calc(100% - 6px), transparent 100%)`;
-  const footerBarBg =
-    barColor === "transparent"
-      ? "transparent"
-      : `linear-gradient(to top, ${barColor} 0px, ${barColor} calc(100% - 6px), transparent 100%)`;
+  // Crisp, flat bar — no soft fade at the inner edge, a hard cutoff.
+  const headerBarBg = barColor;
+  const footerBarBg = barColor;
 
   return (
     <>
@@ -315,7 +309,7 @@ function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", 
           right: MARGIN,
           display: "flex",
           gap: navGap,
-          fontFamily: FONT,
+          fontFamily: SYSTEM_FONT,
           opacity: showChrome ? 1 : 0,
           transition: "opacity 450ms ease",
           zIndex: 50,
@@ -377,9 +371,8 @@ function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", 
           zIndex: 50,
         }}
       >
-        <div className="home-copyright" style={{ fontFamily: FONT, color: textColor, mixBlendMode: blend }}>
-          <span style={{ fontFamily: "\"Helvetica Neue\", Helvetica, Arial, sans-serif" }}>&copy;</span> 2027 ONNA. All
-          rights reserved
+        <div className="home-copyright" style={{ fontFamily: SYSTEM_FONT, color: textColor, mixBlendMode: blend }}>
+          &copy; 2027 ONNA. All rights reserved
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: clockGap * 1.4 }}>
@@ -395,7 +388,7 @@ function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", 
           <Link
             to="/privacy"
             className="home-nav-link home-link"
-            style={{ fontFamily: FONT, color: textColor, mixBlendMode: blend }}
+            style={{ fontFamily: SYSTEM_FONT, color: textColor, mixBlendMode: blend }}
           >
             Privacy Policy
           </Link>

@@ -179,6 +179,7 @@ function Privacy() {
 
       <div
         style={{
+          maxWidth: 1200,
           paddingTop: CONTENT_TOP,
           paddingBottom: FOOTER_BAR + 48,
           paddingLeft: CONTENT_MARGIN,

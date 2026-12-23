@@ -35,7 +35,7 @@ const ORIENTATION_ASPECT = { landscape: 3 / 2, portrait: 4 / 5 };
 // declaration can also carry a mobile override (stacked, full width)
 // without each row needing its own per-render breakpoint logic. It
 // must stay a single fixed width, not max-content: each
-// Strip/CoversShelf/ArchiveTable is its own independent CSS Grid, so
+// Strip/ArchiveTable is its own independent CSS Grid, so
 // a content-based rail would size itself per-row off that row's own
 // title length, stealing a different amount of width from each row's
 // 1fr frame-grid track and visibly misaligning the frames row to row.
@@ -162,6 +162,23 @@ export const PROJECTS = [
     ],
   },
   {
+    slug: "vogue-covers",
+    title: "Vogue Covers",
+    category: "Fashion & Editorial",
+    location: null,
+    year: null,
+    featured: true,
+    // Real magazine cover tear-sheets, not production stills — still a
+    // stills project, so 4:5 like the rest. Only 4 real covers exist
+    // (no 5th), so it's a 4-tile strip, not padded to 5.
+    frames: [
+      { src: "/work/covers/vogue-arabia-march-en.jpg", aspect: 4 / 5, orientation: "portrait" },
+      { src: "/work/covers/vogue-arabia-march-ar.jpg", aspect: 4 / 5, orientation: "portrait" },
+      { src: "/work/covers/vogue-arabia-april-en.jpg", aspect: 4 / 5, orientation: "portrait" },
+      { src: "/work/covers/vogue-arabia-april-ar.jpg", aspect: 4 / 5, orientation: "portrait" },
+    ],
+  },
+  {
     slug: "yasmin-mansour",
     title: "Vogue Arabia, Yasmin Mansour",
     category: "Fashion & Editorial",
@@ -200,16 +217,6 @@ export const PROJECTS = [
   },
 ];
 
-// Real magazine cover tear-sheets for the Selected Covers shelf (Tier
-// 2) — distinct from the contact-sheet strips above, which are
-// production stills/clips, not finished cover artwork.
-const COVERS = [
-  { slug: "vogue-arabia-march-en", title: "Vogue Arabia, March 2025", src: "/work/covers/vogue-arabia-march-en.jpg" },
-  { slug: "vogue-arabia-march-ar", title: null, src: "/work/covers/vogue-arabia-march-ar.jpg" },
-  { slug: "vogue-arabia-april-en", title: "Vogue Arabia, April 2025", src: "/work/covers/vogue-arabia-april-en.jpg" },
-  { slug: "vogue-arabia-april-ar", title: null, src: "/work/covers/vogue-arabia-april-ar.jpg" },
-];
-
 // Secondary credits — no strip of their own, listed in the tabular
 // Full Archive index instead (Tier 3). Most are text-only rows (no
 // frames yet), but a credit with real frames gets a dropdown — same
@@ -221,13 +228,13 @@ const ARCHIVE = [
     category: "Fashion & Editorial",
     location: "Dubai",
     year: null,
+    stills: true, // dropdown renders 4:5, capped at 5 images
     frames: [
       { src: "/work/bvlgari/1.jpg", aspect: LANDSCAPE },
       { src: "/work/bvlgari/2.jpg", aspect: LANDSCAPE },
       { src: "/work/bvlgari/3.jpg", aspect: LANDSCAPE },
       { src: "/work/bvlgari/4.jpg", aspect: LANDSCAPE },
       { src: "/work/bvlgari/5.jpg", aspect: LANDSCAPE },
-      { src: "/work/bvlgari/6.jpg", aspect: LANDSCAPE },
     ],
   },
   { title: "J.Crew", category: "Fashion & Editorial", location: "Leeds, England", year: null, frames: [] },
@@ -277,7 +284,7 @@ function Frame({ number, marked, hovered, dimmed, src, orientation = "landscape"
       <div
         style={{
           fontFamily: MONO,
-          fontSize: 12,
+          fontSize: 11,
           lineHeight: 1.2,
           letterSpacing: "0.03em",
           color: "#111",
@@ -325,7 +332,7 @@ function Frame({ number, marked, hovered, dimmed, src, orientation = "landscape"
               <span
                 style={{
                   fontFamily: MONO,
-                  fontSize: 10,
+                  fontSize: 9,
                   letterSpacing: "0.04em",
                   color: "#a3a3a3",
                   textAlign: "center",
@@ -360,7 +367,7 @@ function Strip({ index, project }) {
       <div
         style={{
           fontFamily: MONO,
-          fontSize: 14,
+          fontSize: 13,
           letterSpacing: "0.03em",
           color: "#111",
           textTransform: "uppercase",
@@ -370,8 +377,10 @@ function Strip({ index, project }) {
         {String(index + 1).padStart(2, "0")}. {project.title.toUpperCase()}
       </div>
 
-      {/* Right track: the 5-frame grid. */}
-      <div className="ws-frames">
+      {/* Right track: the frame grid — 5 columns normally, but a
+          project with fewer real frames (e.g. Vogue Covers, 4) gets
+          that many columns instead of a dangling empty one. */}
+      <div className="ws-frames" style={{ "--cols": frames.length }}>
         {frames.map((frame, i) => (
           <Frame
             key={i}
@@ -391,81 +400,6 @@ function Strip({ index, project }) {
   );
 }
 
-// Tier 2 — real magazine cover tear-sheets (COVERS, above), cropped to
-// 4:5 (the same hard-locked-aspect contract as the strips above, just
-// a different ratio), monospace caption underneath.
-const COVER_ASPECT = 4 / 5;
-
-function CoversShelf() {
-  return (
-    <div className="ws-row" style={{ marginTop: 48 }}>
-      <div
-        style={{
-          fontFamily: MONO,
-          fontSize: 13,
-          letterSpacing: "0.03em",
-          color: "#a3a3a3",
-          textTransform: "uppercase",
-          whiteSpace: "nowrap",
-        }}
-      >
-        Vogue Covers
-      </div>
-
-      <div className="ws-covers" style={{ "--cols": COVERS.length }}>
-        {COVERS.map((cover) => (
-          <div key={cover.slug} className="ws-cover-tile" style={{ minWidth: 0 }}>
-            <div
-              style={{
-                width: "100%",
-                aspectRatio: COVER_ASPECT,
-                boxSizing: "border-box",
-                borderRadius: 0,
-                overflow: "hidden",
-              }}
-            >
-              <img
-                src={cover.src}
-                alt=""
-                loading="lazy"
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
-              />
-            </div>
-            {cover.title && (
-              <div
-                style={{
-                  marginTop: 6,
-                  fontFamily: MONO,
-                  fontSize: 13,
-                  letterSpacing: "0.03em",
-                  color: "#111",
-                  textTransform: "uppercase",
-                }}
-              >
-                {cover.title}
-              </div>
-            )}
-            {cover.creditLine && (
-              <div
-                style={{
-                  marginTop: 2,
-                  fontFamily: MONO,
-                  fontSize: 12,
-                  letterSpacing: "0.03em",
-                  color: "#a3a3a3",
-                  textTransform: "uppercase",
-                }}
-              >
-                {cover.creditLine}
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 // A credit with real frames gets the same click-to-expand/collapse
 // interaction as Careers' role rows (.role-expand/-inner, defined once
 // in index.css and reused here): the row itself never wraps, the
@@ -473,6 +407,7 @@ function CoversShelf() {
 // the same row with no action and no pointer — nothing to view.
 function ArchiveRow({ item, index, isOpen, onToggle }) {
   const hasFrames = item.frames.length > 0;
+  const tileAspect = item.stills ? 4 / 5 : LANDSCAPE;
 
   return (
     <div
@@ -485,7 +420,7 @@ function ArchiveRow({ item, index, isOpen, onToggle }) {
           alignItems: "baseline",
           padding: "10px 0",
           fontFamily: MONO,
-          fontSize: 14,
+          fontSize: 13,
           letterSpacing: "0.02em",
           color: "#737373",
         }}
@@ -608,7 +543,6 @@ function ContactSheet() {
       {PROJECTS.map((project, i) => (
         <Strip key={project.slug} index={i} project={project} />
       ))}
-      <CoversShelf />
       <ArchiveTable />
     </div>
   );
