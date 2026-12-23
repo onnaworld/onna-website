@@ -8,6 +8,7 @@ import { FONT } from "../font";
 // no permanent dotted line, same O placement/size, same margins.
 
 export const MARGIN = 80;
+const FOOTER_BOTTOM = 32; // the footer sits much closer to the edge than the header's MARGIN
 const SIZE = 140;
 const SPEED = 1500; // px/s during the roll
 const DOT_SPACING = 20;
@@ -182,12 +183,7 @@ function RollSettleIntro({ onSettled, invert }) {
 
 // textColor/blend let Home (over video) use white+difference while
 // subpages (over a plain white background) use plain black text.
-// fade: a soft gradient band behind the header/footer so scrolling
-// content never collides illegibly with the fixed nav/clocks/footer —
-// they still "travel" with scroll (stay fixed), the fade just keeps
-// whatever's behind them from overlapping harshly. Home passes
-// fade={false} since its own dark overlay already does this job.
-function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", invertO = false, fade = true, fadeColor = "255,255,255" }) {
+function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", invertO = false }) {
   const { pathname } = useLocation();
   const [showChrome, setShowChrome] = useState(false);
   const dxb = useClock("Asia/Dubai");
@@ -202,40 +198,20 @@ function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", 
     <>
       <RollSettleIntro onSettled={handleSettled} invert={invertO} />
 
-      {fade && (
-        <>
-          {/* Sized to actually clear the real chrome (the O sits
-              MARGIN..MARGIN+SIZE, nav links sit at HEADINGS_TOP), not
-              just a generic header height — solid through that zone,
-              then a soft fade toward the content below. */}
-          <div
-            aria-hidden="true"
-            style={{
-              position: "fixed",
-              top: 0,
-              left: 0,
-              right: 0,
-              height: 340,
-              background: `linear-gradient(to bottom, rgba(${fadeColor},1) 0px, rgba(${fadeColor},1) 280px, rgba(${fadeColor},0) 340px)`,
-              pointerEvents: "none",
-              zIndex: 40,
-            }}
-          />
-          <div
-            aria-hidden="true"
-            style={{
-              position: "fixed",
-              bottom: 0,
-              left: 0,
-              right: 0,
-              height: 240,
-              background: `linear-gradient(to top, rgba(${fadeColor},1) 0px, rgba(${fadeColor},1) 190px, rgba(${fadeColor},0) 240px)`,
-              pointerEvents: "none",
-              zIndex: 40,
-            }}
-          />
-        </>
-      )}
+      {/* A single clean hairline above the footer — no blur/fade wash. */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "fixed",
+          bottom: FOOTER_BOTTOM + 48,
+          left: MARGIN,
+          right: MARGIN,
+          borderTop: "1px solid rgba(0,0,0,0.1)",
+          opacity: showChrome ? 1 : 0,
+          transition: "opacity 450ms ease",
+          zIndex: 40,
+        }}
+      />
 
       <div
         style={{
@@ -273,13 +249,13 @@ function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", 
       <div
         style={{
           position: "fixed",
-          bottom: MARGIN,
+          bottom: FOOTER_BOTTOM,
           left: MARGIN,
           maxWidth: 1960,
           display: "flex",
           flexDirection: "column",
           alignItems: "flex-start",
-          gap: 36,
+          gap: 12,
           opacity: showChrome ? 1 : 0,
           transition: "opacity 450ms ease",
           zIndex: 50,
@@ -296,18 +272,18 @@ function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", 
       <div
         style={{
           position: "fixed",
-          bottom: MARGIN,
+          bottom: FOOTER_BOTTOM,
           right: MARGIN,
           display: "flex",
           flexDirection: "column",
           alignItems: "flex-end",
-          gap: 24,
+          gap: 8,
           opacity: showChrome ? 1 : 0,
           transition: "opacity 450ms ease",
           zIndex: 50,
         }}
       >
-        <div style={{ display: "flex", gap: 48, fontFamily: SYSTEM_FONT }}>
+        <div style={{ display: "flex", gap: 24, fontFamily: SYSTEM_FONT }}>
           <span className="home-clock" style={{ color: textColor, mixBlendMode: blend }}>
             DXB {dxb}
           </span>

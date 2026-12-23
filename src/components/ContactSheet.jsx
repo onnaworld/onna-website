@@ -26,10 +26,12 @@ const PORTRAIT = 3 / 4;
 // (kept on frame.aspect for a future case-study page's spreads).
 const ORIENTATION_ASPECT = { landscape: 16 / 9, portrait: 4 / 5 };
 
-// Shared left-rail geometry: every row (strip, Selected Covers, Full
-// Archive) uses the same fixed-width left rail + fluid right track so
-// all three tiers' content aligns on one vertical line.
-const RAIL_TEMPLATE = "minmax(180px, 220px) 1fr";
+// Shared left-rail geometry: every row (strip, Selected Covers,
+// Archive) uses the same left rail + fluid right track so all three
+// tiers' content aligns on one vertical line. The rail's own column
+// is max-content (floor 180px) rather than a hard cap, so a long
+// title never wraps to a second line regardless of its length.
+const RAIL_TEMPLATE = "minmax(180px, max-content) 1fr";
 const RAIL_GAP = 32;
 
 // Each project is shaped for the filter/index/covers UI that's coming
@@ -190,18 +192,6 @@ const ARCHIVE = [
 // placeholder tiles so the strip holds its place in the sequence.
 const PLACEHOLDER_FRAMES = Array.from({ length: 5 }, () => ({ src: null, orientation: "landscape" }));
 
-// STILLS / MOTION / STILLS + MOTION — derived from each frame's file
-// extension rather than stored as separate data, so it can't drift
-// out of sync with the actual assets. Empty (frames pending) renders
-// nothing.
-function getMedium(frames) {
-  if (!frames.length) return null;
-  const hasMotion = frames.some((f) => /\.gif$/i.test(f.src ?? ""));
-  const hasStills = frames.some((f) => f.src && !/\.gif$/i.test(f.src));
-  if (hasMotion && hasStills) return "STILLS + MOTION";
-  return hasMotion ? "MOTION" : "STILLS";
-}
-
 // Fixed, non-repeating stagger (0-indexed columns 2,0,3,1,4 — i.e.
 // frames .3, .1, .4, .2, .5 — then repeats), so it reads as
 // deliberately hand-curated rather than random/jittery.
@@ -294,7 +284,6 @@ function Strip({ index, project }) {
   const [marked, setMarked] = useState(MARK_PATTERN[index % MARK_PATTERN.length]);
   const [hoveredIndex, setHoveredIndex] = useState(null);
   const frames = project.frames.length ? project.frames : PLACEHOLDER_FRAMES;
-  const medium = getMedium(project.frames);
 
   return (
     <motion.div
@@ -304,32 +293,18 @@ function Strip({ index, project }) {
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
     >
-      {/* Left rail: single-line index + title, quiet medium tag below. */}
-      <div>
-        <div
-          style={{
-            fontFamily: MONO,
-            fontSize: 11,
-            letterSpacing: "0.04em",
-            color: "#111",
-            textTransform: "uppercase",
-          }}
-        >
-          {String(index + 1).padStart(2, "0")}. {project.title.toUpperCase()}
-        </div>
-        {medium && (
-          <div
-            style={{
-              marginTop: 6,
-              fontFamily: MONO,
-              fontSize: 10,
-              letterSpacing: "0.04em",
-              color: "#a3a3a3",
-            }}
-          >
-            {medium}
-          </div>
-        )}
+      {/* Left rail: single-line index + title, never wraps. */}
+      <div
+        style={{
+          fontFamily: MONO,
+          fontSize: 11,
+          letterSpacing: "0.04em",
+          color: "#111",
+          textTransform: "uppercase",
+          whiteSpace: "nowrap",
+        }}
+      >
+        {String(index + 1).padStart(2, "0")}. {project.title.toUpperCase()}
       </div>
 
       {/* Right track: the 5-frame grid. */}
@@ -370,6 +345,7 @@ function CoversShelf() {
           letterSpacing: "0.04em",
           color: "#a3a3a3",
           textTransform: "uppercase",
+          whiteSpace: "nowrap",
         }}
       >
         Selected Covers
@@ -449,16 +425,17 @@ function ArchiveTable() {
           letterSpacing: "0.04em",
           color: "#a3a3a3",
           textTransform: "uppercase",
+          whiteSpace: "nowrap",
         }}
       >
-        Full Archive
+        Archive
       </div>
 
       <div>
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "0.5fr 2fr 1fr 1fr 0.5fr",
+            gridTemplateColumns: "0.5fr 2fr 1fr 1fr",
             columnGap: 24,
             padding: "0 0 10px",
             borderBottom: "1px solid #eaeaea",
@@ -473,7 +450,6 @@ function ArchiveTable() {
           <div>Title</div>
           <div>Discipline</div>
           <div>Location</div>
-          <div>Year</div>
         </div>
 
         {ARCHIVE.map((item, i) => (
@@ -481,7 +457,7 @@ function ArchiveTable() {
             key={item.title}
             style={{
               display: "grid",
-              gridTemplateColumns: "0.5fr 2fr 1fr 1fr 0.5fr",
+              gridTemplateColumns: "0.5fr 2fr 1fr 1fr",
               columnGap: 24,
               alignItems: "baseline",
               padding: "10px 0",
@@ -496,7 +472,6 @@ function ArchiveTable() {
             <div style={{ color: "#111" }}>{item.title.toUpperCase()}</div>
             <div>{item.category}</div>
             <div>{item.location ?? "—"}</div>
-            <div>{item.year ?? "—"}</div>
           </div>
         ))}
       </div>

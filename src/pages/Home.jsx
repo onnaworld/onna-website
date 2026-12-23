@@ -26,7 +26,6 @@ function Home() {
         textColor="#fff"
         blend="difference"
         invertO
-        fade={false}
         leftExtra={
           <p
             className="home-bio"
