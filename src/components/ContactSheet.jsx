@@ -38,19 +38,44 @@ export const PROJECTS = [
       "/work/one-only/5.gif",
     ],
   },
-  { title: "Bvlgari × Vogue Arabia" },
+  {
+    title: "Bvlgari × Vogue Arabia",
+    aspects: [PORTRAIT, PORTRAIT, PORTRAIT, PORTRAIT, PORTRAIT, PORTRAIT], // 6 real stills, all native 3:4
+    media: [
+      "/work/bvlgari/1.jpg",
+      "/work/bvlgari/2.jpg",
+      "/work/bvlgari/3.jpg",
+      "/work/bvlgari/4.jpg",
+      "/work/bvlgari/5.jpg",
+      "/work/bvlgari/6.jpg",
+    ],
+  },
   {
     title: "Oysho, New York",
     aspects: [1762 / 1280, 964 / 1398, 1760 / 1282, 960 / 700, 958 / 702], // real stills' exact native ratios
     media: ["/work/oysho/1.png", "/work/oysho/2.png", "/work/oysho/3.png", "/work/oysho/4.png", "/work/oysho/5.png"],
   },
-  { title: "Nike, Vomero Launch" },
+  {
+    title: "Nike, Vomero Launch",
+    aspects: [1049 / 1400, LANDSCAPE, LANDSCAPE, 1120 / 1400, 1120 / 1400], // real stills' exact native ratios
+    media: ["/work/nike/1.jpg", "/work/nike/2.gif", "/work/nike/3.gif", "/work/nike/4.jpg", "/work/nike/5.jpg"],
+  },
   {
     title: "Aman, Amansamar",
     aspects: [LANDSCAPE, LANDSCAPE, LANDSCAPE, LANDSCAPE, 1096 / 1400], // last frame is the real portrait still
     media: ["/work/aman/1.gif", "/work/aman/2.gif", "/work/aman/3.gif", "/work/aman/4.gif", "/work/aman/5.jpg"],
   },
-  { title: "Vogue Arabia, Yasmin Mansoor" },
+  {
+    title: "Vogue Arabia, Yasmin Mansoor",
+    aspects: [1400 / 942, 1400 / 934, 908 / 1400, 933 / 1400, 933 / 1400], // real stills' exact native ratios
+    media: [
+      "/work/yasmin-mansoor/1.jpg",
+      "/work/yasmin-mansoor/2.jpg",
+      "/work/yasmin-mansoor/3.jpg",
+      "/work/yasmin-mansoor/4.jpg",
+      "/work/yasmin-mansoor/5.jpg",
+    ],
+  },
   { title: "Columbia, Ramadan" },
   { title: "Cipriani, Mr. C Residences" },
   { title: "Mastercard × SailGP, Luís Figo" },
@@ -90,7 +115,7 @@ function Frame({ number, aspect, marked, media, onClick }) {
           lineHeight: 1.2,
           letterSpacing: "0.03em",
           color: "#111",
-          marginBottom: 6,
+          marginBottom: 4,
           whiteSpace: "nowrap",
         }}
       >
@@ -135,7 +160,7 @@ function Strip({ index, project }) {
   const aspects = useMemo(() => project.aspects ?? defaultAspects(index), [project.aspects, index]);
 
   return (
-    <div style={{ marginBottom: 56 }}>
+    <div style={{ marginBottom: 28 }}>
       <div style={{ display: "flex", gap: 12, width: "100%" }}>
         {aspects.map((aspect, i) => (
           <Frame
@@ -152,7 +177,7 @@ function Strip({ index, project }) {
       <div
         style={{
           textAlign: "right",
-          marginTop: 8,
+          marginTop: 6,
           fontFamily: MONO,
           fontSize: 11,
           letterSpacing: "0.04em",
