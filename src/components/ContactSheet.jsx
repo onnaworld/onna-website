@@ -181,6 +181,16 @@ export const PROJECTS = [
   },
 ];
 
+// Real magazine cover tear-sheets for the Selected Covers shelf (Tier
+// 2) — distinct from the contact-sheet strips above, which are
+// production stills/clips, not finished cover artwork.
+const COVERS = [
+  { slug: "vogue-arabia-march-en", title: "Vogue Arabia, March 2025", src: "/work/covers/vogue-arabia-march-en.jpg" },
+  { slug: "vogue-arabia-march-ar", title: "Vogue Arabia, March 2025 — Arabic", src: "/work/covers/vogue-arabia-march-ar.jpg" },
+  { slug: "vogue-arabia-april-en", title: "Vogue Arabia, April 2025", src: "/work/covers/vogue-arabia-april-en.jpg" },
+  { slug: "vogue-arabia-april-ar", title: "Vogue Arabia, April 2025 — Arabic", src: "/work/covers/vogue-arabia-april-ar.jpg" },
+];
+
 // Secondary credits — no strip of their own, listed in the tabular
 // Full Archive index instead (Tier 3) rather than a placeholder row.
 const ARCHIVE = [
@@ -332,14 +342,12 @@ function Strip({ index, project }) {
   );
 }
 
-// Tier 2 — one cover per featured project, its first frame cropped to
+// Tier 2 — real magazine cover tear-sheets (COVERS, above), cropped to
 // 4:5 (the same hard-locked-aspect contract as the strips above, just
 // a different ratio), monospace caption underneath.
 const COVER_ASPECT = 4 / 5;
 
 function CoversShelf() {
-  const covers = PROJECTS.filter((p) => p.featured && p.frames.length).slice(0, 5);
-
   return (
     <div style={{ display: "grid", gridTemplateColumns: RAIL_TEMPLATE, columnGap: RAIL_GAP, marginTop: 48 }}>
       <div
@@ -355,9 +363,9 @@ function CoversShelf() {
         Selected Covers
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(5, minmax(0, 1fr))", gap: 12 }}>
-        {covers.map((project) => (
-          <div key={project.slug} style={{ minWidth: 0 }}>
+      <div style={{ display: "grid", gridTemplateColumns: `repeat(${COVERS.length}, minmax(0, 1fr))`, gap: 12 }}>
+        {COVERS.map((cover) => (
+          <div key={cover.slug} style={{ minWidth: 0 }}>
             <div
               style={{
                 width: "100%",
@@ -368,7 +376,7 @@ function CoversShelf() {
               }}
             >
               <img
-                src={project.frames[0].src}
+                src={cover.src}
                 alt=""
                 loading="lazy"
                 style={{ width: "100%", height: "100%", objectFit: "cover" }}
@@ -384,9 +392,9 @@ function CoversShelf() {
                 textTransform: "uppercase",
               }}
             >
-              {project.title}
+              {cover.title}
             </div>
-            {project.creditLine && (
+            {cover.creditLine && (
               <div
                 style={{
                   marginTop: 2,
@@ -397,7 +405,7 @@ function CoversShelf() {
                   textTransform: "uppercase",
                 }}
               >
-                {project.creditLine}
+                {cover.creditLine}
               </div>
             )}
           </div>
