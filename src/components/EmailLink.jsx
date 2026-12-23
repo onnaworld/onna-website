@@ -72,7 +72,9 @@ function EmailLink({ subject, body, children, className, style }) {
     <a
       href={`mailto:${CONTACT_EMAIL}`}
       className={className}
-      style={{ ...style, display: "inline-grid", overflow: "hidden", verticalAlign: "bottom" }}
+      // gridAutoFlow column + justifyContent start: any ::after a page adds
+      // (e.g. the Contact "→" on hover) sits beside the text, not under it.
+      style={{ ...style, display: "inline-grid", gridAutoFlow: "column", justifyContent: "start", alignItems: "center", overflow: "hidden", verticalAlign: "bottom" }}
       onClick={onClick}
       aria-label={copied ? `${CONTACT_EMAIL} copied` : `Copy ${CONTACT_EMAIL}`}
       title="Click to copy"
