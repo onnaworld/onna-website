@@ -17,7 +17,7 @@ const FILL = { position: "absolute", inset: 0, width: "100%", height: "100%", ob
 
 // Cache-buster: bump whenever an existing /work file is replaced under
 // the same name, so browsers holding the old copy fetch the new one.
-const ASSET_VERSION = "9";
+const ASSET_VERSION = "10";
 const bust = (url) => `${url}?v=${ASSET_VERSION}`;
 
 function useInView(ref, rootMargin, once) {
@@ -233,13 +233,15 @@ export const PROJECTS = [
     location: "New York",
     year: null,
     featured: true,
-    // Phone portrait, red jumper + 401 Broadway diptych as a wide
-    // tile, then two portraits: camel puffer on the rooftop, brown tracksuit + yoga mat crossing.
+    // Street/beanie portrait, red jumper (cropped to just her, the
+    // 401 Broadway half dropped), camel puffer on the rooftop, brown
+    // tracksuit + yoga mat crossing, phone-call portrait.
     frames: [
       { src: "/work/oysho/1.jpg", aspect: 964 / 1398, orientation: "portrait" },
-      { src: "/work/oysho/2.jpg", aspect: 1764 / 1280, orientation: "portrait", span: 2 },
+      { src: "/work/oysho/2.jpg", aspect: 882 / 1280, orientation: "portrait" },
       { src: "/work/oysho/3.jpg", aspect: 880 / 1280, orientation: "portrait" },
       { src: "/work/oysho/4.jpg", aspect: 882 / 1282, orientation: "portrait" },
+      { src: "/work/oysho/5.jpg", aspect: 964 / 1398, orientation: "portrait" },
     ],
   },
   {
