@@ -4,9 +4,12 @@ import Privacy from "./pages/Privacy";
 import Information from "./pages/Information";
 import Careers from "./pages/Careers";
 import Work from "./pages/Work";
+import Seo from "./components/Seo";
 
 function App() {
   return (
+    <>
+    <Seo />
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/privacy" element={<Privacy />} />
@@ -19,6 +22,7 @@ function App() {
       {/* Any unknown URL goes home instead of a blank page. */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    </>
   );
 }
 

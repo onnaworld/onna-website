@@ -21,6 +21,22 @@
   ],
   "rewrites": [
     {
+      "source": "/work",
+      "destination": "/_seo/work.html"
+    },
+    {
+      "source": "/information",
+      "destination": "/_seo/information.html"
+    },
+    {
+      "source": "/careers",
+      "destination": "/_seo/careers.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/_seo/privacy.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
