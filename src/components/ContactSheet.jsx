@@ -1,22 +1,22 @@
 import { useMemo, useState } from "react";
 
-// Archival contact-sheet strips — a true 5-column grid per project,
-// every tile the exact same width and height (no per-frame aspect
-// variance, which was making each row a different total width and
-// causing them to bleed out of alignment with each other). The whole
-// sheet is centered on the page. Frame number above each tile,
-// project title below the strip. One tile per row gets a randomized
-// SVG "china-marker" border, never the same column twice in a row;
-// clicking any tile moves it there.
+// Archival contact-sheet strips: each project is a compact, content-
+// sized row (not stretched to fill the page) of 5 frames at mixed
+// aspect ratios (mostly 16:10/3:2 landscape, one 3:4/4:5 portrait per
+// row, varied by position) all locked to the same height with
+// width:auto, centered on the page. Monospace frame numbers flush-left
+// above each tile; project title flush-right under the row, aligned to
+// the row's own (content) width. One tile per row gets a randomized,
+// tight china-marker border hugging its exact perimeter — never the
+// same column twice in a row; clicking any tile moves it there.
 //
 // No real project stills exist yet — swap the placeholder gradient in
 // Frame for a real <img src=... style={{objectFit:"cover"}}> once
-// assets are ready (the fixed tile size means any source aspect ratio
-// will crop to fit, same as the reference).
+// assets are ready.
 
 const FONT = "\"Helvetica Neue\", Helvetica, Arial, sans-serif";
-const MONO = "\"SF Mono\", \"Menlo\", \"Consolas\", monospace";
-const TILE_ASPECT = "3 / 2";
+const MONO = "\"JetBrains Mono\", \"IBM Plex Mono\", \"SF Mono\", Menlo, Consolas, monospace";
+const TILE_HEIGHT = "clamp(180px, 16vw, 210px)";
 
 // Public, released work only — prestige order, renumbered 01-12.
 export const PROJECTS = [
@@ -34,6 +34,15 @@ export const PROJECTS = [
   "The Cliffs",
 ];
 
+// One portrait tile per row of 5, position rotating row to row so it
+// doesn't land in the same spot every time.
+const LANDSCAPE = "3 / 2";
+const PORTRAIT = "3 / 4";
+function aspectsForRow(rowIndex) {
+  const portraitAt = rowIndex % 5;
+  return Array.from({ length: 5 }, (_, i) => (i === portraitAt ? PORTRAIT : LANDSCAPE));
+}
+
 function pickMarked(prevCol) {
   let col;
   do {
@@ -42,57 +51,94 @@ function pickMarked(prevCol) {
   return col;
 }
 
-// A hand-drawn china-marker stroke: a jittery, non-closing quadrilateral
-// (real grease-pencil frames overshoot their own corners) run through
-// feTurbulence/feDisplacementMap twice at different scales, with a
-// slight random rotation on the whole mark — two overlapping passes at
-// different weights/opacity so it reads like uneven hand pressure
-// rather than a clean vector rectangle.
 function jitter(base, amt) {
   return base + (Math.random() - 0.5) * amt * 2;
 }
 
-// viewBox matches the 3:2 tile aspect (150x100) — a square viewBox
-// stretched with preserveAspectRatio="none" distorted stroke width
-// direction-dependently, which is what was fading/thinning the
-// vertical edges out.
-function markerPath() {
-  const tl = [jitter(9, 4.5), jitter(5, 3)];
-  const tr = [jitter(141, 4.5), jitter(9, 3)];
-  const br = [jitter(139, 4.5), jitter(94, 3)];
-  const bl = [jitter(8, 4.5), jitter(91, 3)];
-  const overshoot = [tl[0] + jitter(6, 4), tl[1] - jitter(5, 3)];
-  return `M ${tl[0]},${tl[1]} L ${tr[0]},${tr[1]} L ${br[0]},${br[1]} L ${bl[0]},${bl[1]} L ${overshoot[0]},${overshoot[1]}`;
-}
-
-function Frame({ number, marked, onClick }) {
+// Tight, crisp china-marker frame: straight-edged rect (not a wavy
+// hand-drawn path), run through a subtle high-frequency/low-amplitude
+// feTurbulence for grain, with 2-3 stacked semi-transparent strokes at
+// slightly different widths/opacity so the corners read a touch darker
+// where they overlap — hugs the frame's exact perimeter instead of
+// floating outside it.
+function MarkerFrame({ aspect }) {
   const mark = useMemo(() => {
-    if (!marked) return null;
+    const [aw, ah] = aspect.split("/").map(Number);
+    const vbW = Math.round((100 * aw) / ah);
     return {
-      pathA: markerPath(),
-      pathB: markerPath(),
-      rotate: jitter(0, 1.5),
-      seedA: Math.floor(Math.random() * 100),
-      seedB: Math.floor(Math.random() * 100),
+      vbW,
+      seed: Math.floor(Math.random() * 1000),
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [marked]);
+  }, [aspect]);
+
+  const vbW = mark.vbW;
 
   return (
-    <div style={{ minWidth: 0 }}>
+    <svg
+      viewBox={`0 0 ${vbW} 100`}
+      preserveAspectRatio="none"
+      style={{ position: "absolute", inset: -2, width: "calc(100% + 4px)", height: "calc(100% + 4px)", pointerEvents: "none" }}
+    >
+      <defs>
+        <filter id={`marker-${mark.seed}`}>
+          <feTurbulence type="fractalNoise" baseFrequency="0.7 0.8" numOctaves={2} seed={mark.seed} result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+      <rect
+        x="2"
+        y="2"
+        width={vbW - 4}
+        height="96"
+        fill="none"
+        stroke="rgba(15,15,15,0.5)"
+        strokeWidth="10"
+        style={{ mixBlendMode: "multiply" }}
+        filter={`url(#marker-${mark.seed})`}
+      />
+      <rect
+        x="2.5"
+        y="2.5"
+        width={vbW - 5}
+        height="95"
+        fill="none"
+        stroke="rgba(15,15,15,0.65)"
+        strokeWidth="7"
+        style={{ mixBlendMode: "multiply" }}
+        filter={`url(#marker-${mark.seed})`}
+      />
+      <rect
+        x="3"
+        y="3"
+        width={vbW - 6}
+        height="94"
+        fill="none"
+        stroke="rgba(15,15,15,0.82)"
+        strokeWidth="4"
+        style={{ mixBlendMode: "multiply" }}
+        filter={`url(#marker-${mark.seed})`}
+      />
+    </svg>
+  );
+}
+
+function Frame({ number, aspect, marked, onClick }) {
+  return (
+    <div style={{ flexShrink: 0 }}>
       <div
         style={{
           fontFamily: MONO,
           fontSize: 13,
+          letterSpacing: "0.03em",
           color: "#111",
-          marginBottom: 6,
+          marginBottom: 8,
           whiteSpace: "nowrap",
         }}
       >
         {number}
       </div>
 
-      <div onClick={onClick} style={{ position: "relative", aspectRatio: TILE_ASPECT, cursor: "pointer" }}>
+      <div onClick={onClick} style={{ position: "relative", height: TILE_HEIGHT, aspectRatio: aspect, cursor: "pointer" }}>
         <div
           style={{
             width: "100%",
@@ -100,76 +146,42 @@ function Frame({ number, marked, onClick }) {
             background: "linear-gradient(145deg, #ededeb, #d8d6d2)",
           }}
         />
-        {mark && (
-          <svg
-            viewBox="0 0 150 100"
-            preserveAspectRatio="none"
-            style={{
-              position: "absolute",
-              inset: -12,
-              width: "calc(100% + 24px)",
-              height: "calc(100% + 24px)",
-              pointerEvents: "none",
-              transform: `rotate(${mark.rotate}deg)`,
-            }}
-          >
-            <defs>
-              <filter id={`chinaMarkerA-${mark.seedA}`}>
-                <feTurbulence type="fractalNoise" baseFrequency="0.02 0.09" numOctaves="2" seed={mark.seedA} result="noise" />
-                <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" />
-              </filter>
-              <filter id={`chinaMarkerB-${mark.seedB}`}>
-                <feTurbulence type="fractalNoise" baseFrequency="0.04 0.14" numOctaves="2" seed={mark.seedB} result="noise" />
-                <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
-              </filter>
-            </defs>
-            <path
-              d={mark.pathA}
-              fill="none"
-              stroke="#000"
-              strokeWidth="9"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              opacity="0.5"
-              style={{ mixBlendMode: "multiply" }}
-              filter={`url(#chinaMarkerA-${mark.seedA})`}
-            />
-            <path
-              d={mark.pathB}
-              fill="none"
-              stroke="#000"
-              strokeWidth="5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              opacity="0.85"
-              style={{ mixBlendMode: "multiply" }}
-              filter={`url(#chinaMarkerB-${mark.seedB})`}
-            />
-          </svg>
-        )}
+        {marked && <MarkerFrame aspect={aspect} />}
       </div>
     </div>
   );
 }
 
-function Strip({ index, title }) {
+function Strip({ index }) {
   const [marked, setMarked] = useState(() => pickMarked((index * 2) % 5));
+  const aspects = useMemo(() => aspectsForRow(index), [index]);
 
   return (
-    <div style={{ marginBottom: 64 }}>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", columnGap: 12 }}>
-        {Array.from({ length: 5 }, (_, i) => (
+    <div style={{ width: "fit-content", margin: "0 auto 64px" }}>
+      <div style={{ display: "flex", gap: 16, alignItems: "flex-end" }}>
+        {aspects.map((aspect, i) => (
           <Frame
             key={i}
             number={`${String(index + 1).padStart(2, "0")}.${i + 1}`}
+            aspect={aspect}
             marked={marked === i}
             onClick={() => setMarked(i)}
           />
         ))}
       </div>
 
-      <div style={{ textAlign: "right", marginTop: 12, fontFamily: FONT, fontSize: "clamp(15px, 1.2vw, 19px)", color: "#111" }}>
-        {String(index + 1).padStart(2, "0")}. {title.toUpperCase()}
+      <div
+        style={{
+          textAlign: "right",
+          marginTop: 10,
+          fontFamily: MONO,
+          fontSize: 13,
+          letterSpacing: "0.04em",
+          color: "#111",
+          textTransform: "uppercase",
+        }}
+      >
+        {String(index + 1).padStart(2, "0")}. {PROJECTS[index].toUpperCase()}
       </div>
     </div>
   );
@@ -178,8 +190,8 @@ function Strip({ index, title }) {
 function ContactSheet() {
   return (
     <div style={{ fontFamily: FONT, width: "100%" }}>
-      {PROJECTS.map((title, i) => (
-        <Strip key={title} index={i} title={title} />
+      {PROJECTS.map((_, i) => (
+        <Strip key={PROJECTS[i]} index={i} />
       ))}
     </div>
   );
