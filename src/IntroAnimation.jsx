@@ -10,6 +10,7 @@ export const LOGO_TOP = 208; // ONNA logo — shares a row with the headings, be
 export const LOGO_LEFT = MARGIN + 24; // nudged in a touch further than the base margin
 export const HEADINGS_TOP = LOGO_TOP; // same row as the logo, adjacent to it
 export const HEADINGS_RIGHT = MARGIN + 96; // headings sit further in from the edge than the logo/O
+export const CONTENT_TOP = 420; // where page body content starts, clearing the header
 const SPEED = 1500; // px per second — constant roll speed (wider screens just take longer)
 const DOT_SPACING = 20; // px between trail dots, measured along the path
 const DOT_SIZE = 42; // trailing dot graphic

@@ -1,6 +1,6 @@
 import { useState } from "react";
-import Nav from "../components/Nav";
-import Footer from "../components/Footer";
+import SiteHeader from "../components/SiteHeader";
+import { MARGIN, LOGO_LEFT, CONTENT_TOP } from "../IntroAnimation";
 
 // System font — avoids the Unica77 trial's missing glyphs (@, :, &, —)
 // found on the Privacy/Information pages.
@@ -111,12 +111,23 @@ function RoleRow({ role, isOpen, onToggle }) {
 
 function Careers() {
   const [openIndex, setOpenIndex] = useState(null);
+  const [showContent, setShowContent] = useState(false);
 
   return (
     <div style={{ minHeight: "100vh", background: "#fff", fontFamily: FONT }}>
-      <Nav />
+      <SiteHeader onReady={() => setShowContent(true)} />
 
-      <div className="page-container" style={{ paddingTop: 140, paddingBottom: 120 }}>
+      <div
+        style={{
+          paddingTop: CONTENT_TOP,
+          paddingBottom: MARGIN,
+          paddingLeft: LOGO_LEFT,
+          paddingRight: MARGIN,
+          opacity: showContent ? 1 : 0,
+          transform: showContent ? "translateY(0)" : "translateY(24px)",
+          transition: "opacity 450ms ease, transform 450ms ease",
+        }}
+      >
         {/* Row 1 — Intro */}
         <div className="info-grid">
           <div className="info-label">Careers</div>
@@ -171,8 +182,6 @@ function Careers() {
           </div>
         </div>
       </div>
-
-      <Footer />
     </div>
   );
 }

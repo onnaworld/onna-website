@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import Nav from "../components/Nav";
-import Footer from "../components/Footer";
+import SiteHeader from "../components/SiteHeader";
+import { MARGIN, LOGO_LEFT, CONTENT_TOP } from "../IntroAnimation";
 
 // Content here includes &, @, and : — the Unica77 trial font is missing
 // proper glyphs for those (they render as a stray bullet), same issue
@@ -8,7 +8,7 @@ import Footer from "../components/Footer";
 // content instead.
 const FONT = "\"Helvetica Neue\", Helvetica, Arial, sans-serif";
 
-const BIO = `ONNA is a creative production company based in New York and Dubai. Working across fashion, luxury, hospitality, and culture, the studio produces campaigns, films, photography, and branded content designed to translate across international markets.`;
+const BIO = `ONNA is a creative production company based in Dubai and New York, working across fashion, luxury, hospitality, and culture. The studio produces campaigns, films, photography, and branded content designed to translate across international markets.`;
 
 const PILLARS = [
   {
@@ -57,12 +57,23 @@ function formatTime(timeZone) {
 function Information() {
   const nyc = useClock("America/New_York");
   const dubai = useClock("Asia/Dubai");
+  const [showContent, setShowContent] = useState(false);
 
   return (
     <div style={{ minHeight: "100vh", background: "#fff", fontFamily: FONT }}>
-      <Nav />
+      <SiteHeader onReady={() => setShowContent(true)} />
 
-      <div className="page-container" style={{ paddingTop: 140, paddingBottom: 120 }}>
+      <div
+        style={{
+          paddingTop: CONTENT_TOP,
+          paddingBottom: MARGIN,
+          paddingLeft: LOGO_LEFT,
+          paddingRight: MARGIN,
+          opacity: showContent ? 1 : 0,
+          transform: showContent ? "translateY(0)" : "translateY(24px)",
+          transition: "opacity 450ms ease, transform 450ms ease",
+        }}
+      >
         {/* Row 1 — About */}
         <div className="info-grid">
           <div className="info-label">About</div>
@@ -155,8 +166,6 @@ function Information() {
           </div>
         </div>
       </div>
-
-      <Footer />
     </div>
   );
 }

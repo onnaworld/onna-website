@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import IntroAnimation, { MARGIN, LOGO_TOP, LOGO_LEFT, HEADINGS_TOP, HEADINGS_RIGHT } from "../IntroAnimation";
+import SiteHeader from "../components/SiteHeader";
+import { MARGIN, LOGO_LEFT, CONTENT_TOP } from "../IntroAnimation";
 import { FONT } from "../font";
 
 // Unica77 is missing a proper glyph for ":" (renders as a stray dot),
@@ -8,14 +8,7 @@ import { FONT } from "../font";
 // the system stack instead.
 const SYSTEM_FONT = "\"Helvetica Neue\", Helvetica, Arial, sans-serif";
 
-const NAV_LINKS = [
-  { label: "Work", to: "/work" },
-  { label: "Information", to: "/information" },
-  { label: "Careers", to: "/careers" },
-];
-
 // Sequential fade chain once the O settles: header -> bio -> showreel.
-const HEADER_DELAY_MS = 150;
 const BIO_DELAY_MS = 550;
 const SHOWREEL_DELAY_MS = 950;
 
@@ -37,76 +30,24 @@ function formatTime(timeZone) {
 }
 
 function Home() {
-  const [showNav, setShowNav] = useState(false);
   const [showBio, setShowBio] = useState(false);
   const [showShowreel, setShowShowreel] = useState(false);
   const dxb = useClock("Asia/Dubai");
   const nyc = useClock("America/New_York");
 
-  const handleSettled = () => {
-    setTimeout(() => setShowNav(true), HEADER_DELAY_MS);
+  const handleReady = () => {
     setTimeout(() => setShowBio(true), BIO_DELAY_MS);
     setTimeout(() => setShowShowreel(true), SHOWREEL_DELAY_MS);
   };
 
   return (
     <div style={{ minHeight: "100vh", background: "#fff" }}>
-      <IntroAnimation onSettled={handleSettled} />
-
-      {/* Row below the dotted trail/O: ONNA sized down to sit adjacent
-          to Work/Information/Careers on the same row. */}
-      <img
-        src="/onna-wordmark.png"
-        alt="ONNA"
-        className="home-logo-row2"
-        style={{
-          position: "fixed",
-          top: LOGO_TOP,
-          left: LOGO_LEFT,
-          opacity: showNav ? 1 : 0,
-          transform: showNav ? "translateY(0)" : "translateY(-10px)",
-          transition: "opacity 450ms ease, transform 450ms ease",
-          zIndex: 40,
-        }}
-      />
-
-      {/* Same row as the logo: Work / Information / Careers, pulled in
-          further from the edge than the logo/O. */}
-      <div
-        style={{
-          position: "fixed",
-          top: HEADINGS_TOP,
-          right: HEADINGS_RIGHT,
-          display: "flex",
-          gap: 36,
-          fontFamily: FONT,
-          opacity: showNav ? 1 : 0,
-          transform: showNav ? "translateY(0)" : "translateY(-10px)",
-          transition: "opacity 450ms ease, transform 450ms ease",
-          zIndex: 40,
-        }}
-      >
-        {NAV_LINKS.map(({ label, to }) => (
-          <Link
-            key={label}
-            to={to}
-            className="home-nav-link home-hover-link"
-            style={{
-              letterSpacing: "0.04em",
-              color: "#111",
-              textDecoration: "none",
-              whiteSpace: "nowrap",
-            }}
-          >
-            {label}
-          </Link>
-        ))}
-      </div>
+      <SiteHeader onReady={handleReady} />
 
       <div
         style={{
           position: "fixed",
-          top: 420,
+          top: CONTENT_TOP,
           left: LOGO_LEFT,
           right: MARGIN,
           display: "flex",
@@ -127,8 +68,8 @@ function Home() {
             color: "#111",
           }}
         >
-          ONNA is a creative production company based in <strong>Dubai</strong> and <strong>New York</strong>. Working
-          across fashion, luxury, hospitality, and culture, the studio produces campaigns, films, photography, and
+          ONNA is a creative production company based in <strong>Dubai</strong> and <strong>New York</strong>, working
+          across fashion, luxury, hospitality, and culture. The studio produces campaigns, films, photography, and
           branded content designed to translate across international markets.
         </p>
 
@@ -175,41 +116,6 @@ function Home() {
           />
         </div>
       </div>
-
-      <div
-        className="home-nav-link"
-        style={{
-          position: "fixed",
-          bottom: MARGIN,
-          left: MARGIN,
-          fontFamily: FONT,
-          color: "#111",
-          opacity: showNav ? 1 : 0,
-          transform: showNav ? "translateY(0)" : "translateY(10px)",
-          transition: "opacity 450ms ease, transform 450ms ease",
-          zIndex: 40,
-        }}
-      >
-        <span style={{ fontFamily: "\"Helvetica Neue\", Helvetica, Arial, sans-serif" }}>&copy;</span> 2027 ONNA. All rights reserved
-      </div>
-
-      <Link
-        to="/privacy"
-        className="home-nav-link home-link"
-        style={{
-          position: "fixed",
-          bottom: MARGIN,
-          right: MARGIN,
-          fontFamily: FONT,
-          color: "#111",
-          opacity: showNav ? 1 : 0,
-          transform: showNav ? "translateY(0)" : "translateY(10px)",
-          transition: "opacity 450ms ease, transform 450ms ease",
-          zIndex: 40,
-        }}
-      >
-        Privacy Policy
-      </Link>
     </div>
   );
 }
