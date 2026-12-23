@@ -17,7 +17,7 @@ const FILL = { position: "absolute", inset: 0, width: "100%", height: "100%", ob
 
 // Cache-buster: bump whenever an existing /work file is replaced under
 // the same name, so browsers holding the old copy fetch the new one.
-const ASSET_VERSION = "8";
+const ASSET_VERSION = "9";
 const bust = (url) => `${url}?v=${ASSET_VERSION}`;
 
 function useInView(ref, rootMargin, once) {
