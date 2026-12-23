@@ -57,7 +57,7 @@ ul > li::before {
    column 1, content spans the remaining 3 columns. */
 .info-grid {
   display: grid;
-  grid-template-columns: minmax(120px, 0.9fr) minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr);
+  grid-template-columns: minmax(120px, 0.9fr) minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 0.4fr);
   column-gap: 24px;
 }
 
@@ -241,7 +241,7 @@ ul > li::before {
   line-height: 1.5;
   letter-spacing: -0.01em;
   color: #111111;
-  max-width: 68ch;
+  max-width: 85ch;
   margin: 0;
 }
 

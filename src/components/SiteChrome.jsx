@@ -44,7 +44,7 @@ function computeMetrics(isMobile) {
     CONTENT_TOP: isMobile ? HEADER_BAR + 20 : HEADER_BAR + 30, // where page body content starts on subpages, clearing the thin header bar
     navGap: isMobile ? 14 : 28,
     clockGap: isMobile ? 10 : 20,
-    bioMaxWidth: "60vw",
+    bioMaxWidth: "38vw", // narrow enough that the statement wraps to two lines, not one
   };
 }
 
