@@ -1,5 +1,73 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+
+// Every tile's image or motion clip. Motion frames are small looping
+// MP4s (roughly 25x lighter than the GIFs they replaced) with a JPG
+// first-frame poster beside each one (same path, .jpg). Nothing is
+// fetched until the tile comes within ~600px of the viewport; clips
+// then play only while actually on screen (paused off-screen to save
+// battery/CPU), and every tile fades in once its first frame is ready
+// over a soft grey placeholder, so there are never blank white boxes.
+const NEAR_MARGIN = "600px 0px";
+const MEDIA_STYLE = { width: "100%", height: "100%", objectFit: "cover", display: "block" };
+
+function Media({ src }) {
+  const boxRef = useRef(null);
+  const videoRef = useRef(null);
+  const [near, setNear] = useState(false);
+  const [ready, setReady] = useState(false);
+  const isVideo = src.endsWith(".mp4");
+
+  // Start loading once the tile is close to the viewport.
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el || near) return;
+    if (!("IntersectionObserver" in window)) return setNear(true);
+    const io = new IntersectionObserver(
+      (entries) => entries.some((e) => e.isIntersecting) && setNear(true),
+      { rootMargin: NEAR_MARGIN }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
+
+  // Play only while visible; pause when scrolled away or collapsed.
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!isVideo || !near || !v) return;
+    v.muted = true; // iOS needs the property, not just the attribute
+    const io = new IntersectionObserver((entries) => {
+      const visible = entries.some((e) => e.isIntersecting);
+      if (visible) v.play().catch(() => {});
+      else v.pause();
+    });
+    io.observe(v);
+    return () => io.disconnect();
+  }, [isVideo, near]);
+
+  const fade = { ...MEDIA_STYLE, opacity: ready ? 1 : 0, transition: "opacity 400ms ease" };
+
+  return (
+    <div ref={boxRef} style={{ width: "100%", height: "100%", background: "#efefed" }}>
+      {near &&
+        (isVideo ? (
+          <video
+            ref={videoRef}
+            src={src}
+            poster={src.replace(/\.mp4$/, ".jpg")}
+            muted
+            loop
+            playsInline
+            preload="auto"
+            onLoadedData={() => setReady(true)}
+            style={fade}
+          />
+        ) : (
+          <img src={src} alt="" decoding="async" onLoad={() => setReady(true)} style={fade} />
+        ))}
+    </div>
+  );
+}
 
 // Archival contact-sheet strips: a fixed-height row per project, every
 // frame hard-locked to 3:2 (object-fit: cover, zero border-radius) —
@@ -60,11 +128,11 @@ export const PROJECTS = [
     year: null,
     featured: true,
     frames: [
-      { src: "/work/one-only/1.gif", aspect: LANDSCAPE },
-      { src: "/work/one-only/2.gif", aspect: LANDSCAPE },
-      { src: "/work/one-only/3.gif", aspect: LANDSCAPE },
-      { src: "/work/one-only/4.gif", aspect: LANDSCAPE },
-      { src: "/work/one-only/5.gif", aspect: LANDSCAPE },
+      { src: "/work/one-only/1.mp4", aspect: LANDSCAPE },
+      { src: "/work/one-only/2.mp4", aspect: LANDSCAPE },
+      { src: "/work/one-only/3.mp4", aspect: LANDSCAPE },
+      { src: "/work/one-only/4.mp4", aspect: LANDSCAPE },
+      { src: "/work/one-only/5.mp4", aspect: LANDSCAPE },
     ],
   },
   {
@@ -75,10 +143,10 @@ export const PROJECTS = [
     year: null,
     featured: true,
     frames: [
-      { src: "/work/aman/1.gif", aspect: LANDSCAPE },
-      { src: "/work/aman/2.gif", aspect: LANDSCAPE },
-      { src: "/work/aman/3.gif", aspect: LANDSCAPE },
-      { src: "/work/aman/4.gif", aspect: LANDSCAPE },
+      { src: "/work/aman/1.mp4", aspect: LANDSCAPE },
+      { src: "/work/aman/2.mp4", aspect: LANDSCAPE },
+      { src: "/work/aman/3.mp4", aspect: LANDSCAPE },
+      { src: "/work/aman/4.mp4", aspect: LANDSCAPE },
       { src: "/work/aman/5.jpg", aspect: 1096 / 1400 },
     ],
   },
@@ -90,11 +158,11 @@ export const PROJECTS = [
     year: null,
     featured: true,
     frames: [
-      { src: "/work/cipriani/1.gif", aspect: LANDSCAPE },
-      { src: "/work/cipriani/2.gif", aspect: LANDSCAPE },
-      { src: "/work/cipriani/3.gif", aspect: LANDSCAPE },
-      { src: "/work/cipriani/4.gif", aspect: LANDSCAPE },
-      { src: "/work/cipriani/5.gif", aspect: LANDSCAPE },
+      { src: "/work/cipriani/1.mp4", aspect: LANDSCAPE },
+      { src: "/work/cipriani/2.mp4", aspect: LANDSCAPE },
+      { src: "/work/cipriani/3.mp4", aspect: LANDSCAPE },
+      { src: "/work/cipriani/4.mp4", aspect: LANDSCAPE },
+      { src: "/work/cipriani/5.mp4", aspect: LANDSCAPE },
     ],
   },
   {
@@ -105,11 +173,11 @@ export const PROJECTS = [
     year: null,
     featured: true,
     frames: [
-      { src: "/work/aman-new-york/1.gif", aspect: LANDSCAPE },
-      { src: "/work/aman-new-york/2.gif", aspect: LANDSCAPE },
-      { src: "/work/aman-new-york/3.gif", aspect: LANDSCAPE },
-      { src: "/work/aman-new-york/4.gif", aspect: LANDSCAPE },
-      { src: "/work/aman-new-york/5.gif", aspect: LANDSCAPE },
+      { src: "/work/aman-new-york/1.mp4", aspect: LANDSCAPE },
+      { src: "/work/aman-new-york/2.mp4", aspect: LANDSCAPE },
+      { src: "/work/aman-new-york/3.mp4", aspect: LANDSCAPE },
+      { src: "/work/aman-new-york/4.mp4", aspect: LANDSCAPE },
+      { src: "/work/aman-new-york/5.mp4", aspect: LANDSCAPE },
     ],
   },
   {
@@ -120,11 +188,11 @@ export const PROJECTS = [
     year: null,
     featured: true,
     frames: [
-      { src: "/work/nike/1.gif", aspect: LANDSCAPE },
-      { src: "/work/nike/2.gif", aspect: LANDSCAPE },
-      { src: "/work/nike/3.gif", aspect: LANDSCAPE },
-      { src: "/work/nike/4.gif", aspect: LANDSCAPE },
-      { src: "/work/nike/5.gif", aspect: LANDSCAPE },
+      { src: "/work/nike/1.mp4", aspect: LANDSCAPE },
+      { src: "/work/nike/2.mp4", aspect: LANDSCAPE },
+      { src: "/work/nike/3.mp4", aspect: LANDSCAPE },
+      { src: "/work/nike/4.mp4", aspect: LANDSCAPE },
+      { src: "/work/nike/5.mp4", aspect: LANDSCAPE },
     ],
   },
   {
@@ -135,11 +203,11 @@ export const PROJECTS = [
     year: null,
     featured: true,
     frames: [
-      { src: "/work/columbia/1.gif", aspect: LANDSCAPE },
-      { src: "/work/columbia/2.gif", aspect: LANDSCAPE },
-      { src: "/work/columbia/3.gif", aspect: LANDSCAPE },
-      { src: "/work/columbia/4.gif", aspect: LANDSCAPE },
-      { src: "/work/columbia/5.gif", aspect: LANDSCAPE },
+      { src: "/work/columbia/1.mp4", aspect: LANDSCAPE },
+      { src: "/work/columbia/2.mp4", aspect: LANDSCAPE },
+      { src: "/work/columbia/3.mp4", aspect: LANDSCAPE },
+      { src: "/work/columbia/4.mp4", aspect: LANDSCAPE },
+      { src: "/work/columbia/5.mp4", aspect: LANDSCAPE },
     ],
   },
   {
@@ -154,11 +222,11 @@ export const PROJECTS = [
     // up to that tighter vertical crop; the two-image diptych (the
     // old frame 4) crops awkwardly down the middle, so it goes last.
     frames: [
-      { src: "/work/oysho/2.png", aspect: 964 / 1398, orientation: "portrait" },
-      { src: "/work/oysho/1.png", aspect: 1762 / 1280, orientation: "portrait" },
-      { src: "/work/oysho/3.png", aspect: 1760 / 1282, orientation: "portrait" },
-      { src: "/work/oysho/5.png", aspect: 958 / 702, orientation: "portrait" },
-      { src: "/work/oysho/4.png", aspect: 960 / 700, orientation: "portrait" },
+      { src: "/work/oysho/2.jpg", aspect: 964 / 1398, orientation: "portrait" },
+      { src: "/work/oysho/1.jpg", aspect: 1762 / 1280, orientation: "portrait" },
+      { src: "/work/oysho/3.jpg", aspect: 1760 / 1282, orientation: "portrait" },
+      { src: "/work/oysho/5.jpg", aspect: 958 / 702, orientation: "portrait" },
+      { src: "/work/oysho/4.jpg", aspect: 960 / 700, orientation: "portrait" },
     ],
   },
   {
@@ -243,11 +311,11 @@ const ARCHIVE = [
     location: "Leeds, England",
     year: null,
     frames: [
-      { src: "/work/j-crew/1.gif", aspect: LANDSCAPE },
-      { src: "/work/j-crew/2.gif", aspect: LANDSCAPE },
-      { src: "/work/j-crew/3.gif", aspect: LANDSCAPE },
-      { src: "/work/j-crew/4.gif", aspect: LANDSCAPE },
-      { src: "/work/j-crew/5.gif", aspect: LANDSCAPE },
+      { src: "/work/j-crew/1.mp4", aspect: LANDSCAPE },
+      { src: "/work/j-crew/2.mp4", aspect: LANDSCAPE },
+      { src: "/work/j-crew/3.mp4", aspect: LANDSCAPE },
+      { src: "/work/j-crew/4.mp4", aspect: LANDSCAPE },
+      { src: "/work/j-crew/5.mp4", aspect: LANDSCAPE },
     ],
   },
   { title: "JA Resort Global Campaign", category: "Hospitality", location: "Maldives & Dubai", year: null, frames: [] },
@@ -259,11 +327,11 @@ const ARCHIVE = [
     location: "Abu Dhabi",
     year: null,
     frames: [
-      { src: "/work/mastercard/1.gif", aspect: LANDSCAPE },
-      { src: "/work/mastercard/2.gif", aspect: LANDSCAPE },
-      { src: "/work/mastercard/3.gif", aspect: LANDSCAPE },
-      { src: "/work/mastercard/4.gif", aspect: LANDSCAPE },
-      { src: "/work/mastercard/5.gif", aspect: LANDSCAPE },
+      { src: "/work/mastercard/1.mp4", aspect: LANDSCAPE },
+      { src: "/work/mastercard/2.mp4", aspect: LANDSCAPE },
+      { src: "/work/mastercard/3.mp4", aspect: LANDSCAPE },
+      { src: "/work/mastercard/4.mp4", aspect: LANDSCAPE },
+      { src: "/work/mastercard/5.mp4", aspect: LANDSCAPE },
     ],
   },
 ];
@@ -321,12 +389,7 @@ function Frame({ number, marked, hovered, dimmed, src, orientation = "landscape"
         }}
       >
         {src ? (
-          <img
-            src={src}
-            alt=""
-            loading="lazy"
-            style={{ width: "100%", height: "100%", objectFit: "cover" }}
-          />
+          <Media src={src} />
         ) : (
           <div
             style={{
@@ -461,12 +524,7 @@ function ArchiveRow({ item, index, isOpen, onToggle }) {
                       boxSizing: "border-box",
                     }}
                   >
-                    <img
-                      src={frame.src}
-                      alt=""
-                      loading="lazy"
-                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                    />
+                    <Media src={frame.src} />
                   </div>
                 ))}
               </div>

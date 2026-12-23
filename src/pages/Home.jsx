@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import SiteChrome from "../components/SiteChrome";
 
 // The bio text includes "&" — the Unica77 trial font is missing a
@@ -16,8 +16,16 @@ const BIO = (
 
 function Home() {
   const [revealed, setRevealed] = useState(false);
-  // Clocks are rendered by SiteChrome itself; these two are only for
-  // nothing here — kept out, SiteChrome owns its own useClock calls.
+  const reelRef = useRef(null);
+
+  // Reel is already buffered by now (see below); roll it from the top.
+  useEffect(() => {
+    const v = reelRef.current;
+    if (!revealed || !v) return;
+    v.muted = true;
+    v.currentTime = 0;
+    v.play().catch(() => {});
+  }, [revealed]);
 
   return (
     <div style={{ minHeight: "100vh", position: "relative", background: "#FAF9F6" }}>
@@ -37,11 +45,25 @@ function Home() {
         }
       />
 
-      {revealed && (
-        <div style={{ position: "fixed", inset: 0, zIndex: 10, opacity: 0, animation: "homeIn 600ms ease forwards" }}>
+      {/* Mounted from the very first paint (hidden) so the reel downloads
+          and buffers while the rolling-O intro plays, instead of only
+          starting to load after it. It starts from frame one the moment
+          the intro settles. */}
+      <div
+        style={{
+          position: "fixed",
+          inset: 0,
+          zIndex: 10,
+          opacity: 0,
+          visibility: revealed ? "visible" : "hidden",
+          animation: revealed ? "homeIn 600ms ease forwards" : "none",
+        }}
+      >
           <video
+            ref={reelRef}
             src="/onna-showreel.mp4"
-            autoPlay
+            poster="/onna-showreel.jpg"
+            preload="auto"
             loop
             muted
             playsInline
@@ -58,7 +80,6 @@ function Home() {
             }}
           />
         </div>
-      )}
 
       <style>{`
         @keyframes homeIn {
