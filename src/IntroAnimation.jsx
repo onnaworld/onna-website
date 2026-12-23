@@ -17,30 +17,45 @@ const TRAIL_GAP = 70; // px of clear space kept directly behind the O
 const BOUNCE_MS = 220;
 const RISE_MS = 550; // bounce -> slides up to row 1, rotation resets upright
 const MAX_DT = 40; // ms — see comment in the rolling step below
+const SEEN_KEY = "onna-intro-seen"; // sessionStorage — one play per browser session
 
 // The O starts off the left edge at the vertical middle of the page
 // and rolls right to the margin, trailing dots behind it. At the
 // margin it bounces, then the WHOLE trail — O and dots together —
 // rises up to row 1 and stays there for good (the dots don't vanish
 // or get swapped for a separate static line; they move with the O).
+//
+// Only plays once per browser session: after the first play, a flag
+// in sessionStorage means every later mount (navigating back to "/")
+// renders already-settled instead of replaying the roll.
 function IntroAnimation({ onSettled }) {
   const [, setTick] = useState(0);
-  const [phase, setPhase] = useState("rolling"); // rolling -> bounce -> rising -> settled
+  const alreadySeenRef = useRef(
+    typeof window !== "undefined" && window.sessionStorage?.getItem(SEEN_KEY) === "1"
+  );
+  const [phase, setPhase] = useState(alreadySeenRef.current ? "settled" : "rolling"); // rolling -> bounce -> rising -> settled
 
   const startRef = useRef(null); // { x, y } — mid-height roll start, read once at mount
   const xRef = useRef(0);
   const rotationRef = useRef(0);
   const lastFrameRef = useRef(null);
   const rafRef = useRef(null);
-  const phaseRef = useRef("rolling");
+  const phaseRef = useRef(phase);
 
   if (startRef.current == null) {
+    const w = typeof window !== "undefined" ? window.innerWidth : 1200;
     const h = typeof window !== "undefined" ? window.innerHeight : 800;
     startRef.current = { x: -SIZE, y: h / 2 };
-    xRef.current = startRef.current.x;
+    // Already seen this session: skip straight to the settled position
+    // (right-edge x, same as a completed roll) instead of off-screen.
+    xRef.current = alreadySeenRef.current ? w - MARGIN - SIZE : startRef.current.x;
   }
 
   useEffect(() => {
+    if (alreadySeenRef.current) {
+      onSettled?.();
+      return;
+    }
     const step = (now) => {
       if (phaseRef.current !== "rolling") return;
       if (lastFrameRef.current == null) lastFrameRef.current = now;
@@ -67,6 +82,7 @@ function IntroAnimation({ onSettled }) {
           setTimeout(() => {
             phaseRef.current = "settled";
             setPhase("settled");
+            window.sessionStorage?.setItem(SEEN_KEY, "1");
             onSettled?.();
           }, RISE_MS);
         }, BOUNCE_MS);

@@ -161,7 +161,12 @@ function RollSettleIntro({ onSettled }) {
           height: SIZE,
           // Only once it's parked over the video — during the opener it's
           // still against the plain off-white background, where this
-          // blend mode would make a pure-black shape disappear entirely.
+          // would make it disappear (a pure-black shape blended with
+          // "difference" is a no-op) or vanish into white (inverted).
+          // invert(1) first turns the black ring white, so blended with
+          // "difference" against the video it reads as a true color
+          // inversion of whatever's behind it, not just a passthrough.
+          filter: phase === "settled" ? "invert(1)" : "none",
           mixBlendMode: phase === "settled" ? "difference" : "normal",
           transform: `rotate(${rotation}deg) scale(${scale})`,
           transformOrigin: "center",
@@ -236,11 +241,11 @@ function HomeTest() {
               position: "absolute",
               bottom: MARGIN,
               left: MARGIN,
-              maxWidth: 1840,
+              maxWidth: 1960,
               display: "flex",
               flexDirection: "column",
               alignItems: "flex-start",
-              gap: 24,
+              gap: 36,
             }}
           >
             <p
