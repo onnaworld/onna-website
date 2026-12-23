@@ -17,7 +17,7 @@ const FILL = { position: "absolute", inset: 0, width: "100%", height: "100%", ob
 
 // Cache-buster: bump whenever an existing /work file is replaced under
 // the same name, so browsers holding the old copy fetch the new one.
-const ASSET_VERSION = "3";
+const ASSET_VERSION = "4";
 const bust = (url) => `${url}?v=${ASSET_VERSION}`;
 
 function useInView(ref, rootMargin, once) {
@@ -230,12 +230,13 @@ export const PROJECTS = [
     location: "New York",
     year: null,
     featured: true,
-    // Phone portrait, then two landscape diptychs as wide tiles:
-    // fair-isle + One World Trade Center, and the red jumper + 401 Broadway.
+    // Phone portrait, fair-isle + One World Trade Center diptych as a wide
+    // tile, then two portraits: black bomber, grey puffer crossing.
     frames: [
       { src: "/work/oysho/1.jpg", aspect: 964 / 1398, orientation: "portrait" },
       { src: "/work/oysho/2.jpg", aspect: 1800 / 1308, orientation: "portrait", span: 2 },
-      { src: "/work/oysho/3.jpg", aspect: 960 / 700, orientation: "portrait", span: 2 },
+      { src: "/work/oysho/3.jpg", aspect: 804 / 1172, orientation: "portrait" },
+      { src: "/work/oysho/4.jpg", aspect: 963 / 1400, orientation: "portrait" },
     ],
   },
   {
@@ -605,7 +606,7 @@ function ArchiveTable() {
 
       <div className="ws-archive-scroll">
         <div
-          className="ws-archive-row"
+          className="ws-archive-row ws-archive-head"
           style={{
             padding: "0 0 10px",
             borderBottom: "1px solid #eaeaea",
