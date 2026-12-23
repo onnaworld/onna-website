@@ -3,68 +3,75 @@ import { motion } from "framer-motion";
 
 // Every tile's image or motion clip. Motion frames are small looping
 // MP4s (roughly 25x lighter than the GIFs they replaced) with a JPG
-// first-frame poster beside each one (same path, .jpg). Nothing is
-// fetched until the tile comes within ~600px of the viewport; clips
-// then play only while actually on screen (paused off-screen to save
-// battery/CPU), and every tile fades in once its first frame is ready
-// over a soft grey placeholder, so there are never blank white boxes.
-const NEAR_MARGIN = "600px 0px";
-const MEDIA_STYLE = { width: "100%", height: "100%", objectFit: "cover", display: "block" };
+// first-frame poster beside each one (same path, .jpg).
+// Two stages, so what's on screen always wins the bandwidth:
+//  1. Within ~1200px of the viewport: the tiny JPG (still or poster)
+//     loads and shows immediately, no fade, so a tile is never blank.
+//  2. Actually on screen: only then is the clip itself fetched; it sits
+//     on top of the poster and is revealed the instant it starts
+//     playing. Off screen it pauses (saves battery/CPU).
+const NEAR_MARGIN = "1200px 0px";
+const VIEW_MARGIN = "100px 0px";
+const FILL = { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" };
+
+function useInView(ref, rootMargin, once) {
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (!("IntersectionObserver" in window)) return setInView(true);
+    const io = new IntersectionObserver(
+      (entries) => {
+        const hit = entries.some((e) => e.isIntersecting);
+        if (once) { if (hit) { setInView(true); io.disconnect(); } }
+        else setInView(hit);
+      },
+      { rootMargin }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref, rootMargin, once]);
+  return inView;
+}
 
 function Media({ src }) {
   const boxRef = useRef(null);
   const videoRef = useRef(null);
-  const [near, setNear] = useState(false);
-  const [ready, setReady] = useState(false);
   const isVideo = src.endsWith(".mp4");
+  const near = useInView(boxRef, NEAR_MARGIN, true);
+  const visible = useInView(boxRef, VIEW_MARGIN, false);
+  const [mountVideo, setMountVideo] = useState(false);
+  const [playing, setPlaying] = useState(false);
 
-  // Start loading once the tile is close to the viewport.
-  useEffect(() => {
-    const el = boxRef.current;
-    if (!el || near) return;
-    if (!("IntersectionObserver" in window)) return setNear(true);
-    const io = new IntersectionObserver(
-      (entries) => entries.some((e) => e.isIntersecting) && setNear(true),
-      { rootMargin: NEAR_MARGIN }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [near]);
+  // Fetch the clip only once it's been on screen; keep it after that.
+  useEffect(() => { if (isVideo && visible) setMountVideo(true); }, [isVideo, visible]);
 
-  // Play only while visible; pause when scrolled away or collapsed.
   useEffect(() => {
     const v = videoRef.current;
-    if (!isVideo || !near || !v) return;
+    if (!v) return;
     v.muted = true; // iOS needs the property, not just the attribute
-    const io = new IntersectionObserver((entries) => {
-      const visible = entries.some((e) => e.isIntersecting);
-      if (visible) v.play().catch(() => {});
-      else v.pause();
-    });
-    io.observe(v);
-    return () => io.disconnect();
-  }, [isVideo, near]);
+    if (visible) v.play().catch(() => {});
+    else v.pause();
+  }, [visible, mountVideo]);
 
-  const fade = { ...MEDIA_STYLE, opacity: ready ? 1 : 0, transition: "opacity 400ms ease" };
+  const still = isVideo ? src.replace(/\.mp4$/, ".jpg") : src;
 
   return (
-    <div ref={boxRef} style={{ width: "100%", height: "100%", background: "#efefed" }}>
-      {near &&
-        (isVideo ? (
-          <video
-            ref={videoRef}
-            src={src}
-            poster={src.replace(/\.mp4$/, ".jpg")}
-            muted
-            loop
-            playsInline
-            preload="auto"
-            onLoadedData={() => setReady(true)}
-            style={fade}
-          />
-        ) : (
-          <img src={src} alt="" decoding="async" onLoad={() => setReady(true)} style={fade} />
-        ))}
+    <div ref={boxRef} style={{ position: "relative", width: "100%", height: "100%", background: "#efefed" }}>
+      {near && <img src={still} alt="" decoding="async" style={FILL} />}
+      {mountVideo && (
+        <video
+          ref={videoRef}
+          src={src}
+          muted
+          loop
+          playsInline
+          autoPlay
+          preload="auto"
+          onPlaying={() => setPlaying(true)}
+          style={{ ...FILL, opacity: playing ? 1 : 0, transition: "opacity 150ms linear" }}
+        />
+      )}
     </div>
   );
 }
@@ -265,24 +272,6 @@ export const PROJECTS = [
       { src: "/work/yasmin-mansoor/1.jpg", aspect: 1400 / 942, orientation: "portrait" },
     ],
   },
-  {
-    slug: "janu-dubai",
-    title: "Janu, Dubai",
-    category: "Hospitality",
-    location: "Dubai",
-    year: null,
-    featured: false,
-    frames: [], // real frames pending
-  },
-  {
-    slug: "hh-sunrise-valley",
-    title: "H&H, Sunrise Valley",
-    category: "Hospitality",
-    location: "Sunrise Valley",
-    year: null,
-    featured: false,
-    frames: [], // real frames pending
-  },
 ];
 
 // Secondary credits — no strip of their own, listed in the tabular
@@ -433,10 +422,10 @@ function Strip({ index, project }) {
     <motion.div
       className="ws-row"
       style={{ marginBottom: 28 }}
-      initial={{ opacity: 0, y: 10 }}
+      initial={{ opacity: 0, y: 6 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.05 }}
+      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
     >
       {/* Left rail: single-line index + title, never wraps. Shared
           .strip-label class — also used by Information/Careers'
@@ -553,16 +542,10 @@ function ArchiveTable() {
         borderTop: "1px solid #eaeaea",
       }}
     >
-      <div
-        style={{
-          fontFamily: MONO,
-          fontSize: 13,
-          letterSpacing: "0.03em",
-          color: "#a3a3a3",
-          textTransform: "uppercase",
-          whiteSpace: "nowrap",
-        }}
-      >
+      {/* Same .strip-label treatment as every "01. PROJECT NAME" rail
+          label above — just no number, since this is a section header,
+          not a numbered entry. */}
+      <div className="strip-label" style={{ whiteSpace: "nowrap" }}>
         Archive
       </div>
 
@@ -573,7 +556,7 @@ function ArchiveTable() {
             padding: "0 0 10px",
             borderBottom: "1px solid #eaeaea",
             fontFamily: MONO,
-            fontSize: 12,
+            fontSize: 11,
             letterSpacing: "0.03em",
             color: "#a3a3a3",
             textTransform: "uppercase",
@@ -586,11 +569,14 @@ function ArchiveTable() {
           <div>Assets</div>
         </div>
 
+        {/* Numbering continues from the main PROJECTS strips above
+            (e.g. 12, 13...) rather than restarting at 01 — these are
+            still projects, just without a strip of their own. */}
         {ARCHIVE.map((item, i) => (
           <ArchiveRow
             key={item.title}
             item={item}
-            index={i}
+            index={PROJECTS.length + i}
             isOpen={openIndex === i}
             onToggle={() => setOpenIndex(openIndex === i ? null : i)}
           />

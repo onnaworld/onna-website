@@ -124,8 +124,8 @@ function Careers() {
           paddingLeft: CONTENT_MARGIN,
           paddingRight: CONTENT_MARGIN,
           opacity: showContent ? 1 : 0,
-          transform: showContent ? "translateY(0)" : "translateY(24px)",
-          transition: "opacity 450ms ease, transform 450ms ease",
+          transform: showContent ? "translateY(0)" : "translateY(8px)",
+          transition: "opacity 250ms ease, transform 250ms ease",
         }}
       >
         {/* Row 1 — About */}

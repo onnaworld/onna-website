@@ -248,10 +248,10 @@ ul > li::before {
 /* Shared by Work's numbered strip titles ("01. ONE&ONLY...") and
    Information/Careers' own numbered section labels ("01. ABOUT") —
    one class so both are guaranteed to match: same mono family, size,
-   color, case, tracking. Two sizes down from .info-label's 13px. */
+   color, case, tracking. */
 .strip-label {
   font-family: "JetBrains Mono", "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
-  font-size: 9px;
+  font-size: 13px;
   letter-spacing: 0.03em;
   color: #111111;
   text-transform: uppercase;
@@ -356,8 +356,8 @@ ul > li::before {
    the track and both stack full-width. */
 .ws-row {
   display: grid;
-  grid-template-columns: 280px 1fr;
-  column-gap: 32px;
+  grid-template-columns: 250px 1fr;
+  column-gap: 24px;
 }
 
 @media (max-width: 767px) {
