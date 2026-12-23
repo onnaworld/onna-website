@@ -239,26 +239,24 @@ img {
   }
 }
 
-/* Homepage nav/bio — scale continuously with viewport width (vw) instead
-   of jumping once at a breakpoint. A fixed value, even a "big" one,
-   still reads as tiny on a very wide/large monitor; vw keeps growing
-   past any single breakpoint so it stays proportionate to the actual
-   screen instead of capping out early. */
-.home-logo {
-  width: clamp(120px, 10vw, 290px);
-}
-
-/* Home-page only — the logo shares a row with Work/Information/Careers
-   there now, so it needs to be sized down to match that row instead of
-   the shared .home-logo size other routes' Nav still uses. */
-.home-logo-row2 {
-  width: clamp(90px, 7vw, 180px);
-}
-
+/* Fixed-chrome typography — explicit px, not vw. vw-based clamp()
+   sizing here previously made the nav/clock/copyright text render at
+   noticeably different scales in Chrome vs Safari at the same 100%
+   zoom; fixed px renders identically in both. */
 .home-nav-link {
-  font-size: clamp(22px, 2.5vw, 50px);
+  font-size: 14px;
 }
 
+.home-copyright {
+  font-size: 12px;
+}
+
+.home-clock {
+  font-size: 14px;
+}
+
+/* The homepage's own intro statement — a deliberately large, distinct
+   scale from the shared chrome above, so it keeps its own clamp(). */
 .home-bio {
   font-size: clamp(34px, 3.4vw, 64px);
 }

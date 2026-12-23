@@ -286,7 +286,7 @@ function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", 
         }}
       >
         {leftExtra}
-        <div className="home-nav-link" style={{ fontFamily: FONT, color: textColor, mixBlendMode: blend }}>
+        <div className="home-copyright" style={{ fontFamily: FONT, color: textColor, mixBlendMode: blend }}>
           <span style={{ fontFamily: "\"Helvetica Neue\", Helvetica, Arial, sans-serif" }}>&copy;</span> 2027 ONNA. All
           rights reserved
         </div>
@@ -308,10 +308,10 @@ function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", 
         }}
       >
         <div style={{ display: "flex", gap: 48, fontFamily: SYSTEM_FONT }}>
-          <span className="home-bio" style={{ color: textColor, mixBlendMode: blend }}>
+          <span className="home-clock" style={{ color: textColor, mixBlendMode: blend }}>
             DXB {dxb}
           </span>
-          <span className="home-bio" style={{ color: textColor, mixBlendMode: blend }}>
+          <span className="home-clock" style={{ color: textColor, mixBlendMode: blend }}>
             NYC {nyc}
           </span>
         </div>
