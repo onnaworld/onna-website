@@ -5,7 +5,7 @@
 //
 // When the real domain is connected, change SITE and rebuild: every
 // canonical, share link and the sitemap follow it.
-export const SITE = "https://onna-website.vercel.app";
+export const SITE = "https://www.onnaproduction.com";
 
 export const ORG_JSONLD = {
   "@context": "https://schema.org",

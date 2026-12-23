@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://onna-website.vercel.app/sitemap.xml
+Sitemap: https://www.onnaproduction.com/sitemap.xml

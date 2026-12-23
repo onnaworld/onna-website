@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://onna-website.vercel.app/</loc>
+    <loc>https://www.onnaproduction.com/</loc>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://onna-website.vercel.app/work</loc>
+    <loc>https://www.onnaproduction.com/work</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://onna-website.vercel.app/information</loc>
+    <loc>https://www.onnaproduction.com/information</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://onna-website.vercel.app/careers</loc>
+    <loc>https://www.onnaproduction.com/careers</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://onna-website.vercel.app/privacy</loc>
+    <loc>https://www.onnaproduction.com/privacy</loc>
     <priority>0.3</priority>
   </url>
 </urlset>
