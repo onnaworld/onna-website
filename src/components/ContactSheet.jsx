@@ -26,18 +26,17 @@ const PORTRAIT = 3 / 4;
 // (kept on frame.aspect for a future case-study page's spreads).
 const ORIENTATION_ASPECT = { landscape: 16 / 9, portrait: 4 / 5 };
 
-// Shared left-rail geometry: every row (strip, Selected Covers,
-// Archive) uses the same left rail + fluid right track so all three
-// tiers' content aligns on one vertical line. This MUST be a single
-// fixed width, not max-content — each Strip/CoversShelf/ArchiveTable
-// is its own independent CSS Grid, so a content-based rail sizes
-// itself per-row off that row's own title length, stealing a
-// different amount of width from each row's 1fr frame-grid track and
-// visibly misaligning the frames from row to row. 280px comfortably
-// fits the longest title ("06. VOGUE ARABIA, YASMIN MANSOUR", "10.
-// COLUMBIA, RAMADAN ACTIVATION") on one line at 11px mono.
-const RAIL_TEMPLATE = "280px 1fr";
-const RAIL_GAP = 32;
+// Shared left-rail geometry lives in index.css (.ws-row): every row
+// (strip, Selected Covers, Archive) uses the same fixed 280px left
+// rail + fluid right track so all three tiers' content aligns on one
+// vertical line — in CSS rather than inline so the single
+// declaration can also carry a mobile override (stacked, full width)
+// without each row needing its own per-render breakpoint logic. It
+// must stay a single fixed width, not max-content: each
+// Strip/CoversShelf/ArchiveTable is its own independent CSS Grid, so
+// a content-based rail would size itself per-row off that row's own
+// title length, stealing a different amount of width from each row's
+// 1fr frame-grid track and visibly misaligning the frames row to row.
 
 // Each project is shaped for the filter/index/covers UI that's coming
 // later: slug (stable id), category (for the ALL/HOSPITALITY/FASHION &
@@ -218,6 +217,7 @@ const MARK_PATTERN = [2, 0, 3, 1, 4];
 function Frame({ number, marked, hovered, dimmed, src, orientation = "landscape", onClick, onHoverStart, onHoverEnd }) {
   return (
     <div
+      className="ws-frame-tile"
       style={{
         minWidth: 0,
         opacity: dimmed ? 0.75 : 1,
@@ -301,7 +301,8 @@ function Strip({ index, project }) {
 
   return (
     <motion.div
-      style={{ display: "grid", gridTemplateColumns: RAIL_TEMPLATE, columnGap: RAIL_GAP, marginBottom: 28 }}
+      className="ws-row"
+      style={{ marginBottom: 28 }}
       initial={{ opacity: 0, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
@@ -322,7 +323,7 @@ function Strip({ index, project }) {
       </div>
 
       {/* Right track: the 5-frame grid. */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(5, minmax(0, 1fr))", gap: 12 }}>
+      <div className="ws-frames">
         {frames.map((frame, i) => (
           <Frame
             key={i}
@@ -349,7 +350,7 @@ const COVER_ASPECT = 4 / 5;
 
 function CoversShelf() {
   return (
-    <div style={{ display: "grid", gridTemplateColumns: RAIL_TEMPLATE, columnGap: RAIL_GAP, marginTop: 48 }}>
+    <div className="ws-row" style={{ marginTop: 48 }}>
       <div
         style={{
           fontFamily: MONO,
@@ -363,9 +364,9 @@ function CoversShelf() {
         Selected Covers
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: `repeat(${COVERS.length}, minmax(0, 1fr))`, gap: 12 }}>
+      <div className="ws-covers" style={{ "--cols": COVERS.length }}>
         {COVERS.map((cover) => (
-          <div key={cover.slug} style={{ minWidth: 0 }}>
+          <div key={cover.slug} className="ws-cover-tile" style={{ minWidth: 0 }}>
             <div
               style={{
                 width: "100%",
@@ -421,10 +422,8 @@ function CoversShelf() {
 function ArchiveTable() {
   return (
     <div
+      className="ws-row"
       style={{
-        display: "grid",
-        gridTemplateColumns: RAIL_TEMPLATE,
-        columnGap: RAIL_GAP,
         marginTop: 56,
         paddingTop: 28,
         borderTop: "1px solid #eaeaea",
@@ -443,12 +442,10 @@ function ArchiveTable() {
         Archive
       </div>
 
-      <div>
+      <div className="ws-archive-scroll">
         <div
+          className="ws-archive-row"
           style={{
-            display: "grid",
-            gridTemplateColumns: "0.5fr 2fr 1fr 1fr",
-            columnGap: 24,
             padding: "0 0 10px",
             borderBottom: "1px solid #eaeaea",
             fontFamily: MONO,
@@ -467,10 +464,8 @@ function ArchiveTable() {
         {ARCHIVE.map((item, i) => (
           <div
             key={item.title}
+            className="ws-archive-row"
             style={{
-              display: "grid",
-              gridTemplateColumns: "0.5fr 2fr 1fr 1fr",
-              columnGap: 24,
               alignItems: "baseline",
               padding: "10px 0",
               borderBottom: "1px solid #eaeaea",

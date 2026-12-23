@@ -20,7 +20,7 @@ function Home() {
   // nothing here — kept out, SiteChrome owns its own useClock calls.
 
   return (
-    <div style={{ minHeight: "100vh", background: "#FAF9F6" }}>
+    <div style={{ minHeight: "100vh", position: "relative", background: "#FAF9F6" }}>
       <SiteChrome
         onReady={() => setRevealed(true)}
         textColor="#fff"

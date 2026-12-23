@@ -112,7 +112,7 @@ function Careers() {
   const [showContent, setShowContent] = useState(false);
 
   return (
-    <div style={{ minHeight: "100vh", background: "#fff", fontFamily: FONT }}>
+    <div style={{ minHeight: "100vh", position: "relative", background: "#fff", fontFamily: FONT }}>
       <SiteChrome onReady={() => setShowContent(true)} />
 
       <div

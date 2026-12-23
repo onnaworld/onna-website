@@ -171,7 +171,7 @@ function Table({ rows }) {
 
 function Privacy() {
   return (
-    <div style={{ minHeight: "100vh", background: "#fff", fontFamily: FONT, color: "#111" }}>
+    <div style={{ minHeight: "100vh", position: "relative", background: "#fff", fontFamily: FONT, color: "#111" }}>
       <div style={{ maxWidth: 820, margin: "0 auto", padding: "clamp(28px, 5vw, 72px) clamp(20px, 4vw, 32px) 120px" }}>
         <Link
           to="/"

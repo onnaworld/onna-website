@@ -6,7 +6,7 @@ function Work() {
   const [showContent, setShowContent] = useState(false);
 
   return (
-    <div style={{ minHeight: "100vh", background: "#fff" }}>
+    <div style={{ minHeight: "100vh", position: "relative", background: "#fff" }}>
       <SiteChrome onReady={() => setShowContent(true)} />
 
       <div

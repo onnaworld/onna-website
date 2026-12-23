@@ -42,7 +42,7 @@ function Information() {
   const [showContent, setShowContent] = useState(false);
 
   return (
-    <div style={{ minHeight: "100vh", background: "#fff", fontFamily: FONT }}>
+    <div style={{ minHeight: "100vh", position: "relative", background: "#fff", fontFamily: FONT }}>
       <SiteChrome onReady={() => setShowContent(true)} />
 
       <div
@@ -68,7 +68,7 @@ function Information() {
         <div className="info-grid">
           <div className="info-label">Pillars</div>
           <div>
-            <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)", columnGap: 40, marginBottom: 28 }}>
+            <div className="pillars-head" style={{ marginBottom: 28 }}>
               <div className="info-micro">Offers</div>
               <div className="info-micro">Description</div>
               <div className="info-micro">Services</div>
@@ -79,9 +79,6 @@ function Information() {
                   key={p.offer}
                   className="pillar-row"
                   style={{
-                    display: "grid",
-                    gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)",
-                    columnGap: 40,
                     padding: "24px 0",
                     borderTop: "1px solid #eaeaea",
                   }}
@@ -104,7 +101,7 @@ function Information() {
         {/* Row 3 — Clients */}
         <div className="info-grid">
           <div className="info-label">Clients</div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", columnGap: 40, rowGap: 16 }}>
+          <div className="clients-grid">
             {CLIENTS.map((col, i) => (
               <div key={i}>
                 {col.map((name) => (
