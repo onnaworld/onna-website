@@ -11,7 +11,7 @@ const FONT = "\"Helvetica Neue\", Helvetica, Arial, sans-serif";
 
 // Registered entities, shown beneath the About copy.
 const ENTITIES = [
-  { city: "Dubai", name: "ONNA Film TV Radio Production Services LLC", address: "Business Bay, Dubai" },
+  { city: "Dubai", name: "ONNA Film, TV & Radio Production Services L.L.C", address: "Business Bay, Dubai" },
   { city: "New York", name: "ONNA Production LLC", address: "Brooklyn, New York" },
 ];
 

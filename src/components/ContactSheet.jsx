@@ -40,7 +40,7 @@ function useInView(ref, rootMargin, once) {
   return inView;
 }
 
-function Media({ src }) {
+function Media({ src, alt = "" }) {
   const boxRef = useRef(null);
   const videoRef = useRef(null);
   const isVideo = src.endsWith(".mp4");
@@ -64,7 +64,7 @@ function Media({ src }) {
 
   return (
     <div ref={boxRef} style={{ position: "relative", width: "100%", height: "100%", background: "#efefed" }}>
-      {near && <img src={still} alt="" decoding="async" style={FILL} />}
+      {near && <img src={still} alt={alt} decoding="async" style={FILL} />}
       {mountVideo && (
         <video
           ref={videoRef}
@@ -372,7 +372,7 @@ const MARK_PATTERN = [2, 0, 3, 1, 4];
 // default, 4:5 for a project/frame explicitly marked portrait — equal
 // grid columns divide the row evenly regardless, object-fit: cover
 // crops whatever the source's native ratio actually is.
-function Frame({ number, marked, hovered, dimmed, src, orientation = "landscape", span = 1, onClick, onHoverStart, onHoverEnd }) {
+function Frame({ number, alt, marked, hovered, dimmed, src, orientation = "landscape", span = 1, onClick, onHoverStart, onHoverEnd }) {
   // A spanning tile (span > 1) takes several grid columns and simply
   // stretches to the row height its 4:5/3:2 neighbours set.
   const wide = span > 1;
@@ -416,7 +416,7 @@ function Frame({ number, marked, hovered, dimmed, src, orientation = "landscape"
         }}
       >
         {src ? (
-          <Media src={src} />
+          <Media src={src} alt={alt} />
         ) : (
           <div
             style={{
@@ -492,6 +492,7 @@ function Strip({ index, project }) {
           <Frame
             key={i}
             number={`${String(index + 1).padStart(2, "0")}.${i + 1}`}
+            alt={`${project.title}, frame ${i + 1}`}
             marked={marked === i}
             hovered={hoveredIndex === i}
             dimmed={hoveredIndex !== null && hoveredIndex !== i}
@@ -564,7 +565,7 @@ function ArchiveRow({ item, isOpen, onToggle }) {
                       boxSizing: "border-box",
                     }}
                   >
-                    <Media src={frame.src} />
+                    <Media src={frame.src} alt={`${item.title}, frame ${i + 1}`} />
                   </div>
                 ))}
               </div>

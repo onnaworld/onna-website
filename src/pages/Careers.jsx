@@ -99,6 +99,10 @@ function RoleRow({ role, isOpen, onToggle }) {
               <EmailLink subject={role.applySubject} body={APPLY_BODY} className="email-link" style={{ fontWeight: 600 }}>
                 {role.applyLabel} &rarr;
               </EmailLink>
+              {/* Copy-on-click carries no subject, so show the one to use. */}
+              <div className="info-body-muted" style={{ marginTop: 8 }}>
+                Subject: {role.applySubject}
+              </div>
             </div>
           </div>
         </div>
@@ -176,6 +180,9 @@ function Careers() {
             <EmailLink subject="Roster Submission | [Role, City]" body={APPLY_BODY} className="email-link">
               {CONTACT_EMAIL}
             </EmailLink>
+            <div className="info-body-muted" style={{ marginTop: 8 }}>
+              Subject: Roster Submission | [Role, City]
+            </div>
           </div>
         </div>
       </div>
