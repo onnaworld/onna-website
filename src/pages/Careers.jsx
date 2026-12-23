@@ -110,7 +110,7 @@ function RoleRow({ role, isOpen, onToggle }) {
 function Careers() {
   const [openIndex, setOpenIndex] = useState(null);
   const [showContent, setShowContent] = useState(false);
-  const { MARGIN, CONTENT_TOP, FOOTER_BAR } = useChromeMetrics();
+  const { CONTENT_MARGIN, CONTENT_TOP, FOOTER_BAR } = useChromeMetrics();
 
   return (
     <div style={{ minHeight: "100vh", position: "relative", background: "#fff", fontFamily: FONT }}>
@@ -120,8 +120,8 @@ function Careers() {
         style={{
           paddingTop: CONTENT_TOP,
           paddingBottom: FOOTER_BAR + 24,
-          paddingLeft: MARGIN,
-          paddingRight: MARGIN,
+          paddingLeft: CONTENT_MARGIN,
+          paddingRight: CONTENT_MARGIN,
           opacity: showContent ? 1 : 0,
           transform: showContent ? "translateY(0)" : "translateY(24px)",
           transition: "opacity 450ms ease, transform 450ms ease",

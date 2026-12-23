@@ -149,12 +149,16 @@ export const PROJECTS = [
     location: "New York",
     year: null,
     featured: true,
+    // A stills project — tiles render 4:5 (portrait), not the default
+    // 3:2 landscape box, and lead with the frames that actually hold
+    // up to that tighter vertical crop; the two-image diptych (the
+    // old frame 4) crops awkwardly down the middle, so it goes last.
     frames: [
-      { src: "/work/oysho/1.png", aspect: 1762 / 1280 },
-      { src: "/work/oysho/2.png", aspect: 964 / 1398 },
-      { src: "/work/oysho/3.png", aspect: 1760 / 1282 },
-      { src: "/work/oysho/4.png", aspect: 960 / 700 },
-      { src: "/work/oysho/5.png", aspect: 958 / 702 },
+      { src: "/work/oysho/2.png", aspect: 964 / 1398, orientation: "portrait" },
+      { src: "/work/oysho/1.png", aspect: 1762 / 1280, orientation: "portrait" },
+      { src: "/work/oysho/3.png", aspect: 1760 / 1282, orientation: "portrait" },
+      { src: "/work/oysho/5.png", aspect: 958 / 702, orientation: "portrait" },
+      { src: "/work/oysho/4.png", aspect: 960 / 700, orientation: "portrait" },
     ],
   },
   {
@@ -164,12 +168,16 @@ export const PROJECTS = [
     location: null,
     year: null,
     featured: true,
+    // A stills project — tiles render 4:5 (portrait). Leads with the
+    // frames shot tall/vertical to begin with (3, 4, 5); the widest
+    // frame (1, subject pushed to the far right of a very wide shot)
+    // crops hardest in a centered 4:5 box, so it goes last.
     frames: [
-      { src: "/work/yasmin-mansoor/1.jpg", aspect: 1400 / 942 },
-      { src: "/work/yasmin-mansoor/2.jpg", aspect: 1400 / 934 },
-      { src: "/work/yasmin-mansoor/3.jpg", aspect: 908 / 1400 },
-      { src: "/work/yasmin-mansoor/4.jpg", aspect: 933 / 1400 },
-      { src: "/work/yasmin-mansoor/5.jpg", aspect: 933 / 1400 },
+      { src: "/work/yasmin-mansoor/3.jpg", aspect: 908 / 1400, orientation: "portrait" },
+      { src: "/work/yasmin-mansoor/4.jpg", aspect: 933 / 1400, orientation: "portrait" },
+      { src: "/work/yasmin-mansoor/5.jpg", aspect: 933 / 1400, orientation: "portrait" },
+      { src: "/work/yasmin-mansoor/2.jpg", aspect: 1400 / 934, orientation: "portrait" },
+      { src: "/work/yasmin-mansoor/1.jpg", aspect: 1400 / 942, orientation: "portrait" },
     ],
   },
   {
@@ -203,14 +211,42 @@ const COVERS = [
 ];
 
 // Secondary credits — no strip of their own, listed in the tabular
-// Full Archive index instead (Tier 3) rather than a placeholder row.
+// Full Archive index instead (Tier 3). Most are text-only rows (no
+// frames yet), but a credit with real frames gets a dropdown — same
+// open/close interaction as Careers' role rows — to view its assets
+// without promoting it to a full strip above.
 const ARCHIVE = [
-  { title: "Bvlgari × Vogue Arabia", category: "Fashion & Editorial", location: "Dubai", year: null },
-  { title: "J.Crew", category: "Fashion & Editorial", location: "Leeds, England", year: null },
-  { title: "JA Resort Global Campaign", category: "Hospitality", location: "Maldives & Dubai", year: null },
-  { title: "The Cliffs", category: "Hospitality", location: "Dubai", year: null },
-  { title: "Jumeirah, Al Bahar Villas", category: "Hospitality", location: "Dubai", year: null },
-  { title: "Mastercard × SailGP, Luís Figo", category: "Commercial", location: "Abu Dhabi", year: null },
+  {
+    title: "Bvlgari × Vogue Arabia",
+    category: "Fashion & Editorial",
+    location: "Dubai",
+    year: null,
+    frames: [
+      { src: "/work/bvlgari/1.jpg", aspect: LANDSCAPE },
+      { src: "/work/bvlgari/2.jpg", aspect: LANDSCAPE },
+      { src: "/work/bvlgari/3.jpg", aspect: LANDSCAPE },
+      { src: "/work/bvlgari/4.jpg", aspect: LANDSCAPE },
+      { src: "/work/bvlgari/5.jpg", aspect: LANDSCAPE },
+      { src: "/work/bvlgari/6.jpg", aspect: LANDSCAPE },
+    ],
+  },
+  { title: "J.Crew", category: "Fashion & Editorial", location: "Leeds, England", year: null, frames: [] },
+  { title: "JA Resort Global Campaign", category: "Hospitality", location: "Maldives & Dubai", year: null, frames: [] },
+  { title: "The Cliffs", category: "Hospitality", location: "Dubai", year: null, frames: [] },
+  { title: "Jumeirah, Al Bahar Villas", category: "Hospitality", location: "Dubai", year: null, frames: [] },
+  {
+    title: "Mastercard × SailGP, Luís Figo",
+    category: "Commercial",
+    location: "Abu Dhabi",
+    year: null,
+    frames: [
+      { src: "/work/mastercard/1.gif", aspect: LANDSCAPE },
+      { src: "/work/mastercard/2.gif", aspect: LANDSCAPE },
+      { src: "/work/mastercard/3.gif", aspect: LANDSCAPE },
+      { src: "/work/mastercard/4.gif", aspect: LANDSCAPE },
+      { src: "/work/mastercard/5.gif", aspect: LANDSCAPE },
+    ],
+  },
 ];
 
 // A project with no real frames yet (frames: []) still renders 5
@@ -430,10 +466,86 @@ function CoversShelf() {
   );
 }
 
+// A credit with real frames gets the same click-to-expand/collapse
+// interaction as Careers' role rows (.role-expand/-inner, defined once
+// in index.css and reused here): the row itself never wraps, the
+// asset grid unfolds beneath it. A credit with no frames yet renders
+// the same row with no action and no pointer — nothing to view.
+function ArchiveRow({ item, index, isOpen, onToggle }) {
+  const hasFrames = item.frames.length > 0;
+
+  return (
+    <div
+      style={{ borderBottom: "1px solid #eaeaea", cursor: hasFrames ? 'url("/onna-cursor.png") 8 8, pointer' : "default" }}
+      onClick={hasFrames ? onToggle : undefined}
+    >
+      <div
+        className="ws-archive-row"
+        style={{
+          alignItems: "baseline",
+          padding: "10px 0",
+          fontFamily: MONO,
+          fontSize: 14,
+          letterSpacing: "0.02em",
+          color: "#737373",
+        }}
+      >
+        <div style={{ color: "#111" }}>{String(index + 1).padStart(2, "0")}.</div>
+        <div style={{ color: "#111" }}>{item.title.toUpperCase()}</div>
+        <div>{item.category}</div>
+        <div>{item.location ?? "—"}</div>
+        <div className="role-action" style={{ color: hasFrames ? "#a3a3a3" : "transparent" }}>
+          {hasFrames ? (isOpen ? "Close –" : "View +") : "—"}
+        </div>
+      </div>
+
+      {hasFrames && (
+        <div className={`role-expand${isOpen ? " open" : ""}`}>
+          <div>
+            <div className="role-expand-inner" onClick={(e) => e.stopPropagation()}>
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: `repeat(${Math.min(item.frames.length, 5)}, minmax(0, 1fr))`,
+                  gap: 10,
+                  paddingBottom: 8,
+                }}
+              >
+                {item.frames.map((frame, i) => (
+                  <div
+                    key={i}
+                    style={{
+                      width: "100%",
+                      aspectRatio: LANDSCAPE,
+                      overflow: "hidden",
+                      boxSizing: "border-box",
+                    }}
+                  >
+                    <img
+                      src={frame.src}
+                      alt=""
+                      loading="lazy"
+                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 // Tier 3 — the compact tabular index of every secondary credit not
 // given its own strip or cover: index/title, discipline, location,
-// year, one row each, no placeholder imagery at all.
+// an open/close action, one row each. Only a credit with real frames
+// (ARCHIVE item has frames.length) is expandable — the rest stay
+// honest placeholder-free text rows.
 function ArchiveTable() {
+  const [openIndex, setOpenIndex] = useState(null);
+
   return (
     <div
       className="ws-row"
@@ -473,27 +585,17 @@ function ArchiveTable() {
           <div>Title</div>
           <div>Discipline</div>
           <div>Location</div>
+          <div>Assets</div>
         </div>
 
         {ARCHIVE.map((item, i) => (
-          <div
+          <ArchiveRow
             key={item.title}
-            className="ws-archive-row"
-            style={{
-              alignItems: "baseline",
-              padding: "10px 0",
-              borderBottom: "1px solid #eaeaea",
-              fontFamily: MONO,
-              fontSize: 14,
-              letterSpacing: "0.02em",
-              color: "#737373",
-            }}
-          >
-            <div style={{ color: "#111" }}>{String(i + 1).padStart(2, "0")}.</div>
-            <div style={{ color: "#111" }}>{item.title.toUpperCase()}</div>
-            <div>{item.category}</div>
-            <div>{item.location ?? "—"}</div>
-          </div>
+            item={item}
+            index={i}
+            isOpen={openIndex === i}
+            onToggle={() => setOpenIndex(openIndex === i ? null : i)}
+          />
         ))}
       </div>
     </div>

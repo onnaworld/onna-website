@@ -171,7 +171,7 @@ function Table({ rows }) {
 }
 
 function Privacy() {
-  const { MARGIN, CONTENT_TOP, FOOTER_BAR } = useChromeMetrics();
+  const { CONTENT_MARGIN, CONTENT_TOP, FOOTER_BAR } = useChromeMetrics();
 
   return (
     <div style={{ minHeight: "100vh", position: "relative", background: "#fff", fontFamily: FONT, color: "#111" }}>
@@ -181,8 +181,8 @@ function Privacy() {
         style={{
           paddingTop: CONTENT_TOP,
           paddingBottom: FOOTER_BAR + 48,
-          paddingLeft: MARGIN,
-          paddingRight: MARGIN,
+          paddingLeft: CONTENT_MARGIN,
+          paddingRight: CONTENT_MARGIN,
         }}
       >
         <Link to="/" className="info-label" style={{ display: "inline-block", marginBottom: 32, textDecoration: "none" }}>

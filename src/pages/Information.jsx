@@ -31,7 +31,7 @@ const DIVIDER = { borderTop: "1px solid #eaeaea", margin: "56px 0" };
 
 function Information() {
   const [showContent, setShowContent] = useState(false);
-  const { MARGIN, CONTENT_TOP, FOOTER_BAR } = useChromeMetrics();
+  const { CONTENT_MARGIN, CONTENT_TOP, FOOTER_BAR } = useChromeMetrics();
 
   return (
     <div style={{ minHeight: "100vh", position: "relative", background: "#fff", fontFamily: FONT }}>
@@ -41,8 +41,8 @@ function Information() {
         style={{
           paddingTop: CONTENT_TOP,
           paddingBottom: FOOTER_BAR + 24,
-          paddingLeft: MARGIN,
-          paddingRight: MARGIN,
+          paddingLeft: CONTENT_MARGIN,
+          paddingRight: CONTENT_MARGIN,
           opacity: showContent ? 1 : 0,
           transform: showContent ? "translateY(0)" : "translateY(24px)",
           transition: "opacity 450ms ease, transform 450ms ease",

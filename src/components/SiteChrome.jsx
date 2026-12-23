@@ -44,6 +44,10 @@ function computeMetrics(isMobile) {
     CONTENT_TOP: isMobile ? HEADER_BAR + 20 : HEADER_BAR + 30, // where page body content starts on subpages, clearing the thin header bar
     navGap: isMobile ? 14 : 28,
     clockGap: isMobile ? 10 : 20,
+    // Subpage body content (Information/Careers/Privacy/Work) gets a
+    // touch more side breathing room than the fixed header/footer
+    // bar's own MARGIN — Home is exempt, it doesn't use this at all.
+    CONTENT_MARGIN: isMobile ? 24 : 64,
     // Desktop: narrow enough that the statement wraps to two lines,
     // not one, on an otherwise very wide screen. Mobile needs the
     // opposite treatment — the viewport itself is already narrow, so

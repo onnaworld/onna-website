@@ -288,33 +288,20 @@ ul > li::before {
 /* Fixed-chrome typography — explicit px, not vw. vw-based clamp()
    sizing here previously made the nav/clock/copyright text render at
    noticeably different scales in Chrome vs Safari at the same 100%
-   zoom; fixed px renders identically in both. */
+   zoom; fixed px renders identically in both. Kept small/thin on
+   purpose (reverted after a brief larger experiment) — this is the
+   preferred size, same on desktop and mobile. */
 .home-nav-link {
-  font-size: 1.0625rem; /* 17px — two sizes up from 13px */
+  font-size: 0.8125rem; /* 13px */
 }
 
 .home-copyright {
-  font-size: 1rem; /* 16px — two sizes up from 12px */
+  font-size: 0.75rem; /* 12px */
 }
 
 .home-clock {
-  font-size: 1.0625rem; /* 17px — two sizes up from 13px */
+  font-size: 0.8125rem; /* 13px */
   white-space: nowrap;
-}
-
-/* The desktop bump (17/16px) is too wide for the footer's DXB/NYC
-   clocks and copyright to share one row at 390px — they wrapped
-   into 3 lines each. Step back down on mobile only; font-size itself
-   on desktop stays untouched per instruction. */
-@media (max-width: 767px) {
-  .home-nav-link,
-  .home-clock {
-    font-size: 0.8125rem; /* 13px */
-  }
-
-  .home-copyright {
-    font-size: 0.75rem; /* 12px */
-  }
 }
 
 /* The homepage's own intro statement — modest body-copy scale, not a
@@ -440,13 +427,13 @@ ul > li::before {
 
 .ws-archive-row {
   display: grid;
-  grid-template-columns: 0.5fr 2fr 1fr 1fr;
+  grid-template-columns: 0.5fr 2fr 1fr 1fr 0.6fr;
   column-gap: 24px;
 }
 
 @media (max-width: 767px) {
   .ws-archive-row {
-    grid-template-columns: 32px minmax(160px, 1.5fr) minmax(120px, 1fr) minmax(90px, 1fr);
+    grid-template-columns: 32px minmax(160px, 1.5fr) minmax(120px, 1fr) minmax(90px, 1fr) minmax(70px, 0.6fr);
     column-gap: 16px;
     width: max-content;
     min-width: 100%;
