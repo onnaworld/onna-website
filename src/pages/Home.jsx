@@ -5,7 +5,7 @@ import { FONT } from "../font";
 const BIO = (
   <>
     ONNA is a creative production company based in <strong>Dubai</strong> and <strong>New York</strong>, working
-    across fashion, luxury, hospitality, and culture. The studio produces campaigns, films, photography, and branded
+    across fashion, luxury, hospitality, and culture. We produce stills & motion campaigns, editorials and branded
     content designed to translate across international markets.
   </>
 );

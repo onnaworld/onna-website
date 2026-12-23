@@ -72,30 +72,17 @@ function defaultAspects(rowIndex) {
 // deliberately hand-curated rather than random/jittery.
 const MARK_PATTERN = [2, 0, 3, 1, 4];
 
-// Hand-ruled single-stroke frame: each edge is its own slightly bowed
-// line that overshoots past the corner, the way a marker line drawn
-// against a straightedge doesn't quite stop clean. non-scaling-stroke
-// keeps the line weight even though the viewBox is stretched to a
-// non-square tile.
-function MarkerBorder() {
-  const stroke = { fill: "none", stroke: "rgba(20,20,20,0.82)", strokeWidth: 1.3, strokeLinecap: "round", vectorEffect: "non-scaling-stroke" };
-  return (
-    <svg
-      viewBox="0 0 100 100"
-      preserveAspectRatio="none"
-      style={{ position: "absolute", inset: -4, width: "calc(100% + 8px)", height: "calc(100% + 8px)", pointerEvents: "none" }}
-    >
-      <path d="M -3 3.5 Q 50 1.5 103 2.5" {...stroke} />
-      <path d="M 97.5 -3 Q 99.5 50 98.5 103" {...stroke} />
-      <path d="M 103 96.5 Q 50 98.5 -3 97.5" {...stroke} />
-      <path d="M 2.5 103 Q 0.5 50 1.5 -3" {...stroke} />
-    </svg>
-  );
-}
-
+// Justified-row sizing: flex-grow set to each frame's own aspect
+// ratio, flex-basis 0, so width is distributed purely by that ratio.
+// Because each frame also fixes height = width / aspect (via the CSS
+// aspectRatio prop), the aspect cancels out of the math and every
+// frame in the row lands on the exact same height automatically —
+// landscape frames end up wider, portrait frames narrower, and the
+// row sums to exactly 100% with a flush right edge, no explicit
+// row height needed.
 function Frame({ number, aspect, marked, media, onClick }) {
   return (
-    <div style={{ flex: "0 0 auto", height: "100%" }}>
+    <div style={{ flexGrow: aspect, flexShrink: 0, flexBasis: 0, minWidth: 0 }}>
       <div
         style={{
           fontFamily: MONO,
@@ -114,30 +101,30 @@ function Frame({ number, aspect, marked, media, onClick }) {
         onClick={onClick}
         style={{
           position: "relative",
-          height: `calc(${STRIP_HEIGHT} - 1.2em - 6px)`,
+          width: "100%",
           aspectRatio: aspect,
           cursor: "pointer",
+          boxSizing: "border-box",
+          border: marked ? "1.5px solid #111111" : "1.5px solid transparent",
+          overflow: "hidden",
         }}
       >
-        <div style={{ width: "100%", height: "100%", overflow: "hidden" }}>
-          {media ? (
-            <img
-              src={media}
-              alt=""
-              loading="lazy"
-              style={{ width: "100%", height: "100%", objectFit: "cover", filter: VIBRANT_FILTER }}
-            />
-          ) : (
-            <div
-              style={{
-                width: "100%",
-                height: "100%",
-                background: "linear-gradient(145deg, #ededeb, #d8d6d2)",
-              }}
-            />
-          )}
-        </div>
-        {marked && <MarkerBorder />}
+        {media ? (
+          <img
+            src={media}
+            alt=""
+            loading="lazy"
+            style={{ width: "100%", height: "100%", objectFit: "cover", filter: VIBRANT_FILTER }}
+          />
+        ) : (
+          <div
+            style={{
+              width: "100%",
+              height: "100%",
+              background: "linear-gradient(145deg, #ededeb, #d8d6d2)",
+            }}
+          />
+        )}
       </div>
     </div>
   );
@@ -149,7 +136,7 @@ function Strip({ index, project }) {
 
   return (
     <div style={{ marginBottom: 56 }}>
-      <div style={{ display: "flex", gap: 12, alignItems: "flex-end", height: STRIP_HEIGHT }}>
+      <div style={{ display: "flex", gap: 12, width: "100%" }}>
         {aspects.map((aspect, i) => (
           <Frame
             key={i}

@@ -7,7 +7,7 @@ import SiteChrome, { useClock, MARGIN, CONTENT_TOP } from "../components/SiteChr
 // content instead.
 const FONT = "\"Helvetica Neue\", Helvetica, Arial, sans-serif";
 
-const BIO = `ONNA is a creative production company based in Dubai and New York, working across fashion, luxury, hospitality, and culture. The studio produces campaigns, films, photography, and branded content designed to translate across international markets.`;
+const BIO = `ONNA is a creative production company based in Dubai and New York, working across fashion, luxury, hospitality, and culture. We produce stills & motion campaigns, editorials and branded content designed to translate across international markets.`;
 
 const PILLARS = [
   {
