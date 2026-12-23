@@ -96,7 +96,7 @@ function RoleRow({ role, isOpen, onToggle }) {
                 ))}
               </ul>
 
-              <EmailLink subject={role.applySubject} body={APPLY_BODY} className="email-link" style={{ fontWeight: 600 }}>
+              <EmailLink subject={role.applySubject} body={APPLY_BODY} className="email-link" style={{ fontWeight: 600, backgroundImage: "none" }}>
                 {role.applyLabel} &rarr;
               </EmailLink>
               {/* Copy-on-click carries no subject, so show the one to use. */}
@@ -177,12 +177,8 @@ function Careers() {
         <div className="info-grid" style={{ marginTop: rowGap, marginBottom: rowGap }}>
           <div className="strip-label">03. General</div>
           <div>
-            <p className="info-body-muted" style={{ maxWidth: 760, margin: "0 0 20px" }}>
-              We are always expanding our global roster of line producers, production coordinators, art buyers,
-              casting directors, and crew across New York, Dubai, and international shoot locations.
-            </p>
-            <p className="info-body-muted" style={{ margin: "0 0 6px" }}>
-              Please send your CV, portfolio &amp; day rate to:
+            <p className="info-body-muted" style={{ maxWidth: 760, margin: "0 0 6px" }}>
+              For general submissions to our database, please send your resume, portfolio &amp; day rate to:
             </p>
             <EmailLink subject="Roster Submission | [Role, City]" body={APPLY_BODY} className="email-link">
               {CONTACT_EMAIL}
