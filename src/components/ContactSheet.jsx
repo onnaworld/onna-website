@@ -464,7 +464,7 @@ function Strip({ index, project }) {
       {/* Right track: the frame grid — 5 columns normally, but a
           project with fewer real frames (e.g. Vogue Covers, 4) gets
           that many columns instead of a dangling empty one. */}
-      <div className="ws-frames" style={{ "--cols": frames.length }}>
+      <div className="ws-frames" style={{ "--cols": frames.reduce((n, f) => n + (f.span || 1), 0) }}>
         {frames.map((frame, i) => (
           <Frame
             key={i}
