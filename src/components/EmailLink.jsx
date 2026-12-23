@@ -117,7 +117,7 @@ function EmailPopup({ subject, body, onClose }) {
         ))}
         <button onClick={copy} className="email-popup-row" style={row}>
           <span>{copied ? "Copied" : "Copy address"}</span>
-          <span aria-hidden="true">{copied ? "✓" : "⎘"}</span>
+          <span aria-hidden="true">{copied ? "✓" : "→"}</span>
         </button>
       </div>
       <style>{`

@@ -224,16 +224,14 @@ export const PROJECTS = [
     location: "New York",
     year: null,
     featured: true,
-    // A stills project — tiles render 4:5 (portrait), not the default
-    // 3:2 landscape box, and lead with the frames that actually hold
-    // up to that tighter vertical crop; the two-image diptych (the
-    // old frame 4) crops awkwardly down the middle, so it goes last.
+    // Stills at 4:5, with the landscape diptych (fair-isle knit + One
+    // World Trade Center) as one wide tile across columns 2-3. Four
+    // different looks: cream jacket, fair-isle, leopard, grey puffer.
     frames: [
-      { src: "/work/oysho/2.jpg", aspect: 964 / 1398, orientation: "portrait" },
-      { src: "/work/oysho/1.jpg", aspect: 1762 / 1280, orientation: "portrait" },
-      { src: "/work/oysho/3.jpg", aspect: 1760 / 1282, orientation: "portrait" },
-      { src: "/work/oysho/5.jpg", aspect: 958 / 702, orientation: "portrait" },
-      { src: "/work/oysho/4.jpg", aspect: 960 / 700, orientation: "portrait" },
+      { src: "/work/oysho/1.jpg", aspect: 963 / 1400, orientation: "portrait" },
+      { src: "/work/oysho/2.jpg", aspect: 1800 / 1308, orientation: "portrait", span: 2 },
+      { src: "/work/oysho/3.jpg", aspect: 963 / 1400, orientation: "portrait" },
+      { src: "/work/oysho/4.jpg", aspect: 963 / 1400, orientation: "portrait" },
     ],
   },
   {
@@ -324,7 +322,14 @@ const ARCHIVE = [
     location: "Dubai",
     year: null,
     stills: true, // portrait stills, 4:5 like Bvlgari
-    frames: [1, 2, 3, 4, 5].map((n) => ({ src: `/work/the-cliffs/${n}.jpg`, aspect: LANDSCAPE })),
+    // Wide sunset toast (landscape) spans two columns in the middle.
+    frames: [
+      { src: "/work/the-cliffs/1.jpg", aspect: LANDSCAPE },
+      { src: "/work/the-cliffs/2.jpg", aspect: LANDSCAPE },
+      { src: "/work/the-cliffs/6.jpg", aspect: LANDSCAPE, span: 2 },
+      { src: "/work/the-cliffs/3.jpg", aspect: LANDSCAPE },
+      { src: "/work/the-cliffs/4.jpg", aspect: LANDSCAPE },
+    ],
   },
   {
     title: "Jumeirah, Al Bahar Villas",
@@ -527,7 +532,9 @@ function ArchiveRow({ item, index, isOpen, onToggle }) {
               <div
                 style={{
                   display: "grid",
-                  gridTemplateColumns: `repeat(${Math.min(item.frames.length, 5)}, minmax(0, 1fr))`,
+                  // Columns = total spans, so a wide (span 2) landscape
+                  // still sits on the same row as the 4:5 stills.
+                  gridTemplateColumns: `repeat(${item.frames.reduce((n, f) => n + (f.span || 1), 0)}, minmax(0, 1fr))`,
                   gap: 10,
                   paddingBottom: 8,
                 }}
@@ -537,7 +544,9 @@ function ArchiveRow({ item, index, isOpen, onToggle }) {
                     key={i}
                     style={{
                       width: "100%",
-                      aspectRatio: tileAspect,
+                      // A spanning tile stretches to the row height its
+                      // neighbours' aspect sets instead of its own.
+                      ...(frame.span > 1 ? { gridColumn: `span ${frame.span}` } : { aspectRatio: tileAspect }),
                       overflow: "hidden",
                       boxSizing: "border-box",
                     }}
