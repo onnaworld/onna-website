@@ -536,7 +536,7 @@ function ArchiveRow({ item, index, isOpen, onToggle }) {
 
   return (
     <div
-      style={{ borderBottom: "1px solid #eaeaea", cursor: hasFrames ? 'url("/onna-cursor.png") 8 8, pointer' : "default" }}
+      style={{ borderBottom: "1px solid #eaeaea", cursor: hasFrames ? 'url("/onna-cursor.png") 8 8, pointer' : 'url("/onna-cursor.png") 8 8, default' }}
       onClick={hasFrames ? onToggle : undefined}
     >
       {isMobile ? (
