@@ -10,7 +10,7 @@
       ]
     },
     {
-      "source": "/onna-showreel.(mp4|jpg)",
+      "source": "/onna-showreel(.*)",
       "headers": [
         {
           "key": "Cache-Control",

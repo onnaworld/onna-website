@@ -456,9 +456,16 @@ function Strip({ index, project }) {
   const [hoveredIndex, setHoveredIndex] = useState(null);
   const { isMobile } = useChromeMetrics();
   const allFrames = project.frames.length ? project.frames : PLACEHOLDER_FRAMES;
-  // No horizontal scrolling on mobile — fit to width instead: the
-  // first 3 frames, not all 5, so each tile stays a legible size.
-  const frames = isMobile ? allFrames.slice(0, 3) : allFrames;
+  // No horizontal scrolling on mobile: fit to width instead, taking
+  // frames in order until 3 columns are filled (a wide span-2 frame
+  // counts as 2), so each tile stays a legible size and a diptych
+  // keeps its full width instead of being cropped to one column.
+  const frames = isMobile
+    ? allFrames.reduce((acc, f) => {
+        const used = acc.reduce((n, x) => n + (x.span || 1), 0);
+        return used + (f.span || 1) <= 3 ? [...acc, f] : acc;
+      }, [])
+    : allFrames;
 
   return (
     <motion.div
@@ -480,7 +487,7 @@ function Strip({ index, project }) {
           project with fewer real frames (e.g. Vogue Covers, 4) gets
           that many columns instead of a dangling empty one. Mobile
           caps at 3 columns instead of scrolling sideways. */}
-      <div className="ws-frames" style={{ "--cols": isMobile ? frames.length : frames.reduce((n, f) => n + (f.span || 1), 0) }}>
+      <div className="ws-frames" style={{ "--cols": frames.reduce((n, f) => n + (f.span || 1), 0) }}>
         {frames.map((frame, i) => (
           <Frame
             key={i}
@@ -490,7 +497,7 @@ function Strip({ index, project }) {
             dimmed={hoveredIndex !== null && hoveredIndex !== i}
             src={frame.src}
             orientation={frame.orientation}
-            span={isMobile ? 1 : frame.span}
+            span={frame.span}
             onClick={() => setMarked(i)}
             onHoverStart={() => setHoveredIndex(i)}
             onHoverEnd={() => setHoveredIndex(null)}
@@ -509,8 +516,10 @@ function Strip({ index, project }) {
 function ArchiveRow({ item, isOpen, onToggle }) {
   const hasFrames = item.frames.length > 0;
   const tileAspect = item.stills ? 4 / 5 : LANDSCAPE;
-  // Always just the first 3 — a quick preview, not the full set.
-  const frames = item.frames.slice(0, 3);
+  const { isMobile } = useChromeMetrics();
+  // Mobile caps at 3 (screen's too narrow for 5 to stay legible without
+  // scrolling sideways) — desktop still gets the full set.
+  const frames = isMobile ? item.frames.slice(0, 3) : item.frames;
 
   return (
     <div

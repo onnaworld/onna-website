@@ -61,7 +61,9 @@ function Home() {
       >
           <video
             ref={reelRef}
-            src="/onna-showreel.mp4"
+            // Phones get a 720p cut (~3 MB instead of ~11 MB) so the reel
+            // starts quickly on mobile data; it's still sharp at phone size.
+            src={typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches ? "/onna-showreel-mobile.mp4" : "/onna-showreel.mp4"}
             poster="/onna-showreel.jpg"
             preload="auto"
             loop
