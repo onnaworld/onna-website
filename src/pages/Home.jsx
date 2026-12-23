@@ -1,6 +1,10 @@
 import { useState } from "react";
 import SiteChrome from "../components/SiteChrome";
-import { FONT } from "../font";
+
+// The bio text includes "&" — the Unica77 trial font is missing a
+// proper glyph for it (renders as a stray dot), same issue documented
+// on Information.jsx. System font avoids it.
+const FONT = "\"Helvetica Neue\", Helvetica, Arial, sans-serif";
 
 const BIO = (
   <>

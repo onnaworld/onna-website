@@ -22,9 +22,6 @@ const STRIP_HEIGHT = "clamp(190px, 16vw, 250px)";
 const LANDSCAPE = 3 / 2;
 const PORTRAIT = 3 / 4;
 
-// A touch more life in real photos/footage without overcooking it.
-const VIBRANT_FILTER = "saturate(1.22) contrast(1.05)";
-
 // Public, released work only — prestige order, renumbered 01-12.
 export const PROJECTS = [
   {
@@ -128,7 +125,7 @@ function Frame({ number, aspect, marked, media, onClick }) {
           position: "relative",
           width: "100%",
           aspectRatio: aspect,
-          cursor: "pointer",
+          cursor: 'url("/onna-cursor.png") 8 8, pointer',
           boxSizing: "border-box",
           border: marked ? "1.5px solid #111111" : "1.5px solid transparent",
           overflow: "hidden",
@@ -139,7 +136,7 @@ function Frame({ number, aspect, marked, media, onClick }) {
             src={media}
             alt=""
             loading="lazy"
-            style={{ width: "100%", height: "100%", objectFit: "cover", filter: VIBRANT_FILTER }}
+            style={{ width: "100%", height: "100%", objectFit: "cover" }}
           />
         ) : (
           <div
