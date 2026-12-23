@@ -184,13 +184,12 @@ export const PROJECTS = [
 // Secondary credits — no strip of their own, listed in the tabular
 // Full Archive index instead (Tier 3) rather than a placeholder row.
 const ARCHIVE = [
-  { title: "The Leela", category: "Hospitality", location: null, year: null },
-  { title: "Bvlgari × Vogue Arabia", category: "Fashion & Editorial", location: null, year: null },
-  { title: "J.Crew", category: "Fashion & Editorial", location: null, year: null },
+  { title: "Bvlgari × Vogue Arabia", category: "Fashion & Editorial", location: "Dubai", year: null },
+  { title: "J.Crew", category: "Fashion & Editorial", location: "Leeds, England", year: null },
   { title: "JA Resort, Maldives & Dubai", category: "Hospitality", location: "Maldives & Dubai", year: null },
-  { title: "The Cliffs", category: "Hospitality", location: null, year: null },
-  { title: "Jumeirah, Al Bahar Villas", category: "Hospitality", location: null, year: null },
-  { title: "Mastercard × SailGP, Luís Figo", category: "Commercial", location: null, year: null },
+  { title: "The Cliffs", category: "Hospitality", location: "Dubai", year: null },
+  { title: "Jumeirah, Al Bahar Villas", category: "Hospitality", location: "Dubai", year: null },
+  { title: "Mastercard × SailGP, Luís Figo", category: "Commercial", location: "Abu Dhabi", year: null },
 ];
 
 // A project with no real frames yet (frames: []) still renders 5
