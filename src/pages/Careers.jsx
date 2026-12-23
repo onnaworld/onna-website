@@ -35,7 +35,7 @@ const ROLES = [
     location: "Dubai",
     type: "Full Time",
     overview:
-      "We are looking for a Senior Producer to lead our Dubai studio's production operations across luxury, hospitality, fashion, and commercial shoots throughout the UAE and wider GCC. You will own client relationships end-to-end, set the standard for on-set execution, and mentor the wider production team.",
+      "We are looking for a Senior Producer to lead our Dubai studio's production operations across luxury, hospitality, fashion, and commercial shoots throughout the UAE and wider GCC. You will own client relationships end-to-end, set the standard for on-set execution, working closely with the Executive Producer.",
     responsibilities: [
       "Own client relationships end-to-end, from scoping and bidding through final delivery.",
       "Lead full-service production budgets, schedules, permits, and customs/carnet logistics across the UAE & GCC, overseeing multiple productions at once.",
@@ -45,7 +45,7 @@ const ROLES = [
     ],
     lookFor: [
       "7+ years producing luxury, hospitality, or fashion campaigns, with a track record leading large-scale productions in Dubai / GCC.",
-      "Established client relationships and deep familiarity with regional permitting (Dubai Film & TV Commission, desert/resort logistics, etc.) and local vendor networks.",
+      "Established client relationships and deep familiarity with regional permitting, logistics and local vendor networks.",
       "Experience leading and mentoring a production team.",
       "Fluent in English (Arabic a plus) with strong cross-cultural communication skills.",
       "High taste level, executive presence, and steady leadership on set.",
