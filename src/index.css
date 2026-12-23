@@ -378,55 +378,13 @@ ul > li::before {
   gap: 12px;
 }
 
-/* The Archive index table: real tabular data (title/discipline/
-   location). Desktop keeps the aligned-column row; below 768px it
-   stacks into a small card instead of scrolling sideways. */
+/* The Archive index table (desktop only — mobile uses a simpler
+   name + View+ row instead, see ContactSheet.jsx's isMobile branch):
+   real tabular data (title/discipline/location), aligned columns. */
 .ws-archive-row {
   display: grid;
   grid-template-columns: 0.5fr 2fr 1.4fr 1fr 0.6fr;
   column-gap: 24px;
-}
-
-@media (max-width: 767px) {
-  /* Each piece gets its own grid area — two items can't share one area
-     without both getting "blockified" into overlapping full-size
-     boxes, so discipline/location/action each take their own row
-     instead of trying to combine any of them onto one line. */
-  .ws-archive-row.ws-archive-data {
-    grid-template-columns: auto 1fr;
-    grid-template-areas:
-      "index    title"
-      "discipline discipline"
-      "location location"
-      "action   action";
-    row-gap: 2px;
-    column-gap: 10px;
-  }
-  .ws-archive-row.ws-archive-data > *:nth-child(1) {
-    grid-area: index;
-  }
-  .ws-archive-row.ws-archive-data > *:nth-child(2) {
-    grid-area: title;
-  }
-  .ws-archive-row.ws-archive-data > *:nth-child(3) {
-    grid-area: discipline;
-  }
-  .ws-archive-row.ws-archive-data > *:nth-child(4) {
-    grid-area: location;
-  }
-  .ws-archive-row.ws-archive-data > *:nth-child(5) {
-    grid-area: action;
-    justify-self: start;
-    margin-top: 2px;
-  }
-  /* The header row (Index/Title/Discipline/Location/Assets) has no
-     title/location data to combine — keep its five labels on one
-     wrapping line instead. */
-  .ws-archive-row.ws-archive-head {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 14px;
-  }
 }
 
 /* Information > About: the two registered entities, side by side

@@ -514,12 +514,15 @@ function Strip({ index, project }) {
 // in index.css and reused here): the row itself never wraps, the
 // asset grid unfolds beneath it. A credit with no frames yet renders
 // the same row with no action and no pointer — nothing to view.
-function ArchiveRow({ item, isOpen, onToggle }) {
+//
+// Desktop keeps the original tabular row (index/title/discipline/
+// location/assets, aligned columns) and the full frame set on expand.
+// Mobile — too narrow for that table — collapses it to just the
+// project name + View+, and previews only the first 3 frames.
+function ArchiveRow({ item, index, isOpen, onToggle }) {
   const hasFrames = item.frames.length > 0;
   const tileAspect = item.stills ? 4 / 5 : LANDSCAPE;
   const { isMobile } = useChromeMetrics();
-  // Mobile caps at 3 (screen's too narrow for 5 to stay legible without
-  // scrolling sideways) — desktop still gets the full set.
   const frames = isMobile ? item.frames.slice(0, 3) : item.frames;
 
   return (
@@ -527,21 +530,43 @@ function ArchiveRow({ item, isOpen, onToggle }) {
       style={{ borderBottom: "1px solid #eaeaea", cursor: hasFrames ? 'url("/onna-cursor.png") 8 8, pointer' : "default" }}
       onClick={hasFrames ? onToggle : undefined}
     >
-      <div
-        style={{
-          display: "flex",
-          alignItems: "baseline",
-          justifyContent: "space-between",
-          padding: "10px 0",
-        }}
-      >
-        <div className="strip-label" style={{ whiteSpace: "nowrap" }}>
-          {item.title.toUpperCase()}
+      {isMobile ? (
+        <div
+          style={{
+            display: "flex",
+            alignItems: "baseline",
+            justifyContent: "space-between",
+            padding: "10px 0",
+          }}
+        >
+          <div className="strip-label" style={{ whiteSpace: "nowrap" }}>
+            {item.title.toUpperCase()}
+          </div>
+          <div className="role-action" style={{ color: hasFrames ? "#a3a3a3" : "transparent" }}>
+            {hasFrames ? (isOpen ? "Close –" : "View +") : "|"}
+          </div>
         </div>
-        <div className="role-action" style={{ color: hasFrames ? "#a3a3a3" : "transparent" }}>
-          {hasFrames ? (isOpen ? "Close –" : "View +") : "—"}
+      ) : (
+        <div
+          className="ws-archive-row"
+          style={{
+            alignItems: "baseline",
+            padding: "10px 0",
+            fontFamily: MONO,
+            fontSize: 13,
+            letterSpacing: "0.02em",
+            color: "#737373",
+          }}
+        >
+          <div style={{ color: "#111" }}>{String(index + 1).padStart(2, "0")}.</div>
+          <div style={{ color: "#111" }}>{item.title.toUpperCase()}</div>
+          <div>{item.category}</div>
+          <div>{item.location ?? "|"}</div>
+          <div className="role-action" style={{ color: hasFrames ? "#a3a3a3" : "transparent" }}>
+            {hasFrames ? (isOpen ? "Close –" : "View +") : "|"}
+          </div>
         </div>
-      </div>
+      )}
 
       {hasFrames && (
         <div className={`role-expand${isOpen ? " open" : ""}`}>
@@ -577,20 +602,20 @@ function ArchiveRow({ item, isOpen, onToggle }) {
   );
 }
 
-// Tier 3 — the compact index of every secondary credit not given its
-// own strip above: just a project name and an open/close action, no
-// table of index/discipline/location columns (there's no room for
-// that once it's not a literal table). Only a credit with real frames
-// is expandable — the rest stay honest placeholder-free text rows.
-// Opening one previews its first 3 frames, same as everywhere else.
+// Tier 3 — the index of every secondary credit not given its own
+// strip above. Desktop: Index/Title/Discipline/Location/Assets, a real
+// table. Mobile: just name + View+ (see ArchiveRow). Only a credit
+// with real frames (ARCHIVE item has frames.length) is expandable —
+// the rest stay honest placeholder-free text rows.
 function ArchiveTable() {
   const [openIndex, setOpenIndex] = useState(null);
+  const { isMobile } = useChromeMetrics();
 
   return (
     <div
       className="ws-row"
       style={{
-        marginTop: 32,
+        marginTop: isMobile ? 32 : 56,
         paddingTop: 28,
         borderTop: "1px solid #eaeaea",
       }}
@@ -603,10 +628,36 @@ function ArchiveTable() {
       </div>
 
       <div>
+        {!isMobile && (
+          <div
+            className="ws-archive-row"
+            style={{
+              padding: "0 0 10px",
+              borderBottom: "1px solid #eaeaea",
+              fontFamily: MONO,
+              fontSize: 11,
+              letterSpacing: "0.03em",
+              color: "#a3a3a3",
+              textTransform: "uppercase",
+            }}
+          >
+            <div>Index</div>
+            <div>Title</div>
+            <div>Discipline</div>
+            <div>Location</div>
+            <div>Assets</div>
+          </div>
+        )}
+
+        {/* Numbering (desktop only) continues from the main PROJECTS
+            strips above (e.g. 10, 11...) rather than restarting at 01
+            — these are still projects, just without a strip of their
+            own. */}
         {ARCHIVE.map((item, i) => (
           <ArchiveRow
             key={item.title}
             item={item}
+            index={PROJECTS.length + i}
             isOpen={openIndex === i}
             onToggle={() => setOpenIndex(openIndex === i ? null : i)}
           />

@@ -114,7 +114,12 @@ function RoleRow({ role, isOpen, onToggle }) {
 function Careers() {
   const [openIndex, setOpenIndex] = useState(null);
   const [showContent, setShowContent] = useState(false);
-  const { CONTENT_MARGIN, CONTENT_TOP, FOOTER_BAR } = useChromeMetrics();
+  const { CONTENT_MARGIN, CONTENT_TOP, FOOTER_BAR, isMobile } = useChromeMetrics();
+  // Mobile: tightened section gaps, no "Role / Location/Type / Status"
+  // header (redundant once each role already shows that inline).
+  // Desktop keeps the original spacing and header row.
+  const sectionGap = isMobile ? 32 : 56;
+  const rowGap = isMobile ? 32 : 48;
 
   return (
     <div style={{ minHeight: "100vh", position: "relative", background: "#FAF9F6", fontFamily: FONT }}>
@@ -142,17 +147,19 @@ function Careers() {
           </p>
         </div>
 
-        <div style={{ ...DIVIDER, margin: "56px 0 0" }} />
+        <div style={{ ...DIVIDER, margin: `${sectionGap}px 0 0` }} />
 
         {/* Row 2 — Open Roles (same 3-column sub-grid as Information's Pillars) */}
-        <div className="info-grid" style={{ marginTop: 48 }}>
+        <div className="info-grid" style={{ marginTop: rowGap }}>
           <div className="strip-label">02. Open Roles</div>
           <div>
-            <div className="role-row-head" style={{ padding: "0 0 16px" }}>
-              <div className="info-micro">Role</div>
-              <div className="info-micro">Location / Type</div>
-              <div className="info-micro">Status</div>
-            </div>
+            {!isMobile && (
+              <div className="role-row-head" style={{ padding: "0 0 16px" }}>
+                <div className="info-micro">Role</div>
+                <div className="info-micro">Location / Type</div>
+                <div className="info-micro">Status</div>
+              </div>
+            )}
             {ROLES.map((role, i) => (
               <RoleRow
                 key={role.location}
@@ -164,10 +171,10 @@ function Careers() {
           </div>
         </div>
 
-        <div style={{ ...DIVIDER, margin: "56px 0 0" }} />
+        <div style={{ ...DIVIDER, margin: `${sectionGap}px 0 0` }} />
 
         {/* Row 3 — General (inquiries + portfolio submissions) */}
-        <div className="info-grid" style={{ marginTop: 48, marginBottom: 48 }}>
+        <div className="info-grid" style={{ marginTop: rowGap, marginBottom: rowGap }}>
           <div className="strip-label">03. General</div>
           <div>
             <p className="info-body-muted" style={{ maxWidth: 760, margin: "0 0 20px" }}>

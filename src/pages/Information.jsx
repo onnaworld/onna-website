@@ -33,11 +33,14 @@ const PILLARS = [
   },
 ];
 
-const DIVIDER = { borderTop: "1px solid #eaeaea", margin: "56px 0" };
+const DIVIDER = { borderTop: "1px solid #eaeaea" };
 
 function Information() {
   const [showContent, setShowContent] = useState(false);
-  const { CONTENT_MARGIN, CONTENT_TOP, FOOTER_BAR } = useChromeMetrics();
+  const { CONTENT_MARGIN, CONTENT_TOP, FOOTER_BAR, isMobile } = useChromeMetrics();
+  // Mobile gets tightened section gaps; desktop keeps the original
+  // spacing.
+  const sectionGap = isMobile ? 32 : 56;
 
   return (
     <div style={{ minHeight: "100vh", position: "relative", background: "#FAF9F6", fontFamily: FONT }}>
@@ -71,7 +74,7 @@ function Information() {
           </div>
         </div>
 
-        <div style={DIVIDER} />
+        <div style={{ ...DIVIDER, margin: `${sectionGap}px 0` }} />
 
         {/* Row 2 — Contact */}
         <div className="info-grid">
@@ -91,7 +94,7 @@ function Information() {
           </div>
         </div>
 
-        <div style={DIVIDER} />
+        <div style={{ ...DIVIDER, margin: `${sectionGap}px 0` }} />
 
         {/* Row 3 — Pillars */}
         <div className="info-grid">
