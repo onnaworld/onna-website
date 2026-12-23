@@ -22,7 +22,10 @@ function computeMetrics(isMobile) {
   const MARGIN = isMobile ? 16 : 48;
   const SIZE = isMobile ? 36 : 52; // the O mark — slick and thin, not a hero-sized logo
   const HEADER_BAR = isMobile ? 64 : 88;
-  const FOOTER_BAR = isMobile ? 54 : 68;
+  // Mobile footer stacks copyright / clocks+Privacy onto two lines
+  // instead of squeezing everything into one row — needs the extra
+  // height.
+  const FOOTER_BAR = isMobile ? 78 : 68;
   const oTop = (HEADER_BAR - SIZE) / 2 - (isMobile ? 10 : 14); // nudged up slightly so the nav line sits under it within the same bar, both roughly centered as a pair
   return {
     isMobile,
@@ -74,9 +77,9 @@ export function useChromeMetrics() {
   return computeMetrics(isMobile);
 }
 
-const SPEED = 780; // px/s during the roll (slowed again from 950)
-const BOUNCE_MS = 330;
-const RISE_MS = 880; // bounce -> rises to the corner, upright
+const SPEED = 640; // px/s during the roll (slowed again from 780)
+const BOUNCE_MS = 360;
+const RISE_MS = 960; // bounce -> rises to the corner, upright
 const MAX_DT = 40;
 const SEEN_KEY = "onna-intro-seen"; // sessionStorage — one play per browser session, site-wide
 
@@ -117,6 +120,7 @@ function RollSettleIntro({ onSettled, invert, metrics }) {
   const alreadySeenRef = useRef(
     typeof window !== "undefined" && window.sessionStorage?.getItem(SEEN_KEY) === "1"
   );
+  const [hovered, setHovered] = useState(false); // corner O: small turn on hover
   const [phase, setPhase] = useState(alreadySeenRef.current ? "settled" : "rolling"); // rolling -> bounce -> rising -> settled
 
   const startRef = useRef(null);
@@ -180,7 +184,8 @@ function RollSettleIntro({ onSettled, invert, metrics }) {
   const risenOrSettled = phase === "rising" || phase === "settled";
   const top = risenOrSettled ? oTop : startRef.current.y - SIZE / 2;
   const dotTop = startRef.current.y - DOT_SIZE / 2;
-  const rotation = risenOrSettled ? 0 : rotationRef.current;
+  // Settled in the corner: a slight turn while hovered, eased back on leave.
+  const rotation = risenOrSettled ? (phase === "settled" && hovered ? -40 : 0) : rotationRef.current;
   const scale = phase === "bounce" ? "0.72,1.18" : "1,1";
   const riseTransition = `top ${RISE_MS}ms cubic-bezier(.3,.7,.2,1)`;
 
@@ -216,6 +221,8 @@ function RollSettleIntro({ onSettled, invert, metrics }) {
         src="/onna-mark.png"
         alt="Back to home"
         onClick={phase === "settled" ? () => navigate("/") : undefined}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
         style={{
           position: "absolute",
           left: xRef.current,
@@ -237,6 +244,8 @@ function RollSettleIntro({ onSettled, invert, metrics }) {
               ? `transform ${BOUNCE_MS}ms ease`
               : phase === "rising"
               ? `${riseTransition}, transform ${RISE_MS}ms cubic-bezier(.3,.7,.2,1)`
+              : phase === "settled"
+              ? "transform 450ms cubic-bezier(.3,.7,.2,1)"
               : "none",
         }}
       />
@@ -257,7 +266,7 @@ function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", 
   const dxb = useClock("Asia/Dubai");
   const nyc = useClock("America/New_York");
   const metrics = useChromeMetrics();
-  const { MARGIN, HEADER_BAR, FOOTER_BAR, HEADINGS_TOP, position, navGap, clockGap, bioMaxWidth } = metrics;
+  const { MARGIN, HEADER_BAR, FOOTER_BAR, HEADINGS_TOP, position, navGap, clockGap, bioMaxWidth, isMobile } = metrics;
 
   const handleSettled = () => {
     setShowChrome(true);
@@ -353,8 +362,11 @@ function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", 
         </div>
       )}
 
-      {/* Inside the footer bar: copyright on the left, clocks +
-          Privacy Policy on the right, vertically centered together. */}
+      {/* Inside the footer bar: on desktop, copyright left / clocks +
+          Privacy Policy right, one row, vertically centered. On mobile
+          there isn't room for all of that on one line without
+          squeezing, so it stacks onto two: copyright above, clocks +
+          Privacy Policy below — each row still its own flex line. */}
       <div
         style={{
           position,
@@ -363,8 +375,10 @@ function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", 
           right: 0,
           height: FOOTER_BAR,
           display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
+          flexDirection: isMobile ? "column" : "row",
+          alignItems: isMobile ? "flex-start" : "center",
+          justifyContent: isMobile ? "center" : "space-between",
+          gap: isMobile ? 6 : 0,
           paddingInline: MARGIN,
           opacity: showChrome ? 1 : 0,
           transition: "opacity 450ms ease",
@@ -372,7 +386,7 @@ function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", 
         }}
       >
         <div className="home-copyright" style={{ fontFamily: SYSTEM_FONT, color: textColor, mixBlendMode: blend }}>
-          &copy; 2027 ONNA. All rights reserved
+          &copy; {new Date().getFullYear()} ONNA. All rights reserved
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: clockGap * 1.4 }}>

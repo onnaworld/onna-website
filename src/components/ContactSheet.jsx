@@ -17,7 +17,7 @@ const FILL = { position: "absolute", inset: 0, width: "100%", height: "100%", ob
 
 // Cache-buster: bump whenever an existing /work file is replaced under
 // the same name, so browsers holding the old copy fetch the new one.
-const ASSET_VERSION = "7";
+const ASSET_VERSION = "8";
 const bust = (url) => `${url}?v=${ASSET_VERSION}`;
 
 function useInView(ref, rootMargin, once) {
@@ -230,11 +230,11 @@ export const PROJECTS = [
     location: "New York",
     year: null,
     featured: true,
-    // Phone portrait, fair-isle + One World Trade Center diptych as a wide
+    // Phone portrait, red jumper + 401 Broadway diptych as a wide
     // tile, then two portraits: camel puffer on the rooftop, brown tracksuit + yoga mat crossing.
     frames: [
       { src: "/work/oysho/1.jpg", aspect: 964 / 1398, orientation: "portrait" },
-      { src: "/work/oysho/2.jpg", aspect: 1800 / 1308, orientation: "portrait", span: 2 },
+      { src: "/work/oysho/2.jpg", aspect: 1764 / 1280, orientation: "portrait", span: 2 },
       { src: "/work/oysho/3.jpg", aspect: 880 / 1280, orientation: "portrait" },
       { src: "/work/oysho/4.jpg", aspect: 882 / 1282, orientation: "portrait" },
     ],
@@ -441,7 +441,7 @@ function Frame({ number, marked, hovered, dimmed, src, orientation = "landscape"
                   textTransform: "uppercase",
                 }}
               >
-                Portrait Still — Placeholder
+                Portrait Still | Placeholder
               </span>
             )}
           </div>
@@ -456,10 +456,9 @@ function Strip({ index, project }) {
   const [hoveredIndex, setHoveredIndex] = useState(null);
   const { isMobile } = useChromeMetrics();
   const allFrames = project.frames.length ? project.frames : PLACEHOLDER_FRAMES;
-  // No horizontal scrolling on mobile — fit to width instead, even if
-  // that means streamlining down to just the one marked frame. Tap it
-  // to cycle to the next one.
-  const frames = isMobile ? [allFrames[marked]] : allFrames;
+  // No horizontal scrolling on mobile — fit to width instead: the
+  // first 3 frames, not all 5, so each tile stays a legible size.
+  const frames = isMobile ? allFrames.slice(0, 3) : allFrames;
 
   return (
     <motion.div
@@ -479,27 +478,24 @@ function Strip({ index, project }) {
 
       {/* Right track: the frame grid — 5 columns normally, but a
           project with fewer real frames (e.g. Vogue Covers, 4) gets
-          that many columns instead of a dangling empty one. On mobile
-          it's a single full-width tile instead. */}
-      <div className="ws-frames" style={{ "--cols": isMobile ? 1 : frames.reduce((n, f) => n + (f.span || 1), 0) }}>
-        {frames.map((frame, i) => {
-          const realIndex = isMobile ? marked : i;
-          return (
-            <Frame
-              key={isMobile ? "mobile" : i}
-              number={`${String(index + 1).padStart(2, "0")}.${realIndex + 1}`}
-              marked={!isMobile && marked === i}
-              hovered={hoveredIndex === i}
-              dimmed={hoveredIndex !== null && hoveredIndex !== i}
-              src={frame.src}
-              orientation={frame.orientation}
-              span={isMobile ? 1 : frame.span}
-              onClick={() => (isMobile ? setMarked((marked + 1) % allFrames.length) : setMarked(i))}
-              onHoverStart={() => setHoveredIndex(i)}
-              onHoverEnd={() => setHoveredIndex(null)}
-            />
-          );
-        })}
+          that many columns instead of a dangling empty one. Mobile
+          caps at 3 columns instead of scrolling sideways. */}
+      <div className="ws-frames" style={{ "--cols": isMobile ? frames.length : frames.reduce((n, f) => n + (f.span || 1), 0) }}>
+        {frames.map((frame, i) => (
+          <Frame
+            key={i}
+            number={`${String(index + 1).padStart(2, "0")}.${i + 1}`}
+            marked={marked === i}
+            hovered={hoveredIndex === i}
+            dimmed={hoveredIndex !== null && hoveredIndex !== i}
+            src={frame.src}
+            orientation={frame.orientation}
+            span={isMobile ? 1 : frame.span}
+            onClick={() => setMarked(i)}
+            onHoverStart={() => setHoveredIndex(i)}
+            onHoverEnd={() => setHoveredIndex(null)}
+          />
+        ))}
       </div>
     </motion.div>
   );
@@ -510,12 +506,11 @@ function Strip({ index, project }) {
 // in index.css and reused here): the row itself never wraps, the
 // asset grid unfolds beneath it. A credit with no frames yet renders
 // the same row with no action and no pointer — nothing to view.
-function ArchiveRow({ item, index, isOpen, onToggle }) {
+function ArchiveRow({ item, isOpen, onToggle }) {
   const hasFrames = item.frames.length > 0;
   const tileAspect = item.stills ? 4 / 5 : LANDSCAPE;
-  const { isMobile } = useChromeMetrics();
-  // No horizontal scrolling on mobile — just the first frame, full width.
-  const frames = isMobile ? item.frames.slice(0, 1) : item.frames;
+  // Always just the first 3 — a quick preview, not the full set.
+  const frames = item.frames.slice(0, 3);
 
   return (
     <div
@@ -523,20 +518,16 @@ function ArchiveRow({ item, index, isOpen, onToggle }) {
       onClick={hasFrames ? onToggle : undefined}
     >
       <div
-        className="ws-archive-row ws-archive-data"
         style={{
+          display: "flex",
           alignItems: "baseline",
+          justifyContent: "space-between",
           padding: "10px 0",
-          fontFamily: MONO,
-          fontSize: 13,
-          letterSpacing: "0.02em",
-          color: "#737373",
         }}
       >
-        <div style={{ color: "#111" }}>{String(index + 1).padStart(2, "0")}.</div>
-        <div style={{ color: "#111" }}>{item.title.toUpperCase()}</div>
-        <div>{item.category}</div>
-        <div>{item.location ?? "—"}</div>
+        <div className="strip-label" style={{ whiteSpace: "nowrap" }}>
+          {item.title.toUpperCase()}
+        </div>
         <div className="role-action" style={{ color: hasFrames ? "#a3a3a3" : "transparent" }}>
           {hasFrames ? (isOpen ? "Close –" : "View +") : "—"}
         </div>
@@ -549,9 +540,7 @@ function ArchiveRow({ item, index, isOpen, onToggle }) {
               <div
                 style={{
                   display: "grid",
-                  // Columns = total spans, so a wide (span 2) landscape
-                  // still sits on the same row as the 4:5 stills.
-                  gridTemplateColumns: `repeat(${isMobile ? 1 : item.frames.reduce((n, f) => n + (f.span || 1), 0)}, minmax(0, 1fr))`,
+                  gridTemplateColumns: `repeat(${frames.length}, minmax(0, 1fr))`,
                   gap: 10,
                   paddingBottom: 8,
                 }}
@@ -561,9 +550,7 @@ function ArchiveRow({ item, index, isOpen, onToggle }) {
                     key={i}
                     style={{
                       width: "100%",
-                      // A spanning tile stretches to the row height its
-                      // neighbours' aspect sets instead of its own.
-                      ...(!isMobile && frame.span > 1 ? { gridColumn: `span ${frame.span}` } : { aspectRatio: tileAspect }),
+                      aspectRatio: tileAspect,
                       overflow: "hidden",
                       boxSizing: "border-box",
                     }}
@@ -580,11 +567,12 @@ function ArchiveRow({ item, index, isOpen, onToggle }) {
   );
 }
 
-// Tier 3 — the compact tabular index of every secondary credit not
-// given its own strip or cover: index/title, discipline, location,
-// an open/close action, one row each. Only a credit with real frames
-// (ARCHIVE item has frames.length) is expandable — the rest stay
-// honest placeholder-free text rows.
+// Tier 3 — the compact index of every secondary credit not given its
+// own strip above: just a project name and an open/close action, no
+// table of index/discipline/location columns (there's no room for
+// that once it's not a literal table). Only a credit with real frames
+// is expandable — the rest stay honest placeholder-free text rows.
+// Opening one previews its first 3 frames, same as everywhere else.
 function ArchiveTable() {
   const [openIndex, setOpenIndex] = useState(null);
 
@@ -592,7 +580,7 @@ function ArchiveTable() {
     <div
       className="ws-row"
       style={{
-        marginTop: 56,
+        marginTop: 32,
         paddingTop: 28,
         borderTop: "1px solid #eaeaea",
       }}
@@ -604,34 +592,11 @@ function ArchiveTable() {
         Archive
       </div>
 
-      <div className="ws-archive-scroll">
-        <div
-          className="ws-archive-row ws-archive-head"
-          style={{
-            padding: "0 0 10px",
-            borderBottom: "1px solid #eaeaea",
-            fontFamily: MONO,
-            fontSize: 11,
-            letterSpacing: "0.03em",
-            color: "#a3a3a3",
-            textTransform: "uppercase",
-          }}
-        >
-          <div>Index</div>
-          <div>Title</div>
-          <div>Discipline</div>
-          <div>Location</div>
-          <div>Assets</div>
-        </div>
-
-        {/* Numbering continues from the main PROJECTS strips above
-            (e.g. 12, 13...) rather than restarting at 01 — these are
-            still projects, just without a strip of their own. */}
+      <div>
         {ARCHIVE.map((item, i) => (
           <ArchiveRow
             key={item.title}
             item={item}
-            index={PROJECTS.length + i}
             isOpen={openIndex === i}
             onToggle={() => setOpenIndex(openIndex === i ? null : i)}
           />

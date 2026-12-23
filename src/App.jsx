@@ -16,6 +16,8 @@ function App() {
       {/* The contact sheet lives at /work (the page actually reachable
           via nav) — keep the old /projects link working. */}
       <Route path="/projects" element={<Navigate to="/work" replace />} />
+      {/* Any unknown URL goes home instead of a blank page. */}
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
