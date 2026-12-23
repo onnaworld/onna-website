@@ -1,125 +1,199 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 
-// Archival contact-sheet strips: a fixed-height row per project. Rows
-// with no portrait frame render as 5 equal-width landscape tiles
-// (object-fit: cover, a plain uniform grid in effect); rows with one
-// portrait frame keep the landscape tiles equal-width via flex:1 1 0
-// and let the portrait tile size itself by its own aspect ratio
-// instead of being cropped to match. Monospace frame numbers
-// flush-left above each tile; project title flush-right under the
-// row. One tile per row gets a clean, thin hairline border — no
+// Archival contact-sheet strips: a fixed-height row per project, every
+// frame hard-locked to 16:9 (object-fit: cover, zero border-radius) —
+// one uniform grid template for every strip, stills or motion alike.
+// A frame's own native aspect ratio (stored on project.frames for a
+// future /work/[slug] case-study page's diptych/triptych spreads) is
+// never used for this page's layout. Monospace frame numbers
+// flush-left above each tile; a quiet medium tag (STILLS / MOTION /
+// STILLS + MOTION) flush-left and the project title flush-right under
+// the row. One tile per row gets a clean, thin hairline border — no
 // texture — on a fixed non-repeating column stagger; clicking any
 // tile moves it there, and hovering any tile previews that same
 // treatment while dimming its siblings.
 //
-// Projects not currently fronted with real frames (JA Resort, The
-// Cliffs) live in the text-only Archive list below instead of taking
-// up a placeholder strip.
+// Projects not currently fronted with real frames live in the
+// text-only Archive list below instead of taking up a strip.
 
 const FONT = "\"Helvetica Neue\", Helvetica, Arial, sans-serif";
 const MONO = "\"JetBrains Mono\", \"IBM Plex Mono\", \"SF Mono\", Menlo, Consolas, monospace";
 const STRIP_HEIGHT = "clamp(190px, 16vw, 250px)";
 const LANDSCAPE = 3 / 2;
 const PORTRAIT = 3 / 4;
+// Every contact-sheet tile's enforced display aspect — independent of
+// each frame's own stored (native) aspect.
+const STRIP_ASPECT = 16 / 9;
 
-// The 10-strip contact sheet, in display order.
+// Each project is shaped for the filter/index/covers UI that's coming
+// later: slug (stable id), category (for the ALL/HOSPITALITY/FASHION &
+// EDITORIAL/COMMERCIAL/COVERS filter bar), location, year, featured
+// (for a future "Selected Covers" shelf), and frames — a flat array of
+// { src, aspect }. Projects with no frames yet (real assets pending)
+// still render as placeholder tiles; frames: [] is the one honest way
+// to say "not shot yet" rather than faking a count.
 export const PROJECTS = [
   {
+    slug: "moonlight-basin",
     title: "One&Only, Moonlight Basin",
-    aspects: [LANDSCAPE, LANDSCAPE, LANDSCAPE, LANDSCAPE, LANDSCAPE], // matches the real clips' native 16:9 closely enough
-    media: [
-      "/work/one-only/1.gif",
-      "/work/one-only/2.gif",
-      "/work/one-only/3.gif",
-      "/work/one-only/4.gif",
-      "/work/one-only/5.gif",
+    category: "Hospitality",
+    location: "Montana, USA",
+    year: null,
+    featured: true,
+    frames: [
+      { src: "/work/one-only/1.gif", aspect: LANDSCAPE },
+      { src: "/work/one-only/2.gif", aspect: LANDSCAPE },
+      { src: "/work/one-only/3.gif", aspect: LANDSCAPE },
+      { src: "/work/one-only/4.gif", aspect: LANDSCAPE },
+      { src: "/work/one-only/5.gif", aspect: LANDSCAPE },
     ],
   },
   {
-    title: "Aman, Amansamar",
-    aspects: [LANDSCAPE, LANDSCAPE, LANDSCAPE, LANDSCAPE, 1096 / 1400], // last frame is the real portrait still
-    media: ["/work/aman/1.gif", "/work/aman/2.gif", "/work/aman/3.gif", "/work/aman/4.gif", "/work/aman/5.jpg"],
-  },
-  {
-    title: "Vogue Arabia, Yasmin Mansoor",
-    aspects: [1400 / 942, 1400 / 934, 908 / 1400, 933 / 1400, 933 / 1400], // real stills' exact native ratios
-    media: [
-      "/work/yasmin-mansoor/1.jpg",
-      "/work/yasmin-mansoor/2.jpg",
-      "/work/yasmin-mansoor/3.jpg",
-      "/work/yasmin-mansoor/4.jpg",
-      "/work/yasmin-mansoor/5.jpg",
+    slug: "aman-saudi",
+    title: "Aman, Saudi Arabia",
+    category: "Hospitality",
+    location: "Saudi Arabia",
+    year: null,
+    featured: true,
+    frames: [
+      { src: "/work/aman/1.gif", aspect: LANDSCAPE },
+      { src: "/work/aman/2.gif", aspect: LANDSCAPE },
+      { src: "/work/aman/3.gif", aspect: LANDSCAPE },
+      { src: "/work/aman/4.gif", aspect: LANDSCAPE },
+      { src: "/work/aman/5.jpg", aspect: 1096 / 1400 },
     ],
   },
   {
+    slug: "cipriani-mr-c",
+    title: "Cipriani, Mr. C Residence",
+    category: "Hospitality",
+    location: "New York",
+    year: null,
+    featured: true,
+    frames: [
+      { src: "/work/cipriani/1.gif", aspect: LANDSCAPE },
+      { src: "/work/cipriani/2.jpg", aspect: 933 / 1400 },
+      { src: "/work/cipriani/3.jpg", aspect: 933 / 1400 },
+      { src: "/work/cipriani/4.jpg", aspect: 1400 / 933 },
+      { src: "/work/cipriani/5.jpg", aspect: 933 / 1400 },
+    ],
+  },
+  {
+    slug: "aman-new-york",
+    title: "Aman, New York",
+    category: "Hospitality",
+    location: "New York",
+    year: null,
+    featured: false,
+    frames: [], // real frames pending
+  },
+  {
+    slug: "oysho-new-york",
     title: "Oysho, New York",
-    aspects: [1762 / 1280, 964 / 1398, 1760 / 1282, 960 / 700, 958 / 702], // real stills' exact native ratios
-    media: ["/work/oysho/1.png", "/work/oysho/2.png", "/work/oysho/3.png", "/work/oysho/4.png", "/work/oysho/5.png"],
-  },
-  {
-    title: "Nike, Vomero Launch",
-    aspects: [1049 / 1400, LANDSCAPE, LANDSCAPE, 1120 / 1400, 1120 / 1400], // real stills' exact native ratios
-    media: ["/work/nike/1.jpg", "/work/nike/2.gif", "/work/nike/3.gif", "/work/nike/4.jpg", "/work/nike/5.jpg"],
-  },
-  { title: "Jumeirah, Al Bahar Villas" },
-  {
-    title: "Mastercard × SailGP, Luís Figo",
-    aspects: [LANDSCAPE, LANDSCAPE, LANDSCAPE, LANDSCAPE, LANDSCAPE], // matches the real clips' native 16:9 closely enough
-    media: [
-      "/work/mastercard/1.gif",
-      "/work/mastercard/2.gif",
-      "/work/mastercard/3.gif",
-      "/work/mastercard/4.gif",
-      "/work/mastercard/5.gif",
+    category: "Fashion & Editorial",
+    location: "New York",
+    year: null,
+    featured: true,
+    frames: [
+      { src: "/work/oysho/1.png", aspect: 1762 / 1280 },
+      { src: "/work/oysho/2.png", aspect: 964 / 1398 },
+      { src: "/work/oysho/3.png", aspect: 1760 / 1282 },
+      { src: "/work/oysho/4.png", aspect: 960 / 700 },
+      { src: "/work/oysho/5.png", aspect: 958 / 702 },
     ],
   },
   {
-    title: "Cipriani, Mr. C Residences",
-    aspects: [LANDSCAPE, 933 / 1400, 933 / 1400, 1400 / 933, 933 / 1400], // real stills' exact native ratios
-    media: [
-      "/work/cipriani/1.gif",
-      "/work/cipriani/2.jpg",
-      "/work/cipriani/3.jpg",
-      "/work/cipriani/4.jpg",
-      "/work/cipriani/5.jpg",
+    slug: "yasmin-mansour",
+    title: "Vogue Arabia, Yasmin Mansour",
+    category: "Fashion & Editorial",
+    location: null,
+    year: null,
+    featured: true,
+    frames: [
+      { src: "/work/yasmin-mansoor/1.jpg", aspect: 1400 / 942 },
+      { src: "/work/yasmin-mansoor/2.jpg", aspect: 1400 / 934 },
+      { src: "/work/yasmin-mansoor/3.jpg", aspect: 908 / 1400 },
+      { src: "/work/yasmin-mansoor/4.jpg", aspect: 933 / 1400 },
+      { src: "/work/yasmin-mansoor/5.jpg", aspect: 933 / 1400 },
     ],
   },
   {
-    title: "Bvlgari × Vogue Arabia",
-    aspects: [PORTRAIT, PORTRAIT, PORTRAIT, PORTRAIT, PORTRAIT, PORTRAIT], // 6 real stills, all native 3:4
-    media: [
-      "/work/bvlgari/1.jpg",
-      "/work/bvlgari/2.jpg",
-      "/work/bvlgari/3.jpg",
-      "/work/bvlgari/4.jpg",
-      "/work/bvlgari/5.jpg",
-      "/work/bvlgari/6.jpg",
+    slug: "janu-dubai",
+    title: "Janu, Dubai",
+    category: "Hospitality",
+    location: "Dubai",
+    year: null,
+    featured: false,
+    frames: [], // real frames pending
+  },
+  {
+    slug: "nike",
+    title: "Nike, Vomero 18",
+    category: "Commercial",
+    location: null,
+    year: null,
+    featured: true,
+    frames: [
+      { src: "/work/nike/1.jpg", aspect: 1049 / 1400 },
+      { src: "/work/nike/2.gif", aspect: LANDSCAPE },
+      { src: "/work/nike/3.gif", aspect: LANDSCAPE },
+      { src: "/work/nike/4.jpg", aspect: 1120 / 1400 },
+      { src: "/work/nike/5.jpg", aspect: 1120 / 1400 },
     ],
   },
   {
-    title: "Columbia, Ramadan",
-    aspects: [LANDSCAPE, LANDSCAPE, LANDSCAPE, LANDSCAPE, LANDSCAPE], // matches the real clips' native 16:9 closely enough
-    media: [
-      "/work/columbia/1.gif",
-      "/work/columbia/2.gif",
-      "/work/columbia/3.gif",
-      "/work/columbia/4.gif",
-      "/work/columbia/5.gif",
+    slug: "hh-sunrise-valley",
+    title: "H&H, Sunrise Valley",
+    category: "Hospitality",
+    location: "Sunrise Valley",
+    year: null,
+    featured: false,
+    frames: [], // real frames pending
+  },
+  {
+    slug: "columbia",
+    title: "Columbia, Ramadan Activation",
+    category: "Commercial",
+    location: null,
+    year: null,
+    featured: true,
+    frames: [
+      { src: "/work/columbia/1.gif", aspect: LANDSCAPE },
+      { src: "/work/columbia/2.gif", aspect: LANDSCAPE },
+      { src: "/work/columbia/3.gif", aspect: LANDSCAPE },
+      { src: "/work/columbia/4.gif", aspect: LANDSCAPE },
+      { src: "/work/columbia/5.gif", aspect: LANDSCAPE },
     ],
   },
 ];
 
-// Projects without their own contact-sheet strip yet — listed below as
-// a plain text archive instead of a placeholder-gradient row.
-const ARCHIVE = ["JA Resort, Maldives & Dubai", "The Cliffs"];
+// Secondary credits — no strip of their own, listed in the tabular
+// Full Archive index instead (Tier 3) rather than a placeholder row.
+const ARCHIVE = [
+  { title: "The Leela", category: "Hospitality", location: null, year: null },
+  { title: "Bvlgari × Vogue Arabia", category: "Fashion & Editorial", location: null, year: null },
+  { title: "J.Crew", category: "Fashion & Editorial", location: null, year: null },
+  { title: "JA Resort, Maldives & Dubai", category: "Hospitality", location: "Maldives & Dubai", year: null },
+  { title: "The Cliffs", category: "Hospitality", location: null, year: null },
+  { title: "Jumeirah, Al Bahar Villas", category: "Hospitality", location: null, year: null },
+  { title: "Mastercard × SailGP, Luís Figo", category: "Commercial", location: null, year: null },
+];
 
-// One portrait tile per row (unless a project specifies its own real
-// aspects), position rotating row to row so it doesn't land in the
-// same spot every time.
-function defaultAspects(rowIndex) {
-  const portraitAt = rowIndex % 5;
-  return Array.from({ length: 5 }, (_, i) => (i === portraitAt ? PORTRAIT : LANDSCAPE));
+// A project with no real frames yet (frames: []) still renders 5
+// placeholder tiles so the strip holds its place in the sequence.
+const PLACEHOLDER_FRAMES = Array.from({ length: 5 }, () => ({ src: null }));
+
+// STILLS / MOTION / STILLS + MOTION — derived from each frame's file
+// extension rather than stored as separate data, so it can't drift
+// out of sync with the actual assets. Empty (frames pending) renders
+// nothing.
+function getMedium(frames) {
+  if (!frames.length) return null;
+  const hasMotion = frames.some((f) => /\.gif$/i.test(f.src ?? ""));
+  const hasStills = frames.some((f) => f.src && !/\.gif$/i.test(f.src));
+  if (hasMotion && hasStills) return "STILLS + MOTION";
+  return hasMotion ? "MOTION" : "STILLS";
 }
 
 // Fixed, non-repeating stagger (0-indexed columns 2,0,3,1,4 — i.e.
@@ -127,21 +201,14 @@ function defaultAspects(rowIndex) {
 // deliberately hand-curated rather than random/jittery.
 const MARK_PATTERN = [2, 0, 3, 1, 4];
 
-// Justified-row sizing: flex-grow set to each frame's own aspect
-// ratio, flex-basis 0, so width is distributed purely by that ratio.
-// Because each frame also fixes height = width / aspect (via the CSS
-// aspectRatio prop), the aspect cancels out of the math and every
-// frame in the row lands on the exact same height automatically —
-// landscape frames end up wider, portrait frames narrower, and the
-// row sums to exactly 100% with a flush right edge, no explicit
-// row height needed.
-function Frame({ number, aspect, marked, hovered, dimmed, media, onClick, onHoverStart, onHoverEnd }) {
+// Every frame is hard-locked to the same 16:9 box — equal flex-grow
+// with flex-basis 0 divides the row into 5 even columns, object-fit:
+// cover crops whatever the source's native ratio actually is.
+function Frame({ number, marked, hovered, dimmed, src, onClick, onHoverStart, onHoverEnd }) {
   return (
     <div
       style={{
-        flexGrow: aspect,
-        flexShrink: 0,
-        flexBasis: 0,
+        flex: "1 1 0",
         minWidth: 0,
         opacity: dimmed ? 0.75 : 1,
         transition: "opacity 250ms ease",
@@ -168,16 +235,17 @@ function Frame({ number, aspect, marked, hovered, dimmed, media, onClick, onHove
         style={{
           position: "relative",
           width: "100%",
-          aspectRatio: aspect,
+          aspectRatio: STRIP_ASPECT,
           cursor: 'url("/onna-cursor.png") 8 8, pointer',
           boxSizing: "border-box",
           border: marked || hovered ? "1.5px solid #111111" : "1.5px solid transparent",
+          borderRadius: 0,
           overflow: "hidden",
         }}
       >
-        {media ? (
+        {src ? (
           <img
-            src={media}
+            src={src}
             alt=""
             loading="lazy"
             style={{ width: "100%", height: "100%", objectFit: "cover" }}
@@ -199,7 +267,8 @@ function Frame({ number, aspect, marked, hovered, dimmed, media, onClick, onHove
 function Strip({ index, project }) {
   const [marked, setMarked] = useState(MARK_PATTERN[index % MARK_PATTERN.length]);
   const [hoveredIndex, setHoveredIndex] = useState(null);
-  const aspects = useMemo(() => project.aspects ?? defaultAspects(index), [project.aspects, index]);
+  const frames = project.frames.length ? project.frames : PLACEHOLDER_FRAMES;
+  const medium = getMedium(project.frames);
 
   return (
     <motion.div
@@ -210,15 +279,14 @@ function Strip({ index, project }) {
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
     >
       <div style={{ display: "flex", gap: 12, width: "100%" }}>
-        {aspects.map((aspect, i) => (
+        {frames.map((frame, i) => (
           <Frame
             key={i}
             number={`${String(index + 1).padStart(2, "0")}.${i + 1}`}
-            aspect={aspect}
             marked={marked === i}
             hovered={hoveredIndex === i}
             dimmed={hoveredIndex !== null && hoveredIndex !== i}
-            media={project.media?.[i]}
+            src={frame.src}
             onClick={() => setMarked(i)}
             onHoverStart={() => setHoveredIndex(i)}
             onHoverEnd={() => setHoveredIndex(null)}
@@ -228,24 +296,92 @@ function Strip({ index, project }) {
 
       <div
         style={{
-          textAlign: "right",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "baseline",
           marginTop: 6,
           fontFamily: MONO,
           fontSize: 11,
           letterSpacing: "0.04em",
           color: "#111",
-          textTransform: "uppercase",
         }}
       >
-        {String(index + 1).padStart(2, "0")}. {project.title.toUpperCase()}
+        <span style={{ color: "#a3a3a3" }}>{medium}</span>
+        <span style={{ textTransform: "uppercase" }}>
+          {String(index + 1).padStart(2, "0")}. {project.title.toUpperCase()}
+        </span>
       </div>
     </motion.div>
   );
 }
 
-function Archive() {
+// Tier 2 — one cover per featured project, its first frame cropped to
+// 4:5 (the same hard-locked-aspect contract as the strips above, just
+// a different ratio), monospace caption underneath.
+const COVER_ASPECT = 4 / 5;
+
+function CoversShelf() {
+  const covers = PROJECTS.filter((p) => p.featured && p.frames.length).slice(0, 5);
+
   return (
-    <div style={{ marginTop: 48, paddingTop: 28, borderTop: "1px solid #eaeaea" }}>
+    <div style={{ marginTop: 48 }}>
+      <div
+        style={{
+          fontFamily: MONO,
+          fontSize: 11,
+          letterSpacing: "0.04em",
+          color: "#a3a3a3",
+          textTransform: "uppercase",
+          marginBottom: 16,
+        }}
+      >
+        Selected Covers
+      </div>
+
+      <div style={{ display: "flex", gap: 12, width: "100%" }}>
+        {covers.map((project) => (
+          <div key={project.slug} style={{ flex: "1 1 0", minWidth: 0 }}>
+            <div
+              style={{
+                width: "100%",
+                aspectRatio: COVER_ASPECT,
+                boxSizing: "border-box",
+                borderRadius: 0,
+                overflow: "hidden",
+              }}
+            >
+              <img
+                src={project.frames[0].src}
+                alt=""
+                loading="lazy"
+                style={{ width: "100%", height: "100%", objectFit: "cover" }}
+              />
+            </div>
+            <div
+              style={{
+                marginTop: 6,
+                fontFamily: MONO,
+                fontSize: 11,
+                letterSpacing: "0.03em",
+                color: "#111",
+                textTransform: "uppercase",
+              }}
+            >
+              {project.title}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// Tier 3 — the compact tabular index of every secondary credit not
+// given its own strip or cover: index/title, discipline, location,
+// year, one row each, no placeholder imagery at all.
+function ArchiveTable() {
+  return (
+    <div style={{ marginTop: 56, paddingTop: 28, borderTop: "1px solid #eaeaea" }}>
       <div
         style={{
           fontFamily: MONO,
@@ -256,21 +392,51 @@ function Archive() {
           marginBottom: 14,
         }}
       >
-        Archive
+        Full Archive
       </div>
-      {ARCHIVE.map((title) => (
+
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "0.5fr 2fr 1fr 1fr 0.5fr",
+          columnGap: 24,
+          padding: "0 0 10px",
+          borderBottom: "1px solid #eaeaea",
+          fontFamily: MONO,
+          fontSize: 10,
+          letterSpacing: "0.04em",
+          color: "#a3a3a3",
+          textTransform: "uppercase",
+        }}
+      >
+        <div>Index</div>
+        <div>Title</div>
+        <div>Discipline</div>
+        <div>Location</div>
+        <div>Year</div>
+      </div>
+
+      {ARCHIVE.map((item, i) => (
         <div
-          key={title}
+          key={item.title}
           style={{
+            display: "grid",
+            gridTemplateColumns: "0.5fr 2fr 1fr 1fr 0.5fr",
+            columnGap: 24,
+            alignItems: "baseline",
+            padding: "10px 0",
+            borderBottom: "1px solid #eaeaea",
             fontFamily: MONO,
-            fontSize: 13,
+            fontSize: 12,
             letterSpacing: "0.02em",
             color: "#737373",
-            padding: "10px 0",
-            borderTop: "1px solid #eaeaea",
           }}
         >
-          {title.toUpperCase()}
+          <div style={{ color: "#111" }}>{String(i + 1).padStart(2, "0")}.</div>
+          <div style={{ color: "#111" }}>{item.title.toUpperCase()}</div>
+          <div>{item.category}</div>
+          <div>{item.location ?? "—"}</div>
+          <div>{item.year ?? "—"}</div>
         </div>
       ))}
     </div>
@@ -281,9 +447,10 @@ function ContactSheet() {
   return (
     <div style={{ fontFamily: FONT, width: "100%" }}>
       {PROJECTS.map((project, i) => (
-        <Strip key={project.title} index={i} project={project} />
+        <Strip key={project.slug} index={i} project={project} />
       ))}
-      <Archive />
+      <CoversShelf />
+      <ArchiveTable />
     </div>
   );
 }
