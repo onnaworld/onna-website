@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FONT } from "../font";
 
 // The real homepage's chrome (rolling O, Work/Information/Careers,
@@ -48,6 +48,7 @@ function formatTime(timeZone) {
 }
 
 function RollSettleIntro({ onSettled, invert }) {
+  const navigate = useNavigate();
   const [, setTick] = useState(0);
   const alreadySeenRef = useRef(
     typeof window !== "undefined" && window.sessionStorage?.getItem(SEEN_KEY) === "1"
@@ -149,13 +150,16 @@ function RollSettleIntro({ onSettled, invert }) {
 
       <img
         src="/onna-mark.png"
-        alt=""
+        alt="Back to home"
+        onClick={phase === "settled" ? () => navigate("/") : undefined}
         style={{
           position: "absolute",
           left: xRef.current,
           top,
           width: SIZE,
           height: SIZE,
+          pointerEvents: phase === "settled" ? "auto" : "none",
+          cursor: phase === "settled" ? "pointer" : "default",
           // Only on the homepage, once it's parked in the corner —
           // invert(1) first turns the black ring white, so blended with
           // "difference" it reads as a true color inversion of the video
@@ -178,7 +182,12 @@ function RollSettleIntro({ onSettled, invert }) {
 
 // textColor/blend let Home (over video) use white+difference while
 // subpages (over a plain white background) use plain black text.
-function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", invertO = false }) {
+// fade: a soft gradient band behind the header/footer so scrolling
+// content never collides illegibly with the fixed nav/clocks/footer —
+// they still "travel" with scroll (stay fixed), the fade just keeps
+// whatever's behind them from overlapping harshly. Home passes
+// fade={false} since its own dark overlay already does this job.
+function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", invertO = false, fade = true, fadeColor = "255,255,255" }) {
   const { pathname } = useLocation();
   const [showChrome, setShowChrome] = useState(false);
   const dxb = useClock("Asia/Dubai");
@@ -192,6 +201,37 @@ function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", 
   return (
     <>
       <RollSettleIntro onSettled={handleSettled} invert={invertO} />
+
+      {fade && (
+        <>
+          <div
+            aria-hidden="true"
+            style={{
+              position: "fixed",
+              top: 0,
+              left: 0,
+              right: 0,
+              height: 150,
+              background: `linear-gradient(to bottom, rgba(${fadeColor},0.9) 0%, rgba(${fadeColor},0) 100%)`,
+              pointerEvents: "none",
+              zIndex: 30,
+            }}
+          />
+          <div
+            aria-hidden="true"
+            style={{
+              position: "fixed",
+              bottom: 0,
+              left: 0,
+              right: 0,
+              height: 120,
+              background: `linear-gradient(to top, rgba(${fadeColor},0.9) 0%, rgba(${fadeColor},0) 100%)`,
+              pointerEvents: "none",
+              zIndex: 30,
+            }}
+          />
+        </>
+      )}
 
       <div
         style={{

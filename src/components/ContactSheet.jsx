@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 // Archival contact-sheet strips — a true 5-column grid per project,
 // every tile the exact same width and height (no per-frame aspect
@@ -16,7 +16,6 @@ import { useState } from "react";
 
 const FONT = "\"Helvetica Neue\", Helvetica, Arial, sans-serif";
 const MONO = "\"SF Mono\", \"Menlo\", \"Consolas\", monospace";
-const SHEET_MAX_WIDTH = 1400;
 const TILE_ASPECT = "3 / 2";
 
 // Public, released work only — prestige order, renumbered 01-12.
@@ -43,7 +42,42 @@ function pickMarked(prevCol) {
   return col;
 }
 
+// A hand-drawn china-marker stroke: a jittery, non-closing quadrilateral
+// (real grease-pencil frames overshoot their own corners) run through
+// feTurbulence/feDisplacementMap twice at different scales, with a
+// slight random rotation on the whole mark — two overlapping passes at
+// different weights/opacity so it reads like uneven hand pressure
+// rather than a clean vector rectangle.
+function jitter(base, amt) {
+  return base + (Math.random() - 0.5) * amt * 2;
+}
+
+// viewBox matches the 3:2 tile aspect (150x100) — a square viewBox
+// stretched with preserveAspectRatio="none" distorted stroke width
+// direction-dependently, which is what was fading/thinning the
+// vertical edges out.
+function markerPath() {
+  const tl = [jitter(9, 4.5), jitter(5, 3)];
+  const tr = [jitter(141, 4.5), jitter(9, 3)];
+  const br = [jitter(139, 4.5), jitter(94, 3)];
+  const bl = [jitter(8, 4.5), jitter(91, 3)];
+  const overshoot = [tl[0] + jitter(6, 4), tl[1] - jitter(5, 3)];
+  return `M ${tl[0]},${tl[1]} L ${tr[0]},${tr[1]} L ${br[0]},${br[1]} L ${bl[0]},${bl[1]} L ${overshoot[0]},${overshoot[1]}`;
+}
+
 function Frame({ number, marked, onClick }) {
+  const mark = useMemo(() => {
+    if (!marked) return null;
+    return {
+      pathA: markerPath(),
+      pathB: markerPath(),
+      rotate: jitter(0, 1.5),
+      seedA: Math.floor(Math.random() * 100),
+      seedB: Math.floor(Math.random() * 100),
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [marked]);
+
   return (
     <div style={{ minWidth: 0 }}>
       <div
@@ -66,34 +100,50 @@ function Frame({ number, marked, onClick }) {
             background: "linear-gradient(145deg, #ededeb, #d8d6d2)",
           }}
         />
-        {marked && (
+        {mark && (
           <svg
-            viewBox="0 0 100 100"
+            viewBox="0 0 150 100"
             preserveAspectRatio="none"
             style={{
               position: "absolute",
-              inset: -10,
-              width: "calc(100% + 20px)",
-              height: "calc(100% + 20px)",
+              inset: -12,
+              width: "calc(100% + 24px)",
+              height: "calc(100% + 24px)",
               pointerEvents: "none",
+              transform: `rotate(${mark.rotate}deg)`,
             }}
           >
             <defs>
-              <filter id="chinaMarker">
-                <feTurbulence type="fractalNoise" baseFrequency="0.015 0.06" numOctaves="2" seed="7" result="noise" />
+              <filter id={`chinaMarkerA-${mark.seedA}`}>
+                <feTurbulence type="fractalNoise" baseFrequency="0.02 0.09" numOctaves="2" seed={mark.seedA} result="noise" />
                 <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" />
               </filter>
+              <filter id={`chinaMarkerB-${mark.seedB}`}>
+                <feTurbulence type="fractalNoise" baseFrequency="0.04 0.14" numOctaves="2" seed={mark.seedB} result="noise" />
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
+              </filter>
             </defs>
-            <rect
-              x="4"
-              y="4"
-              width="92"
-              height="92"
+            <path
+              d={mark.pathA}
               fill="none"
               stroke="#000"
-              strokeWidth="7"
-              opacity="0.82"
-              filter="url(#chinaMarker)"
+              strokeWidth="9"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              opacity="0.5"
+              style={{ mixBlendMode: "multiply" }}
+              filter={`url(#chinaMarkerA-${mark.seedA})`}
+            />
+            <path
+              d={mark.pathB}
+              fill="none"
+              stroke="#000"
+              strokeWidth="5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              opacity="0.85"
+              style={{ mixBlendMode: "multiply" }}
+              filter={`url(#chinaMarkerB-${mark.seedB})`}
             />
           </svg>
         )}
@@ -127,7 +177,7 @@ function Strip({ index, title }) {
 
 function ContactSheet() {
   return (
-    <div style={{ fontFamily: FONT, maxWidth: SHEET_MAX_WIDTH, margin: "0 auto" }}>
+    <div style={{ fontFamily: FONT, width: "100%" }}>
       {PROJECTS.map((title, i) => (
         <Strip key={title} index={i} title={title} />
       ))}
