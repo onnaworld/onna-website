@@ -244,15 +244,15 @@ img {
    noticeably different scales in Chrome vs Safari at the same 100%
    zoom; fixed px renders identically in both. */
 .home-nav-link {
-  font-size: 14px;
+  font-size: 0.8125rem; /* 13px */
 }
 
 .home-copyright {
-  font-size: 12px;
+  font-size: 0.75rem; /* 12px */
 }
 
 .home-clock {
-  font-size: 14px;
+  font-size: 0.8125rem; /* 13px */
 }
 
 /* The homepage's own intro statement — a deliberately large, distinct
