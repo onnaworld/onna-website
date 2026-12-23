@@ -11,10 +11,12 @@ function Work() {
 
       <div
         style={{
+          maxWidth: 1440,
+          margin: "0 auto",
           paddingTop: CONTENT_TOP,
           paddingBottom: MARGIN,
-          paddingLeft: MARGIN,
-          paddingRight: MARGIN,
+          paddingLeft: "clamp(24px, 4vw, 64px)",
+          paddingRight: "clamp(24px, 4vw, 64px)",
           opacity: showContent ? 1 : 0,
           transform: showContent ? "translateY(0)" : "translateY(24px)",
           transition: "opacity 450ms ease, transform 450ms ease",

@@ -1,31 +1,35 @@
 import { useMemo, useState } from "react";
 
-// Archival contact-sheet strips: each project is a row of 5 frames at
-// mixed aspect ratios (mostly 16:9/3:2 landscape, one 3:4/4:5 portrait
-// per row, position rotating row to row) all locked to the same
-// height with width:auto, left-aligned within the page's full
-// editorial width (same side margins as the rest of the site) rather
-// than shrink-wrapped to a narrow centered block. Monospace frame
-// numbers flush-left above each tile; project title flush-right under
-// the row. One tile per row gets a clean, thin hairline border — no
-// texture — on a fixed non-repeating column stagger; clicking any tile
-// moves it there.
+// Archival contact-sheet strips: a fixed-height row per project. Rows
+// with no portrait frame render as 5 equal-width landscape tiles
+// (object-fit: cover, a plain uniform grid in effect); rows with one
+// portrait frame keep the landscape tiles equal-width via flex:1 1 0
+// and let the portrait tile size itself by its own aspect ratio
+// instead of being cropped to match. Monospace frame numbers
+// flush-left above each tile; project title flush-right under the
+// row. One tile per row gets a clean, thin hairline border — no
+// texture — on a fixed non-repeating column stagger; clicking any
+// tile moves it there.
 //
-// Only "One&Only, Moonlight Basin" has real footage so far (5 clips,
-// all native 16:9) — every other project is still a placeholder
-// gradient until real assets come in.
+// Real footage so far: "One&Only, Moonlight Basin" (5 clips, all
+// native 16:9) and "Oysho, New York" (5 stills, one portrait). Every
+// other project is still a placeholder gradient until real assets
+// come in.
 
 const FONT = "\"Helvetica Neue\", Helvetica, Arial, sans-serif";
 const MONO = "\"JetBrains Mono\", \"IBM Plex Mono\", \"SF Mono\", Menlo, Consolas, monospace";
-const TILE_HEIGHT = "clamp(200px, 17vw, 260px)";
-const LANDSCAPE = "3 / 2";
-const PORTRAIT = "3 / 4";
+const STRIP_HEIGHT = "clamp(190px, 16vw, 250px)";
+const LANDSCAPE = 3 / 2;
+const PORTRAIT = 3 / 4;
+
+// A touch more life in real photos/footage without overcooking it.
+const VIBRANT_FILTER = "saturate(1.22) contrast(1.05)";
 
 // Public, released work only — prestige order, renumbered 01-12.
 export const PROJECTS = [
   {
     title: "One&Only, Moonlight Basin",
-    aspects: ["16/9", "16/9", "16/9", "16/9", "16/9"], // matches the real clips' native aspect
+    aspects: [LANDSCAPE, LANDSCAPE, LANDSCAPE, LANDSCAPE, LANDSCAPE], // matches the real clips' native 16:9 closely enough
     media: [
       "/work/one-only/1.gif",
       "/work/one-only/2.gif",
@@ -35,7 +39,11 @@ export const PROJECTS = [
     ],
   },
   { title: "Bvlgari × Vogue Arabia" },
-  { title: "Oysho, New York" },
+  {
+    title: "Oysho, New York",
+    aspects: [1762 / 1280, 964 / 1398, 1760 / 1282, 960 / 700, 958 / 702], // real stills' exact native ratios
+    media: ["/work/oysho/1.png", "/work/oysho/2.png", "/work/oysho/3.png", "/work/oysho/4.png", "/work/oysho/5.png"],
+  },
   { title: "Nike, Vomero Launch" },
   { title: "Aman, Amansamar" },
   { title: "Vogue Arabia, Yasmin Mansoor" },
@@ -47,9 +55,9 @@ export const PROJECTS = [
   { title: "The Cliffs" },
 ];
 
-// One portrait tile per row (unless a project specifies its own
-// aspects, like Moonlight Basin's real all-landscape footage), position
-// rotating row to row so it doesn't land in the same spot every time.
+// One portrait tile per row (unless a project specifies its own real
+// aspects), position rotating row to row so it doesn't land in the
+// same spot every time.
 function defaultAspects(rowIndex) {
   const portraitAt = rowIndex % 5;
   return Array.from({ length: 5 }, (_, i) => (i === portraitAt ? PORTRAIT : LANDSCAPE));
@@ -61,15 +69,18 @@ function defaultAspects(rowIndex) {
 const MARK_PATTERN = [2, 0, 3, 1, 4];
 
 function Frame({ number, aspect, marked, media, onClick }) {
+  const isPortrait = aspect < 1;
+
   return (
-    <div style={{ flexShrink: 0 }}>
+    <div style={isPortrait ? { flex: "0 0 auto", height: "100%" } : { flex: "1 1 0", minWidth: 0, height: "100%" }}>
       <div
         style={{
           fontFamily: MONO,
-          fontSize: 13,
+          fontSize: 11,
+          lineHeight: 1.2,
           letterSpacing: "0.03em",
           color: "#111",
-          marginBottom: 8,
+          marginBottom: 6,
           whiteSpace: "nowrap",
         }}
       >
@@ -80,16 +91,21 @@ function Frame({ number, aspect, marked, media, onClick }) {
         onClick={onClick}
         style={{
           position: "relative",
-          height: TILE_HEIGHT,
-          aspectRatio: aspect,
+          height: `calc(${STRIP_HEIGHT} - 1.2em - 6px)`,
+          ...(isPortrait ? { aspectRatio: aspect } : { width: "100%" }),
           cursor: "pointer",
-          border: marked ? "1px solid rgba(17,17,17,0.9)" : "1px solid transparent",
+          border: marked ? "1px solid rgba(20,20,20,0.75)" : "1px solid transparent",
           boxSizing: "border-box",
           overflow: "hidden",
         }}
       >
         {media ? (
-          <img src={media} alt="" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+          <img
+            src={media}
+            alt=""
+            loading="lazy"
+            style={{ width: "100%", height: "100%", objectFit: "cover", filter: VIBRANT_FILTER }}
+          />
         ) : (
           <div
             style={{
@@ -109,8 +125,8 @@ function Strip({ index, project }) {
   const aspects = useMemo(() => project.aspects ?? defaultAspects(index), [project.aspects, index]);
 
   return (
-    <div style={{ width: "fit-content", marginBottom: 80 }}>
-      <div style={{ display: "flex", gap: 16, alignItems: "flex-end" }}>
+    <div style={{ marginBottom: 56 }}>
+      <div style={{ display: "flex", gap: 12, alignItems: "flex-end", height: STRIP_HEIGHT }}>
         {aspects.map((aspect, i) => (
           <Frame
             key={i}
@@ -126,9 +142,9 @@ function Strip({ index, project }) {
       <div
         style={{
           textAlign: "right",
-          marginTop: 12,
+          marginTop: 8,
           fontFamily: MONO,
-          fontSize: 13,
+          fontSize: 11,
           letterSpacing: "0.04em",
           color: "#111",
           textTransform: "uppercase",
