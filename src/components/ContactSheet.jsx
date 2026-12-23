@@ -375,17 +375,10 @@ function Strip({ index, project }) {
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
     >
-      {/* Left rail: single-line index + title, never wraps. */}
-      <div
-        style={{
-          fontFamily: MONO,
-          fontSize: 13,
-          letterSpacing: "0.03em",
-          color: "#111",
-          textTransform: "uppercase",
-          whiteSpace: "nowrap",
-        }}
-      >
+      {/* Left rail: single-line index + title, never wraps. Shared
+          .strip-label class — also used by Information/Careers'
+          numbered section labels, so both match exactly. */}
+      <div className="strip-label" style={{ whiteSpace: "nowrap" }}>
         {String(index + 1).padStart(2, "0")}. {project.title.toUpperCase()}
       </div>
 

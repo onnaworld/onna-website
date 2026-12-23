@@ -51,7 +51,7 @@ function Information() {
       >
         {/* Row 1 — About */}
         <div className="info-grid">
-          <div className="info-label">About</div>
+          <div className="strip-label">01. About</div>
           <p className="info-about">{BIO}</p>
         </div>
 
@@ -59,7 +59,7 @@ function Information() {
 
         {/* Row 2 — Contact */}
         <div className="info-grid">
-          <div className="info-label">Contact</div>
+          <div className="strip-label">02. Contact</div>
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             <a href="mailto:hello@onnaproduction.com" className="contact-link">
               hello@onnaproduction.com
@@ -79,7 +79,7 @@ function Information() {
 
         {/* Row 3 — Pillars */}
         <div className="info-grid">
-          <div className="info-label">Pillars</div>
+          <div className="strip-label">03. Pillars</div>
           <div>
             <div className="pillars-head" style={{ marginBottom: 28 }}>
               <div className="info-micro">Offers</div>

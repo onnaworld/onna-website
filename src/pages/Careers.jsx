@@ -130,7 +130,7 @@ function Careers() {
       >
         {/* Row 1 — About */}
         <div className="info-grid">
-          <div className="info-label">About</div>
+          <div className="strip-label">01. About</div>
           <p className="info-about">
             We are constantly seeking high-level creative and technical talent who operate at the intersection of
             precision and cinematic storytelling. Whether you are based in New York, Dubai, or globally, we look for
@@ -142,7 +142,7 @@ function Careers() {
 
         {/* Row 2 — Open Roles (same 3-column sub-grid as Information's Pillars) */}
         <div className="info-grid" style={{ marginTop: 48 }}>
-          <div className="info-label">Open Roles</div>
+          <div className="strip-label">02. Open Roles</div>
           <div>
             <div className="role-row-head" style={{ padding: "0 0 16px" }}>
               <div className="info-micro">Role</div>
@@ -164,7 +164,7 @@ function Careers() {
 
         {/* Row 3 — General (inquiries + portfolio submissions) */}
         <div className="info-grid" style={{ marginTop: 48, marginBottom: 48 }}>
-          <div className="info-label">General</div>
+          <div className="strip-label">03. General</div>
           <div>
             <p className="info-body-muted" style={{ maxWidth: 760, margin: "0 0 20px" }}>
               We are always expanding our global roster of line producers, production coordinators, art buyers,

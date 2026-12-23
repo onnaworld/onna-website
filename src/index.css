@@ -65,15 +65,6 @@ ul > li::before {
   grid-column: 2 / -1;
 }
 
-/* The section label itself (About/Contact/Pillars/Open Roles/General)
-   — right-aligned and uppercase so it reads as a tight, shifted-right
-   label sitting close to its content, not a loose left-hung word.
-   Scoped to the grid's own direct child so it doesn't catch the
-   unrelated nested .info-label uses (Brooklyn/Business Bay/clocks). */
-.info-grid > .info-label {
-  text-transform: uppercase;
-}
-
 /* Tablet (768-1023px): 2-column — label/meta left, content right. */
 @media (max-width: 1023px) {
   .info-grid {
@@ -252,6 +243,18 @@ ul > li::before {
   font-size: 13px;
   letter-spacing: 0.03em;
   color: #a3a3a3;
+}
+
+/* Shared by Work's numbered strip titles ("01. ONE&ONLY...") and
+   Information/Careers' own numbered section labels ("01. ABOUT") —
+   one class so both are guaranteed to match: same mono family, size,
+   color, case, tracking. Two sizes down from .info-label's 13px. */
+.strip-label {
+  font-family: "JetBrains Mono", "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 9px;
+  letter-spacing: 0.03em;
+  color: #111111;
+  text-transform: uppercase;
 }
 
 .info-micro {
