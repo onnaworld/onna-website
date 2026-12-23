@@ -38,9 +38,10 @@ const DIVIDER = { borderTop: "1px solid #eaeaea" };
 function Information() {
   const [showContent, setShowContent] = useState(false);
   const { CONTENT_MARGIN, CONTENT_TOP, FOOTER_BAR, isMobile } = useChromeMetrics();
-  // Mobile gets tightened section gaps; desktop keeps the original
-  // spacing.
-  const sectionGap = isMobile ? 32 : 56;
+  // Mobile gets tightened section gaps — the divider's symmetric
+  // margin was reading as several blank lines between sections;
+  // desktop keeps the original spacing.
+  const sectionGap = isMobile ? 16 : 56;
 
   return (
     <div style={{ minHeight: "100vh", position: "relative", background: "#FAF9F6", fontFamily: FONT }}>
@@ -111,7 +112,7 @@ function Information() {
                   key={p.offer}
                   className="pillar-row"
                   style={{
-                    padding: "24px 0",
+                    padding: isMobile ? "12px 0" : "24px 0",
                     borderTop: "1px solid #eaeaea",
                   }}
                 >

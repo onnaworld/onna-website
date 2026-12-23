@@ -115,11 +115,14 @@ function Careers() {
   const [openIndex, setOpenIndex] = useState(null);
   const [showContent, setShowContent] = useState(false);
   const { CONTENT_MARGIN, CONTENT_TOP, FOOTER_BAR, isMobile } = useChromeMetrics();
-  // Mobile: tightened section gaps, no "Role / Location/Type / Status"
-  // header (redundant once each role already shows that inline).
-  // Desktop keeps the original spacing and header row.
-  const sectionGap = isMobile ? 32 : 56;
-  const rowGap = isMobile ? 32 : 48;
+  // Mobile: tightened section gaps (the divider's own margin plus the
+  // next section's marginTop were stacking into ~64px of dead space,
+  // reading as several blank lines between "01. About" and "02. Open
+  // Roles") and no "Role / Location/Type / Status" header (redundant
+  // once each role already shows that inline). Desktop keeps the
+  // original spacing and header row.
+  const sectionGap = isMobile ? 16 : 56;
+  const rowGap = isMobile ? 16 : 48;
 
   return (
     <div style={{ minHeight: "100vh", position: "relative", background: "#FAF9F6", fontFamily: FONT }}>
