@@ -28,10 +28,15 @@ const ORIENTATION_ASPECT = { landscape: 16 / 9, portrait: 4 / 5 };
 
 // Shared left-rail geometry: every row (strip, Selected Covers,
 // Archive) uses the same left rail + fluid right track so all three
-// tiers' content aligns on one vertical line. The rail's own column
-// is max-content (floor 180px) rather than a hard cap, so a long
-// title never wraps to a second line regardless of its length.
-const RAIL_TEMPLATE = "minmax(180px, max-content) 1fr";
+// tiers' content aligns on one vertical line. This MUST be a single
+// fixed width, not max-content — each Strip/CoversShelf/ArchiveTable
+// is its own independent CSS Grid, so a content-based rail sizes
+// itself per-row off that row's own title length, stealing a
+// different amount of width from each row's 1fr frame-grid track and
+// visibly misaligning the frames from row to row. 280px comfortably
+// fits the longest title ("06. VOGUE ARABIA, YASMIN MANSOUR", "10.
+// COLUMBIA, RAMADAN ACTIVATION") on one line at 11px mono.
+const RAIL_TEMPLATE = "280px 1fr";
 const RAIL_GAP = 32;
 
 // Each project is shaped for the filter/index/covers UI that's coming
