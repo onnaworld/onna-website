@@ -19,12 +19,18 @@ import { motion } from "framer-motion";
 
 const FONT = "\"Helvetica Neue\", Helvetica, Arial, sans-serif";
 const MONO = "\"JetBrains Mono\", \"IBM Plex Mono\", \"SF Mono\", Menlo, Consolas, monospace";
-const STRIP_HEIGHT = "clamp(190px, 16vw, 250px)";
 const LANDSCAPE = 3 / 2;
 const PORTRAIT = 3 / 4;
-// Every contact-sheet tile's enforced display aspect — independent of
-// each frame's own stored (native) aspect.
-const STRIP_ASPECT = 16 / 9;
+// Every contact-sheet tile's enforced display aspect, keyed by a
+// frame's own orientation — independent of its stored native aspect
+// (kept on frame.aspect for a future case-study page's spreads).
+const ORIENTATION_ASPECT = { landscape: 16 / 9, portrait: 4 / 5 };
+
+// Shared left-rail geometry: every row (strip, Selected Covers, Full
+// Archive) uses the same fixed-width left rail + fluid right track so
+// all three tiers' content aligns on one vertical line.
+const RAIL_TEMPLATE = "minmax(180px, 220px) 1fr";
+const RAIL_GAP = 32;
 
 // Each project is shaped for the filter/index/covers UI that's coming
 // later: slug (stable id), category (for the ALL/HOSPITALITY/FASHION &
@@ -182,7 +188,7 @@ const ARCHIVE = [
 
 // A project with no real frames yet (frames: []) still renders 5
 // placeholder tiles so the strip holds its place in the sequence.
-const PLACEHOLDER_FRAMES = Array.from({ length: 5 }, () => ({ src: null }));
+const PLACEHOLDER_FRAMES = Array.from({ length: 5 }, () => ({ src: null, orientation: "landscape" }));
 
 // STILLS / MOTION / STILLS + MOTION — derived from each frame's file
 // extension rather than stored as separate data, so it can't drift
@@ -201,10 +207,11 @@ function getMedium(frames) {
 // deliberately hand-curated rather than random/jittery.
 const MARK_PATTERN = [2, 0, 3, 1, 4];
 
-// Every frame is hard-locked to the same 16:9 box — equal flex-grow
-// with flex-basis 0 divides the row into 5 even columns, object-fit:
-// cover crops whatever the source's native ratio actually is.
-function Frame({ number, marked, hovered, dimmed, src, onClick, onHoverStart, onHoverEnd }) {
+// Each frame is hard-locked to its orientation's box — 16:9 by
+// default, 4:5 for a project/frame explicitly marked portrait — equal
+// grid columns divide the row evenly regardless, object-fit: cover
+// crops whatever the source's native ratio actually is.
+function Frame({ number, marked, hovered, dimmed, src, orientation = "landscape", onClick, onHoverStart, onHoverEnd }) {
   return (
     <div
       style={{
@@ -234,7 +241,7 @@ function Frame({ number, marked, hovered, dimmed, src, onClick, onHoverStart, on
         style={{
           position: "relative",
           width: "100%",
-          aspectRatio: STRIP_ASPECT,
+          aspectRatio: ORIENTATION_ASPECT[orientation],
           cursor: 'url("/onna-cursor.png") 8 8, pointer',
           boxSizing: "border-box",
           border: marked || hovered ? "1.5px solid #111111" : "1.5px solid transparent",
@@ -254,9 +261,29 @@ function Frame({ number, marked, hovered, dimmed, src, onClick, onHoverStart, on
             style={{
               width: "100%",
               height: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: 8,
+              boxSizing: "border-box",
               background: "linear-gradient(145deg, #ededeb, #d8d6d2)",
             }}
-          />
+          >
+            {orientation === "portrait" && (
+              <span
+                style={{
+                  fontFamily: MONO,
+                  fontSize: 9,
+                  letterSpacing: "0.04em",
+                  color: "#a3a3a3",
+                  textAlign: "center",
+                  textTransform: "uppercase",
+                }}
+              >
+                Portrait Still — Placeholder
+              </span>
+            )}
+          </div>
         )}
       </div>
     </div>
@@ -271,13 +298,42 @@ function Strip({ index, project }) {
 
   return (
     <motion.div
-      style={{ marginBottom: 28 }}
+      style={{ display: "grid", gridTemplateColumns: RAIL_TEMPLATE, columnGap: RAIL_GAP, marginBottom: 28 }}
       initial={{ opacity: 0, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(5, minmax(0, 1fr))", gap: 12, width: "100%" }}>
+      {/* Left rail: single-line index + title, quiet medium tag below. */}
+      <div>
+        <div
+          style={{
+            fontFamily: MONO,
+            fontSize: 11,
+            letterSpacing: "0.04em",
+            color: "#111",
+            textTransform: "uppercase",
+          }}
+        >
+          {String(index + 1).padStart(2, "0")}. {project.title.toUpperCase()}
+        </div>
+        {medium && (
+          <div
+            style={{
+              marginTop: 6,
+              fontFamily: MONO,
+              fontSize: 10,
+              letterSpacing: "0.04em",
+              color: "#a3a3a3",
+            }}
+          >
+            {medium}
+          </div>
+        )}
+      </div>
+
+      {/* Right track: the 5-frame grid. */}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(5, minmax(0, 1fr))", gap: 12 }}>
         {frames.map((frame, i) => (
           <Frame
             key={i}
@@ -286,29 +342,12 @@ function Strip({ index, project }) {
             hovered={hoveredIndex === i}
             dimmed={hoveredIndex !== null && hoveredIndex !== i}
             src={frame.src}
+            orientation={frame.orientation}
             onClick={() => setMarked(i)}
             onHoverStart={() => setHoveredIndex(i)}
             onHoverEnd={() => setHoveredIndex(null)}
           />
         ))}
-      </div>
-
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "baseline",
-          marginTop: 6,
-          fontFamily: MONO,
-          fontSize: 11,
-          letterSpacing: "0.04em",
-          color: "#111",
-        }}
-      >
-        <span style={{ color: "#a3a3a3" }}>{medium}</span>
-        <span style={{ textTransform: "uppercase" }}>
-          {String(index + 1).padStart(2, "0")}. {project.title.toUpperCase()}
-        </span>
       </div>
     </motion.div>
   );
@@ -323,7 +362,7 @@ function CoversShelf() {
   const covers = PROJECTS.filter((p) => p.featured && p.frames.length).slice(0, 5);
 
   return (
-    <div style={{ marginTop: 48 }}>
+    <div style={{ display: "grid", gridTemplateColumns: RAIL_TEMPLATE, columnGap: RAIL_GAP, marginTop: 48 }}>
       <div
         style={{
           fontFamily: MONO,
@@ -331,15 +370,14 @@ function CoversShelf() {
           letterSpacing: "0.04em",
           color: "#a3a3a3",
           textTransform: "uppercase",
-          marginBottom: 16,
         }}
       >
         Selected Covers
       </div>
 
-      <div style={{ display: "flex", gap: 12, width: "100%" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(5, minmax(0, 1fr))", gap: 12 }}>
         {covers.map((project) => (
-          <div key={project.slug} style={{ flex: "1 1 0", minWidth: 0 }}>
+          <div key={project.slug} style={{ minWidth: 0 }}>
             <div
               style={{
                 width: "100%",
@@ -368,6 +406,20 @@ function CoversShelf() {
             >
               {project.title}
             </div>
+            {project.creditLine && (
+              <div
+                style={{
+                  marginTop: 2,
+                  fontFamily: MONO,
+                  fontSize: 10,
+                  letterSpacing: "0.03em",
+                  color: "#a3a3a3",
+                  textTransform: "uppercase",
+                }}
+              >
+                {project.creditLine}
+              </div>
+            )}
           </div>
         ))}
       </div>
@@ -380,7 +432,16 @@ function CoversShelf() {
 // year, one row each, no placeholder imagery at all.
 function ArchiveTable() {
   return (
-    <div style={{ marginTop: 56, paddingTop: 28, borderTop: "1px solid #eaeaea" }}>
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: RAIL_TEMPLATE,
+        columnGap: RAIL_GAP,
+        marginTop: 56,
+        paddingTop: 28,
+        borderTop: "1px solid #eaeaea",
+      }}
+    >
       <div
         style={{
           fontFamily: MONO,
@@ -388,56 +449,57 @@ function ArchiveTable() {
           letterSpacing: "0.04em",
           color: "#a3a3a3",
           textTransform: "uppercase",
-          marginBottom: 14,
         }}
       >
         Full Archive
       </div>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "0.5fr 2fr 1fr 1fr 0.5fr",
-          columnGap: 24,
-          padding: "0 0 10px",
-          borderBottom: "1px solid #eaeaea",
-          fontFamily: MONO,
-          fontSize: 10,
-          letterSpacing: "0.04em",
-          color: "#a3a3a3",
-          textTransform: "uppercase",
-        }}
-      >
-        <div>Index</div>
-        <div>Title</div>
-        <div>Discipline</div>
-        <div>Location</div>
-        <div>Year</div>
-      </div>
-
-      {ARCHIVE.map((item, i) => (
+      <div>
         <div
-          key={item.title}
           style={{
             display: "grid",
             gridTemplateColumns: "0.5fr 2fr 1fr 1fr 0.5fr",
             columnGap: 24,
-            alignItems: "baseline",
-            padding: "10px 0",
+            padding: "0 0 10px",
             borderBottom: "1px solid #eaeaea",
             fontFamily: MONO,
-            fontSize: 12,
-            letterSpacing: "0.02em",
-            color: "#737373",
+            fontSize: 10,
+            letterSpacing: "0.04em",
+            color: "#a3a3a3",
+            textTransform: "uppercase",
           }}
         >
-          <div style={{ color: "#111" }}>{String(i + 1).padStart(2, "0")}.</div>
-          <div style={{ color: "#111" }}>{item.title.toUpperCase()}</div>
-          <div>{item.category}</div>
-          <div>{item.location ?? "—"}</div>
-          <div>{item.year ?? "—"}</div>
+          <div>Index</div>
+          <div>Title</div>
+          <div>Discipline</div>
+          <div>Location</div>
+          <div>Year</div>
         </div>
-      ))}
+
+        {ARCHIVE.map((item, i) => (
+          <div
+            key={item.title}
+            style={{
+              display: "grid",
+              gridTemplateColumns: "0.5fr 2fr 1fr 1fr 0.5fr",
+              columnGap: 24,
+              alignItems: "baseline",
+              padding: "10px 0",
+              borderBottom: "1px solid #eaeaea",
+              fontFamily: MONO,
+              fontSize: 12,
+              letterSpacing: "0.02em",
+              color: "#737373",
+            }}
+          >
+            <div style={{ color: "#111" }}>{String(i + 1).padStart(2, "0")}.</div>
+            <div style={{ color: "#111" }}>{item.title.toUpperCase()}</div>
+            <div>{item.category}</div>
+            <div>{item.location ?? "—"}</div>
+            <div>{item.year ?? "—"}</div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
