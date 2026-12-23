@@ -60,14 +60,14 @@ function Information() {
         <div className="info-grid">
           <div className="info-label">Contact</div>
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-            <a href="mailto:hello@onnaproduction.com" className="email-link">
+            <a href="mailto:hello@onnaproduction.com" className="contact-link">
               hello@onnaproduction.com
             </a>
             <a
               href="https://www.instagram.com/onnaproduction/"
               target="_blank"
               rel="noreferrer"
-              className="email-link"
+              className="contact-link"
             >
               Instagram
             </a>

@@ -130,7 +130,7 @@ ul > li::before {
 
 .email-link {
   color: #111111 !important;
-  font-size: 14px;
+  font-size: 16px;
   text-decoration: none;
   background-image: linear-gradient(#111111, #111111);
   background-size: 0% 1px;
@@ -141,6 +141,30 @@ ul > li::before {
 
 .email-link:hover {
   background-size: 100% 1px;
+}
+
+/* Contact section's email/Instagram links: no underline-grow, a
+   quiet "→" that fades and slides in on hover instead. */
+.contact-link {
+  color: #111111 !important;
+  font-size: 16px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 200ms ease;
+}
+
+.contact-link::after {
+  content: "→";
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.contact-link:hover::after {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 .role-row {
@@ -166,13 +190,13 @@ ul > li::before {
 
 .role-title {
   color: #111111;
-  font-size: 18px;
+  font-size: 20px;
   transition: color 200ms ease;
 }
 
 .role-meta {
   color: #737373;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .role-row:hover .role-title {
@@ -181,7 +205,7 @@ ul > li::before {
 
 .role-action {
   color: #a3a3a3;
-  font-size: 13px;
+  font-size: 14px;
   transition: color 200ms ease, transform 200ms ease;
   display: inline-block;
 }
@@ -222,21 +246,21 @@ ul > li::before {
    labels/metadata, sans for the lead intro and body copy. */
 .info-label {
   font-family: "JetBrains Mono", "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.03em;
   color: #a3a3a3;
 }
 
 .info-micro {
   font-family: "JetBrains Mono", "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.03em;
   color: #a3a3a3;
   text-transform: uppercase;
 }
 
 .info-about {
-  font-size: clamp(18px, 1.3vw, 24px); /* matches .home-bio exactly */
+  font-size: clamp(18px, 1.3vw, 24px); /* matches .home-bio exactly — left untouched */
   line-height: 1.5;
   letter-spacing: -0.01em;
   color: #111111;
@@ -245,18 +269,18 @@ ul > li::before {
 }
 
 .info-heading {
-  font-size: 18px;
+  font-size: 20px;
   color: #111111;
 }
 
 .info-body {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.6;
   color: #222222;
 }
 
 .info-body-muted {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.6;
   color: #737373;
 }
@@ -275,6 +299,22 @@ ul > li::before {
 
 .home-clock {
   font-size: 1.0625rem; /* 17px — two sizes up from 13px */
+  white-space: nowrap;
+}
+
+/* The desktop bump (17/16px) is too wide for the footer's DXB/NYC
+   clocks and copyright to share one row at 390px — they wrapped
+   into 3 lines each. Step back down on mobile only; font-size itself
+   on desktop stays untouched per instruction. */
+@media (max-width: 767px) {
+  .home-nav-link,
+  .home-clock {
+    font-size: 0.8125rem; /* 13px */
+  }
+
+  .home-copyright {
+    font-size: 0.75rem; /* 12px */
+  }
 }
 
 /* The homepage's own intro statement — modest body-copy scale, not a

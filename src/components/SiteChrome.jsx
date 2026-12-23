@@ -44,7 +44,11 @@ function computeMetrics(isMobile) {
     CONTENT_TOP: isMobile ? HEADER_BAR + 20 : HEADER_BAR + 30, // where page body content starts on subpages, clearing the thin header bar
     navGap: isMobile ? 14 : 28,
     clockGap: isMobile ? 10 : 20,
-    bioMaxWidth: "38vw", // narrow enough that the statement wraps to two lines, not one
+    // Desktop: narrow enough that the statement wraps to two lines,
+    // not one, on an otherwise very wide screen. Mobile needs the
+    // opposite treatment — the viewport itself is already narrow, so
+    // the same vw fraction would wrap it into a dozen tiny lines.
+    bioMaxWidth: isMobile ? "82vw" : "38vw",
   };
 }
 

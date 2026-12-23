@@ -151,7 +151,7 @@ const cellStyle = { textAlign: "left", verticalAlign: "top", padding: "14px 20px
 
 function Table({ rows }) {
   return (
-    <table style={{ width: "100%", borderCollapse: "collapse", margin: "24px 0", fontSize: "clamp(13px, 1vw, 16px)" }}>
+    <table style={{ width: "100%", borderCollapse: "collapse", margin: "24px 0", fontSize: 16 }}>
       <thead>
         <tr>
           <th style={{ ...cellStyle, fontWeight: 600, borderBottom: "2px solid #111" }}>Purpose</th>
@@ -185,20 +185,15 @@ function Privacy() {
           paddingRight: MARGIN,
         }}
       >
-        <Link
-          to="/"
-          style={{ display: "inline-block", marginBottom: 32, fontSize: 14, color: "#777", textDecoration: "none" }}
-        >
+        <Link to="/" className="info-label" style={{ display: "inline-block", marginBottom: 32, textDecoration: "none" }}>
           &larr; Back
         </Link>
 
-        <h1 style={{ fontSize: "clamp(28px, 4vw, 44px)", margin: "0 0 32px" }}>Privacy Policy</h1>
+        <h1 style={{ fontSize: "clamp(24px, 3vw, 36px)", margin: "0 0 32px" }}>Privacy Policy</h1>
 
         <div style={{ marginBottom: 48 }}>
-          <div style={{ fontSize: 13, letterSpacing: "0.08em", textTransform: "uppercase", color: "#777", marginBottom: 12 }}>
-            Contents
-          </div>
-          <ol style={{ paddingLeft: 20, fontSize: 15, lineHeight: 1.9, color: "#333" }}>
+          <div className="info-micro" style={{ marginBottom: 12 }}>Contents</div>
+          <ol className="info-body" style={{ paddingLeft: 20, lineHeight: 1.9, color: "#333" }}>
             {SECTIONS.map((s) => (
               <li key={s.heading}>{s.heading}</li>
             ))}
@@ -207,18 +202,18 @@ function Privacy() {
 
         {SECTIONS.map((section) => (
           <section key={section.heading} style={{ marginBottom: 44 }}>
-            <h2 style={{ fontSize: "clamp(18px, 2vw, 24px)", margin: "0 0 16px" }}>{section.heading}</h2>
+            <h2 className="info-heading" style={{ margin: "0 0 16px" }}>{section.heading}</h2>
             {section.body.map(([sub, text], i) => (
               <div key={i} style={{ marginBottom: 14 }}>
-                {sub && <h3 style={{ fontSize: 16, margin: "0 0 6px" }}>{sub}</h3>}
-                <p style={{ fontSize: 16, lineHeight: 1.7, margin: 0, whiteSpace: "pre-line", color: "#222" }}>{text}</p>
+                {sub && <h3 className="info-body" style={{ fontWeight: 600, margin: "0 0 6px" }}>{sub}</h3>}
+                <p className="info-body" style={{ lineHeight: 1.7, margin: 0, whiteSpace: "pre-line" }}>{text}</p>
               </div>
             ))}
             {section.table1 && (
               <>
-                <h3 style={{ fontSize: 16, margin: "28px 0 4px" }}>Table 1: Personal Data Processing</h3>
+                <h3 className="info-body" style={{ fontWeight: 600, margin: "28px 0 4px" }}>Table 1: Personal Data Processing</h3>
                 <Table rows={TABLE_1} />
-                <h3 style={{ fontSize: 16, margin: "28px 0 4px" }}>Table 2: Special Category Data and Sensitive Personal Data Processing</h3>
+                <h3 className="info-body" style={{ fontWeight: 600, margin: "28px 0 4px" }}>Table 2: Special Category Data and Sensitive Personal Data Processing</h3>
                 <Table rows={TABLE_2} />
               </>
             )}
