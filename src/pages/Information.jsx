@@ -27,29 +27,22 @@ const PILLARS = [
   },
 ];
 
-const CLIENTS = [
-  ["3 Magazine", "Aman", "Bvlgari", "Cipriani"],
-  ["Columbia", "Harvey Nichols", "JA Resort", "Janu"],
-  ["Jumeirah", "Mastercard", "Nike", "NOE"],
-  ["One&Only", "Oysho", "Vogue Arabia"],
-];
-
 const DIVIDER = { borderTop: "1px solid #eaeaea", margin: "56px 0" };
 
 function Information() {
   const nyc = useClock("America/New_York");
   const dubai = useClock("Asia/Dubai");
   const [showContent, setShowContent] = useState(false);
-  const { MARGIN, CONTENT_TOP } = useChromeMetrics();
+  const { MARGIN, CONTENT_TOP, FOOTER_BAR } = useChromeMetrics();
 
   return (
     <div style={{ minHeight: "100vh", position: "relative", background: "#fff", fontFamily: FONT }}>
-      <SiteChrome onReady={() => setShowContent(true)} />
+      <SiteChrome onReady={() => setShowContent(true)} barColor="#fff" />
 
       <div
         style={{
           paddingTop: CONTENT_TOP,
-          paddingBottom: MARGIN,
+          paddingBottom: FOOTER_BAR + 24,
           paddingLeft: MARGIN,
           paddingRight: MARGIN,
           opacity: showContent ? 1 : 0,
@@ -65,7 +58,35 @@ function Information() {
 
         <div style={DIVIDER} />
 
-        {/* Row 2 — Pillars */}
+        {/* Row 2 — Contact */}
+        <div className="info-grid">
+          <div className="info-label">Contact</div>
+          <div>
+            <p className="info-body-muted" style={{ margin: "0 0 12px" }}>
+              For general inquiries and commissions, please email:
+            </p>
+            <a href="mailto:hello@onnaproduction.com" className="email-link">
+              hello@onnaproduction.com
+            </a>
+
+            <div className="contact-studios">
+              <div>
+                <div style={{ fontWeight: 600, color: "#111111", fontSize: 17, marginBottom: 4 }}>New York</div>
+                <div className="info-label">Brooklyn</div>
+                <div className="info-label">NYC {nyc}</div>
+              </div>
+              <div>
+                <div style={{ fontWeight: 600, color: "#111111", fontSize: 17, marginBottom: 4 }}>Dubai</div>
+                <div className="info-label">Business Bay</div>
+                <div className="info-label">DXB {dubai}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style={DIVIDER} />
+
+        {/* Row 3 — Pillars */}
         <div className="info-grid">
           <div className="info-label">Pillars</div>
           <div>
@@ -93,52 +114,6 @@ function Information() {
                   </div>
                 </div>
               ))}
-            </div>
-          </div>
-        </div>
-
-        <div style={DIVIDER} />
-
-        {/* Row 3 — Clients */}
-        <div className="info-grid">
-          <div className="info-label">Clients</div>
-          <div className="clients-grid">
-            {CLIENTS.map((col, i) => (
-              <div key={i}>
-                {col.map((name) => (
-                  <div key={name} className="client-name" style={{ lineHeight: 2 }}>
-                    {name}
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div style={DIVIDER} />
-
-        {/* Row 4 — Contact */}
-        <div className="info-grid">
-          <div className="info-label">Contact</div>
-          <div>
-            <p className="info-body-muted" style={{ margin: "0 0 12px" }}>
-              For general inquiries and commissions, please email:
-            </p>
-            <a href="mailto:hello@onnaproduction.com" className="email-link">
-              hello@onnaproduction.com
-            </a>
-
-            <div className="contact-studios">
-              <div>
-                <div style={{ fontWeight: 600, color: "#111111", fontSize: 17, marginBottom: 4 }}>New York</div>
-                <div className="info-label">Brooklyn</div>
-                <div className="info-label">NYC {nyc}</div>
-              </div>
-              <div>
-                <div style={{ fontWeight: 600, color: "#111111", fontSize: 17, marginBottom: 4 }}>Dubai</div>
-                <div className="info-label">Business Bay</div>
-                <div className="info-label">DXB {dubai}</div>
-              </div>
             </div>
           </div>
         </div>

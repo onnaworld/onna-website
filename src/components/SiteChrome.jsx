@@ -20,21 +20,30 @@ import { FONT } from "../font";
 export const BREAKPOINT = 767;
 
 function computeMetrics(isMobile) {
-  const MARGIN = isMobile ? 20 : 80;
-  const SIZE = isMobile ? 72 : 140;
+  const MARGIN = isMobile ? 16 : 48;
+  const SIZE = isMobile ? 36 : 52; // the O mark — slick and thin, not a hero-sized logo
+  const HEADER_BAR = isMobile ? 76 : 112;
+  const FOOTER_BAR = isMobile ? 64 : 84;
+  const oTop = (HEADER_BAR - SIZE) / 2 - (isMobile ? 10 : 14); // nudged up slightly so the nav line sits under it within the same bar, both roughly centered as a pair
   return {
     isMobile,
-    position: isMobile ? "absolute" : "fixed",
+    // Always fixed: the bar itself now has a real background (solid
+    // on every page but Home, which stays transparent) so it actually
+    // masks whatever scrolls underneath instead of raw text floating
+    // over content with nothing behind it.
+    position: "fixed",
     MARGIN,
     SIZE,
-    FOOTER_BOTTOM: isMobile ? 16 : 32, // the footer sits much closer to the edge than the header's MARGIN
-    DOT_SPACING: isMobile ? 12 : 20,
-    DOT_SIZE: isMobile ? 24 : 42,
-    TRAIL_GAP: isMobile ? 40 : 70,
-    HEADINGS_TOP: MARGIN + SIZE + (isMobile ? 28 : 56),
-    CONTENT_TOP: isMobile ? 200 : 420, // where page body content starts on subpages, clearing the header
-    navGap: isMobile ? 16 : 36,
-    clockGap: isMobile ? 12 : 24,
+    HEADER_BAR,
+    FOOTER_BAR,
+    oTop,
+    DOT_SPACING: isMobile ? 10 : 16,
+    DOT_SIZE: isMobile ? 20 : 32,
+    TRAIL_GAP: isMobile ? 32 : 56,
+    HEADINGS_TOP: oTop + SIZE + (isMobile ? 6 : 8), // nav sits just under the O within the thin bar
+    CONTENT_TOP: isMobile ? HEADER_BAR + 20 : HEADER_BAR + 30, // where page body content starts on subpages, clearing the thin header bar
+    navGap: isMobile ? 14 : 28,
+    clockGap: isMobile ? 10 : 20,
     bioMaxWidth: isMobile ? "58vw" : 1960,
   };
 }
@@ -92,7 +101,7 @@ function formatTime(timeZone) {
 }
 
 function RollSettleIntro({ onSettled, invert, metrics }) {
-  const { MARGIN, SIZE, DOT_SPACING, DOT_SIZE, TRAIL_GAP, position } = metrics;
+  const { MARGIN, SIZE, DOT_SPACING, DOT_SIZE, TRAIL_GAP, position, oTop } = metrics;
   const navigate = useNavigate();
   const [, setTick] = useState(0);
   const alreadySeenRef = useRef(
@@ -159,7 +168,7 @@ function RollSettleIntro({ onSettled, invert, metrics }) {
   }, []);
 
   const risenOrSettled = phase === "rising" || phase === "settled";
-  const top = risenOrSettled ? MARGIN : startRef.current.y - SIZE / 2;
+  const top = risenOrSettled ? oTop : startRef.current.y - SIZE / 2;
   const dotTop = startRef.current.y - DOT_SIZE / 2;
   const rotation = risenOrSettled ? 0 : rotationRef.current;
   const scale = phase === "bounce" ? "0.72,1.18" : "1,1";
@@ -227,34 +236,66 @@ function RollSettleIntro({ onSettled, invert, metrics }) {
 
 // textColor/blend let Home (over video) use white+difference while
 // subpages (over a plain white background) use plain black text.
-function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", invertO = false }) {
+// barColor: the thin header/footer bar's own fill — transparent on
+// Home (it has its own dark video + gradient doing this job), or
+// matching whatever the page's background actually is everywhere
+// else, so the bar genuinely hides scrolled content behind it instead
+// of a blur/fade trying to approximate that.
+function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", invertO = false, barColor = "#fff" }) {
   const { pathname } = useLocation();
   const [showChrome, setShowChrome] = useState(false);
   const dxb = useClock("Asia/Dubai");
   const nyc = useClock("America/New_York");
   const metrics = useChromeMetrics();
-  const { MARGIN, FOOTER_BOTTOM, HEADINGS_TOP, position, navGap, clockGap, bioMaxWidth } = metrics;
+  const { MARGIN, HEADER_BAR, FOOTER_BAR, HEADINGS_TOP, position, navGap, clockGap, bioMaxWidth } = metrics;
 
   const handleSettled = () => {
     setShowChrome(true);
     onReady?.();
   };
 
+  // A barely-there fade only in the last few px at each bar's inner
+  // edge — not the old blur wash, just enough to avoid a razor-hard
+  // cutoff on a bar that's otherwise flat, solid color.
+  const headerBarBg =
+    barColor === "transparent"
+      ? "transparent"
+      : `linear-gradient(to bottom, ${barColor} 0px, ${barColor} calc(100% - 6px), transparent 100%)`;
+  const footerBarBg =
+    barColor === "transparent"
+      ? "transparent"
+      : `linear-gradient(to top, ${barColor} 0px, ${barColor} calc(100% - 6px), transparent 100%)`;
+
   return (
     <>
       <RollSettleIntro onSettled={handleSettled} invert={invertO} metrics={metrics} />
 
-      {/* A single clean hairline above the footer — no blur/fade wash. */}
+      {/* Thin header bar — rolls with scroll, hides content behind it. */}
       <div
         aria-hidden="true"
         style={{
           position,
-          bottom: FOOTER_BOTTOM + 48,
-          left: MARGIN,
-          right: MARGIN,
-          borderTop: "1px solid rgba(0,0,0,0.1)",
-          opacity: showChrome ? 1 : 0,
-          transition: "opacity 450ms ease",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: HEADER_BAR,
+          background: headerBarBg,
+          pointerEvents: "none",
+          zIndex: 40,
+        }}
+      />
+
+      {/* Thin footer bar — same treatment, pinned to the bottom. */}
+      <div
+        aria-hidden="true"
+        style={{
+          position,
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: FOOTER_BAR,
+          background: footerBarBg,
+          pointerEvents: "none",
           zIndex: 40,
         }}
       />
@@ -290,61 +331,67 @@ function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", 
         ))}
       </div>
 
-      {/* Bottom-left: page-specific content (e.g. the homepage bio) sits
-          directly above the copyright line. */}
+      {/* Page-specific content (e.g. the homepage bio) sits above the
+          footer bar — it's multi-line, too tall to live inside a thin
+          bar, so only the single-line copyright/clocks/privacy go
+          inside that. */}
+      {leftExtra && (
+        <div
+          style={{
+            position,
+            bottom: FOOTER_BAR + 24,
+            left: MARGIN,
+            maxWidth: bioMaxWidth,
+            opacity: showChrome ? 1 : 0,
+            transition: "opacity 450ms ease",
+            zIndex: 50,
+          }}
+        >
+          {leftExtra}
+        </div>
+      )}
+
+      {/* Inside the footer bar: copyright on the left, clocks +
+          Privacy Policy on the right, vertically centered together. */}
       <div
         style={{
           position,
-          bottom: FOOTER_BOTTOM,
-          left: MARGIN,
-          maxWidth: bioMaxWidth,
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: FOOTER_BAR,
           display: "flex",
-          flexDirection: "column",
-          alignItems: "flex-start",
-          gap: 12,
+          alignItems: "center",
+          justifyContent: "space-between",
+          paddingInline: MARGIN,
           opacity: showChrome ? 1 : 0,
           transition: "opacity 450ms ease",
           zIndex: 50,
         }}
       >
-        {leftExtra}
         <div className="home-copyright" style={{ fontFamily: FONT, color: textColor, mixBlendMode: blend }}>
           <span style={{ fontFamily: "\"Helvetica Neue\", Helvetica, Arial, sans-serif" }}>&copy;</span> 2027 ONNA. All
           rights reserved
         </div>
-      </div>
 
-      {/* Bottom-right: clocks sit directly above Privacy Policy. */}
-      <div
-        style={{
-          position,
-          bottom: FOOTER_BOTTOM,
-          right: MARGIN,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "flex-end",
-          gap: 8,
-          opacity: showChrome ? 1 : 0,
-          transition: "opacity 450ms ease",
-          zIndex: 50,
-        }}
-      >
-        <div style={{ display: "flex", gap: clockGap, fontFamily: SYSTEM_FONT }}>
-          <span className="home-clock" style={{ color: textColor, mixBlendMode: blend }}>
-            DXB {dxb}
-          </span>
-          <span className="home-clock" style={{ color: textColor, mixBlendMode: blend }}>
-            NYC {nyc}
-          </span>
+        <div style={{ display: "flex", alignItems: "center", gap: clockGap * 1.4 }}>
+          <div style={{ display: "flex", gap: clockGap, fontFamily: SYSTEM_FONT }}>
+            <span className="home-clock" style={{ color: textColor, mixBlendMode: blend }}>
+              DXB {dxb}
+            </span>
+            <span className="home-clock" style={{ color: textColor, mixBlendMode: blend }}>
+              NYC {nyc}
+            </span>
+          </div>
+
+          <Link
+            to="/privacy"
+            className="home-nav-link home-link"
+            style={{ fontFamily: FONT, color: textColor, mixBlendMode: blend }}
+          >
+            Privacy Policy
+          </Link>
         </div>
-
-        <Link
-          to="/privacy"
-          className="home-nav-link home-link"
-          style={{ fontFamily: FONT, color: textColor, mixBlendMode: blend }}
-        >
-          Privacy Policy
-        </Link>
       </div>
     </>
   );

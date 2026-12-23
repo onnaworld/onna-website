@@ -290,10 +290,12 @@ img {
   font-size: 0.8125rem; /* 13px */
 }
 
-/* The homepage's own intro statement — a deliberately large, distinct
-   scale from the shared chrome above, so it keeps its own clamp(). */
+/* The homepage's own intro statement — modest body-copy scale, not a
+   hero headline. Keeps its own clamp() (distinct from the shared
+   chrome above) only so it can grow very slightly on a huge display. */
 .home-bio {
-  font-size: clamp(34px, 3.4vw, 64px);
+  font-size: clamp(18px, 1.3vw, 24px);
+  line-height: 1.5;
 }
 
 /* On a phone, the desktop clamp's 34px floor (meant to read as a big

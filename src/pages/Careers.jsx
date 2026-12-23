@@ -110,16 +110,16 @@ function RoleRow({ role, isOpen, onToggle }) {
 function Careers() {
   const [openIndex, setOpenIndex] = useState(null);
   const [showContent, setShowContent] = useState(false);
-  const { MARGIN, CONTENT_TOP } = useChromeMetrics();
+  const { MARGIN, CONTENT_TOP, FOOTER_BAR } = useChromeMetrics();
 
   return (
     <div style={{ minHeight: "100vh", position: "relative", background: "#fff", fontFamily: FONT }}>
-      <SiteChrome onReady={() => setShowContent(true)} />
+      <SiteChrome onReady={() => setShowContent(true)} barColor="#fff" />
 
       <div
         style={{
           paddingTop: CONTENT_TOP,
-          paddingBottom: MARGIN,
+          paddingBottom: FOOTER_BAR + 24,
           paddingLeft: MARGIN,
           paddingRight: MARGIN,
           opacity: showContent ? 1 : 0,

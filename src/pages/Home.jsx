@@ -26,6 +26,7 @@ function Home() {
         textColor="#fff"
         blend="difference"
         invertO
+        barColor="transparent"
         leftExtra={
           <p
             className="home-bio"
