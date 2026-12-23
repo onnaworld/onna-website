@@ -1,5 +1,5 @@
 import { useState } from "react";
-import SiteChrome, { MARGIN, CONTENT_TOP } from "../components/SiteChrome";
+import SiteChrome, { useChromeMetrics } from "../components/SiteChrome";
 
 // System font — avoids the Unica77 trial's missing glyphs (@, :, &, —)
 // found on the Privacy/Information pages.
@@ -110,6 +110,7 @@ function RoleRow({ role, isOpen, onToggle }) {
 function Careers() {
   const [openIndex, setOpenIndex] = useState(null);
   const [showContent, setShowContent] = useState(false);
+  const { MARGIN, CONTENT_TOP } = useChromeMetrics();
 
   return (
     <div style={{ minHeight: "100vh", position: "relative", background: "#fff", fontFamily: FONT }}>

@@ -6,36 +6,61 @@ import { FONT } from "../font";
 // footer), shared so every route is pixel-identical — no separate
 // "ONNA" wordmark anywhere (the home page doesn't show one either),
 // no permanent dotted line, same O placement/size, same margins.
+//
+// One breakpoint, reactive, shared by both CSS and JS. Previously the
+// mobile/desktop switch here was computed ONCE at module load from
+// window.innerWidth < 640, while ContactSheet's CSS media queries
+// used max-width:767px — two different thresholds that never agreed,
+// and a value that was frozen at first paint rather than responding
+// to an actual resize (a window dragged from iMac-width down to
+// laptop-width, or a device rotated, kept the chrome laid out for
+// whatever size the page happened to load at). useChromeMetrics below
+// is the single source of truth every page reads from, and it updates
+// live via matchMedia.
+export const BREAKPOINT = 767;
 
-// Computed once at module load (not reactive to resize, same tradeoff
-// RollSettleIntro already makes below) so every exported constant
-// that depends on viewport size is consistent across the whole app
-// from first paint — the chrome would otherwise be laid out for a
-// desktop screen even on a 375px phone.
-const IS_MOBILE = typeof window !== "undefined" && window.innerWidth < 640;
+function computeMetrics(isMobile) {
+  const MARGIN = isMobile ? 20 : 80;
+  const SIZE = isMobile ? 72 : 140;
+  return {
+    isMobile,
+    position: isMobile ? "absolute" : "fixed",
+    MARGIN,
+    SIZE,
+    FOOTER_BOTTOM: isMobile ? 16 : 32, // the footer sits much closer to the edge than the header's MARGIN
+    DOT_SPACING: isMobile ? 12 : 20,
+    DOT_SIZE: isMobile ? 24 : 42,
+    TRAIL_GAP: isMobile ? 40 : 70,
+    HEADINGS_TOP: MARGIN + SIZE + (isMobile ? 28 : 56),
+    CONTENT_TOP: isMobile ? 200 : 420, // where page body content starts on subpages, clearing the header
+    navGap: isMobile ? 16 : 36,
+    clockGap: isMobile ? 12 : 24,
+    bioMaxWidth: isMobile ? "58vw" : 1960,
+  };
+}
 
-// Desktop's nav/footer stay pinned to the viewport on purpose (no
-// fade/blur behind them any more, by explicit request — they're meant
-// to sit over whatever scrolls underneath in that big empty margin).
-// On mobile there is no such margin: the viewport is short relative
-// to the content, so a truly fixed header/footer would overlap body
-// copy and images on nearly every scroll position, not just at an
-// edge case. Scrolling them away with the page instead is the
-// standard mobile pattern and needs no blur to solve the same
-// problem differently.
-const CHROME_POSITION = IS_MOBILE ? "absolute" : "fixed";
+// Every page (SiteChrome itself included) calls this instead of
+// importing static constants, so every one of them re-renders
+// together, in sync, on the same live breakpoint, the instant the
+// window crosses it — in Chrome, Safari, or anywhere else, at any
+// size from a phone up through an iMac.
+export function useChromeMetrics() {
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== "undefined" && window.innerWidth <= BREAKPOINT
+  );
+  useEffect(() => {
+    const mq = window.matchMedia(`(max-width: ${BREAKPOINT}px)`);
+    const onChange = (e) => setIsMobile(e.matches);
+    mq.addEventListener("change", onChange);
+    setIsMobile(mq.matches); // in case it changed between the initial state and this effect running
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  return computeMetrics(isMobile);
+}
 
-export const MARGIN = IS_MOBILE ? 20 : 80;
-const FOOTER_BOTTOM = IS_MOBILE ? 16 : 32; // the footer sits much closer to the edge than the header's MARGIN
-const SIZE = IS_MOBILE ? 72 : 140;
 const SPEED = 1500; // px/s during the roll
-const DOT_SPACING = IS_MOBILE ? 12 : 20;
-const DOT_SIZE = IS_MOBILE ? 24 : 42;
-const TRAIL_GAP = IS_MOBILE ? 40 : 70;
 const BOUNCE_MS = 220;
 const RISE_MS = 550; // bounce -> rises to the corner, upright
-export const HEADINGS_TOP = MARGIN + SIZE + (IS_MOBILE ? 28 : 56);
-export const CONTENT_TOP = IS_MOBILE ? 200 : 420; // where page body content starts on subpages, clearing the header
 const MAX_DT = 40;
 const SEEN_KEY = "onna-intro-seen"; // sessionStorage — one play per browser session, site-wide
 
@@ -66,7 +91,8 @@ function formatTime(timeZone) {
   }
 }
 
-function RollSettleIntro({ onSettled, invert }) {
+function RollSettleIntro({ onSettled, invert, metrics }) {
+  const { MARGIN, SIZE, DOT_SPACING, DOT_SIZE, TRAIL_GAP, position } = metrics;
   const navigate = useNavigate();
   const [, setTick] = useState(0);
   const alreadySeenRef = useRef(
@@ -150,7 +176,7 @@ function RollSettleIntro({ onSettled, invert }) {
   return (
     <div
       aria-hidden="true"
-      style={{ position: CHROME_POSITION, inset: 0, overflow: "hidden", pointerEvents: "none", zIndex: 50 }}
+      style={{ position, inset: 0, overflow: "hidden", pointerEvents: "none", zIndex: 50 }}
     >
       {dots.map((dx, i) => (
         <img
@@ -206,6 +232,8 @@ function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", 
   const [showChrome, setShowChrome] = useState(false);
   const dxb = useClock("Asia/Dubai");
   const nyc = useClock("America/New_York");
+  const metrics = useChromeMetrics();
+  const { MARGIN, FOOTER_BOTTOM, HEADINGS_TOP, position, navGap, clockGap, bioMaxWidth } = metrics;
 
   const handleSettled = () => {
     setShowChrome(true);
@@ -214,13 +242,13 @@ function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", 
 
   return (
     <>
-      <RollSettleIntro onSettled={handleSettled} invert={invertO} />
+      <RollSettleIntro onSettled={handleSettled} invert={invertO} metrics={metrics} />
 
       {/* A single clean hairline above the footer — no blur/fade wash. */}
       <div
         aria-hidden="true"
         style={{
-          position: CHROME_POSITION,
+          position,
           bottom: FOOTER_BOTTOM + 48,
           left: MARGIN,
           right: MARGIN,
@@ -233,11 +261,11 @@ function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", 
 
       <div
         style={{
-          position: CHROME_POSITION,
+          position,
           top: HEADINGS_TOP,
           right: MARGIN,
           display: "flex",
-          gap: IS_MOBILE ? 16 : 36,
+          gap: navGap,
           fontFamily: FONT,
           opacity: showChrome ? 1 : 0,
           transition: "opacity 450ms ease",
@@ -266,10 +294,10 @@ function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", 
           directly above the copyright line. */}
       <div
         style={{
-          position: CHROME_POSITION,
+          position,
           bottom: FOOTER_BOTTOM,
           left: MARGIN,
-          maxWidth: IS_MOBILE ? "58vw" : 1960,
+          maxWidth: bioMaxWidth,
           display: "flex",
           flexDirection: "column",
           alignItems: "flex-start",
@@ -289,7 +317,7 @@ function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", 
       {/* Bottom-right: clocks sit directly above Privacy Policy. */}
       <div
         style={{
-          position: CHROME_POSITION,
+          position,
           bottom: FOOTER_BOTTOM,
           right: MARGIN,
           display: "flex",
@@ -301,7 +329,7 @@ function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", 
           zIndex: 50,
         }}
       >
-        <div style={{ display: "flex", gap: IS_MOBILE ? 12 : 24, fontFamily: SYSTEM_FONT }}>
+        <div style={{ display: "flex", gap: clockGap, fontFamily: SYSTEM_FONT }}>
           <span className="home-clock" style={{ color: textColor, mixBlendMode: blend }}>
             DXB {dxb}
           </span>

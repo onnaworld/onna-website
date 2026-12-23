@@ -1,9 +1,10 @@
 import { useState } from "react";
-import SiteChrome, { CONTENT_TOP } from "../components/SiteChrome";
+import SiteChrome, { useChromeMetrics } from "../components/SiteChrome";
 import ContactSheet from "../components/ContactSheet";
 
 function Work() {
   const [showContent, setShowContent] = useState(false);
+  const { CONTENT_TOP, isMobile } = useChromeMetrics();
 
   return (
     <div style={{ minHeight: "100vh", position: "relative", background: "#fff" }}>
@@ -15,7 +16,7 @@ function Work() {
           maxWidth: 1440,
           margin: "0 auto",
           paddingTop: CONTENT_TOP,
-          paddingBottom: 140, // clears the now-compact fixed footer
+          paddingBottom: isMobile ? 80 : 140, // clears the now-compact fixed footer
           paddingInline: "clamp(24px, 4vw, 64px)",
           opacity: showContent ? 1 : 0,
           transform: showContent ? "translateY(0)" : "translateY(24px)",

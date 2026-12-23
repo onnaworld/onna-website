@@ -1,5 +1,5 @@
 import { useState } from "react";
-import SiteChrome, { useClock, MARGIN, CONTENT_TOP } from "../components/SiteChrome";
+import SiteChrome, { useClock, useChromeMetrics } from "../components/SiteChrome";
 
 // Content here includes &, @, and : — the Unica77 trial font is missing
 // proper glyphs for those (they render as a stray bullet), same issue
@@ -40,6 +40,7 @@ function Information() {
   const nyc = useClock("America/New_York");
   const dubai = useClock("Asia/Dubai");
   const [showContent, setShowContent] = useState(false);
+  const { MARGIN, CONTENT_TOP } = useChromeMetrics();
 
   return (
     <div style={{ minHeight: "100vh", position: "relative", background: "#fff", fontFamily: FONT }}>
