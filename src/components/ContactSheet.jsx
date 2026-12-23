@@ -17,7 +17,7 @@ const FILL = { position: "absolute", inset: 0, width: "100%", height: "100%", ob
 
 // Cache-buster: bump whenever an existing /work file is replaced under
 // the same name, so browsers holding the old copy fetch the new one.
-const ASSET_VERSION = "4";
+const ASSET_VERSION = "5";
 const bust = (url) => `${url}?v=${ASSET_VERSION}`;
 
 function useInView(ref, rootMargin, once) {
@@ -231,12 +231,12 @@ export const PROJECTS = [
     year: null,
     featured: true,
     // Phone portrait, fair-isle + One World Trade Center diptych as a wide
-    // tile, then two portraits: black bomber, grey puffer crossing.
+    // tile, then two portraits: black bomber, brown tracksuit + yoga mat crossing.
     frames: [
       { src: "/work/oysho/1.jpg", aspect: 964 / 1398, orientation: "portrait" },
       { src: "/work/oysho/2.jpg", aspect: 1800 / 1308, orientation: "portrait", span: 2 },
       { src: "/work/oysho/3.jpg", aspect: 804 / 1172, orientation: "portrait" },
-      { src: "/work/oysho/4.jpg", aspect: 963 / 1400, orientation: "portrait" },
+      { src: "/work/oysho/4.jpg", aspect: 882 / 1282, orientation: "portrait" },
     ],
   },
   {
