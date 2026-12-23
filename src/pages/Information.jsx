@@ -8,9 +8,6 @@ import EmailLink from "../components/EmailLink";
 // content instead.
 const FONT = "\"Helvetica Neue\", Helvetica, Arial, sans-serif";
 
-// Distinct from the homepage bio (which already introduces who ONNA is),
-// this one is about how the studio works.
-const ABOUT = `We turn ambitious ideas into finished work. ONNA leads every production from first budget to final delivery, pairing a trusted network of crews, talent and locations across the Gulf, the United States and beyond with the calm, exacting process that the world's leading luxury and hospitality brands expect.`;
 
 // Registered entities, shown beneath the About copy.
 const ENTITIES = [
@@ -62,7 +59,6 @@ function Information() {
         <div className="info-grid">
           <div className="strip-label">01. About</div>
           <div>
-            <p className="info-about">{ABOUT}</p>
             <div className="entities">
               {ENTITIES.map((e) => (
                 <div key={e.city}>

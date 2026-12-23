@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { useChromeMetrics } from "./SiteChrome";
 
 // Every tile's image or motion clip. Motion frames are small looping
 // MP4s (roughly 25x lighter than the GIFs they replaced) with a JPG
@@ -16,7 +17,7 @@ const FILL = { position: "absolute", inset: 0, width: "100%", height: "100%", ob
 
 // Cache-buster: bump whenever an existing /work file is replaced under
 // the same name, so browsers holding the old copy fetch the new one.
-const ASSET_VERSION = "2";
+const ASSET_VERSION = "3";
 const bust = (url) => `${url}?v=${ASSET_VERSION}`;
 
 function useInView(ref, rootMargin, once) {
@@ -229,14 +230,12 @@ export const PROJECTS = [
     location: "New York",
     year: null,
     featured: true,
-    // Stills at 4:5, with the landscape diptych (fair-isle knit + One
-    // World Trade Center) as one wide tile across columns 2-3. Four
-    // different looks: cream jacket, fair-isle, leopard, grey puffer.
+    // Phone portrait, then two landscape diptychs as wide tiles:
+    // fair-isle + One World Trade Center, and the red jumper + 401 Broadway.
     frames: [
-      { src: "/work/oysho/1.jpg", aspect: 963 / 1400, orientation: "portrait" },
+      { src: "/work/oysho/1.jpg", aspect: 964 / 1398, orientation: "portrait" },
       { src: "/work/oysho/2.jpg", aspect: 1800 / 1308, orientation: "portrait", span: 2 },
-      { src: "/work/oysho/3.jpg", aspect: 963 / 1400, orientation: "portrait" },
-      { src: "/work/oysho/4.jpg", aspect: 963 / 1400, orientation: "portrait" },
+      { src: "/work/oysho/3.jpg", aspect: 960 / 700, orientation: "portrait", span: 2 },
     ],
   },
   {
@@ -454,7 +453,12 @@ function Frame({ number, marked, hovered, dimmed, src, orientation = "landscape"
 function Strip({ index, project }) {
   const [marked, setMarked] = useState(MARK_PATTERN[index % MARK_PATTERN.length]);
   const [hoveredIndex, setHoveredIndex] = useState(null);
-  const frames = project.frames.length ? project.frames : PLACEHOLDER_FRAMES;
+  const { isMobile } = useChromeMetrics();
+  const allFrames = project.frames.length ? project.frames : PLACEHOLDER_FRAMES;
+  // No horizontal scrolling on mobile — fit to width instead, even if
+  // that means streamlining down to just the one marked frame. Tap it
+  // to cycle to the next one.
+  const frames = isMobile ? [allFrames[marked]] : allFrames;
 
   return (
     <motion.div
@@ -474,23 +478,27 @@ function Strip({ index, project }) {
 
       {/* Right track: the frame grid — 5 columns normally, but a
           project with fewer real frames (e.g. Vogue Covers, 4) gets
-          that many columns instead of a dangling empty one. */}
-      <div className="ws-frames" style={{ "--cols": frames.reduce((n, f) => n + (f.span || 1), 0) }}>
-        {frames.map((frame, i) => (
-          <Frame
-            key={i}
-            number={`${String(index + 1).padStart(2, "0")}.${i + 1}`}
-            marked={marked === i}
-            hovered={hoveredIndex === i}
-            dimmed={hoveredIndex !== null && hoveredIndex !== i}
-            src={frame.src}
-            orientation={frame.orientation}
-            span={frame.span}
-            onClick={() => setMarked(i)}
-            onHoverStart={() => setHoveredIndex(i)}
-            onHoverEnd={() => setHoveredIndex(null)}
-          />
-        ))}
+          that many columns instead of a dangling empty one. On mobile
+          it's a single full-width tile instead. */}
+      <div className="ws-frames" style={{ "--cols": isMobile ? 1 : frames.reduce((n, f) => n + (f.span || 1), 0) }}>
+        {frames.map((frame, i) => {
+          const realIndex = isMobile ? marked : i;
+          return (
+            <Frame
+              key={isMobile ? "mobile" : i}
+              number={`${String(index + 1).padStart(2, "0")}.${realIndex + 1}`}
+              marked={!isMobile && marked === i}
+              hovered={hoveredIndex === i}
+              dimmed={hoveredIndex !== null && hoveredIndex !== i}
+              src={frame.src}
+              orientation={frame.orientation}
+              span={isMobile ? 1 : frame.span}
+              onClick={() => (isMobile ? setMarked((marked + 1) % allFrames.length) : setMarked(i))}
+              onHoverStart={() => setHoveredIndex(i)}
+              onHoverEnd={() => setHoveredIndex(null)}
+            />
+          );
+        })}
       </div>
     </motion.div>
   );
@@ -504,6 +512,9 @@ function Strip({ index, project }) {
 function ArchiveRow({ item, index, isOpen, onToggle }) {
   const hasFrames = item.frames.length > 0;
   const tileAspect = item.stills ? 4 / 5 : LANDSCAPE;
+  const { isMobile } = useChromeMetrics();
+  // No horizontal scrolling on mobile — just the first frame, full width.
+  const frames = isMobile ? item.frames.slice(0, 1) : item.frames;
 
   return (
     <div
@@ -511,7 +522,7 @@ function ArchiveRow({ item, index, isOpen, onToggle }) {
       onClick={hasFrames ? onToggle : undefined}
     >
       <div
-        className="ws-archive-row"
+        className="ws-archive-row ws-archive-data"
         style={{
           alignItems: "baseline",
           padding: "10px 0",
@@ -539,19 +550,19 @@ function ArchiveRow({ item, index, isOpen, onToggle }) {
                   display: "grid",
                   // Columns = total spans, so a wide (span 2) landscape
                   // still sits on the same row as the 4:5 stills.
-                  gridTemplateColumns: `repeat(${item.frames.reduce((n, f) => n + (f.span || 1), 0)}, minmax(0, 1fr))`,
+                  gridTemplateColumns: `repeat(${isMobile ? 1 : item.frames.reduce((n, f) => n + (f.span || 1), 0)}, minmax(0, 1fr))`,
                   gap: 10,
                   paddingBottom: 8,
                 }}
               >
-                {item.frames.map((frame, i) => (
+                {frames.map((frame, i) => (
                   <div
                     key={i}
                     style={{
                       width: "100%",
                       // A spanning tile stretches to the row height its
                       // neighbours' aspect sets instead of its own.
-                      ...(frame.span > 1 ? { gridColumn: `span ${frame.span}` } : { aspectRatio: tileAspect }),
+                      ...(!isMobile && frame.span > 1 ? { gridColumn: `span ${frame.span}` } : { aspectRatio: tileAspect }),
                       overflow: "hidden",
                       boxSizing: "border-box",
                     }}

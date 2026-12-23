@@ -367,43 +367,20 @@ ul > li::before {
   }
 }
 
-/* The 5-frame contact-sheet grid. Squeezing 5 columns into a 375px
-   screen would make each tile ~60px wide — unusable. Below 768px it
-   becomes a horizontally swipeable filmstrip instead: each frame
-   sized to a comfortable fraction of the viewport, snapping as you
-   scroll, so every frame is still individually legible. */
+/* The 5-frame contact-sheet grid. No horizontal scrolling on mobile —
+   Strip/ArchiveRow (ContactSheet.jsx) already cut the frame set down
+   to a single tile below 768px via useChromeMetrics' isMobile, so
+   --cols is 1 there and this grid just renders one full-width box;
+   no separate mobile CSS override needed. */
 .ws-frames {
   display: grid;
   grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr));
   gap: 12px;
 }
 
-@media (max-width: 767px) {
-  .ws-frames {
-    display: flex;
-    gap: 10px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: 6px;
-    margin: 0 -24px;
-    padding-inline: 24px;
-  }
-  .ws-frame-tile {
-    flex: 0 0 62vw;
-    scroll-snap-align: start;
-  }
-}
-
 /* The Archive index table: real tabular data (title/discipline/
-   location), so it scrolls horizontally on a phone rather than
-   wrapping into something misaligned — each column keeps a sane
-   minimum width and the row becomes swipeable. */
-.ws-archive-scroll {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
+   location). Desktop keeps the aligned-column row; below 768px it
+   stacks into a small card instead of scrolling sideways. */
 .ws-archive-row {
   display: grid;
   grid-template-columns: 0.5fr 2fr 1.4fr 1fr 0.6fr;
@@ -411,19 +388,42 @@ ul > li::before {
 }
 
 @media (max-width: 767px) {
-  .ws-archive-row {
-    grid-template-columns: 32px minmax(160px, 1.5fr) minmax(120px, 1fr) minmax(90px, 1fr) minmax(70px, 0.6fr);
-    column-gap: 16px;
-    width: max-content;
-    min-width: 100%;
+  .ws-archive-row.ws-archive-data {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      "index title title"
+      ".     meta  action";
+    row-gap: 4px;
+    column-gap: 10px;
   }
-}
-
-/* A frame spanning two columns (e.g. Yasmin Mansour's wide shot) keeps
-   double width in the mobile swipe strip too. */
-@media (max-width: 767px) {
-  .ws-frame-tile.ws-frame-wide {
-    flex: 0 0 calc(124vw + 10px);
+  .ws-archive-row.ws-archive-data > *:nth-child(1) {
+    grid-area: index;
+  }
+  .ws-archive-row.ws-archive-data > *:nth-child(2) {
+    grid-area: title;
+  }
+  .ws-archive-row.ws-archive-data > *:nth-child(5) {
+    grid-area: action;
+    justify-self: end;
+  }
+  /* Discipline + Location combine onto one muted meta line instead of
+     their own aligned columns — there's no width to spare for those
+     as separate columns once the row isn't scrolling sideways. */
+  .ws-archive-row.ws-archive-data > *:nth-child(3),
+  .ws-archive-row.ws-archive-data > *:nth-child(4) {
+    grid-area: meta;
+    display: inline;
+  }
+  .ws-archive-row.ws-archive-data > *:nth-child(3)::after {
+    content: " | ";
+  }
+  /* The header row (Index/Title/Discipline/Location/Assets) has no
+     title/location data to combine — keep its five labels on one
+     wrapping line instead. */
+  .ws-archive-row.ws-archive-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
   }
 }
 
@@ -434,7 +434,6 @@ ul > li::before {
   grid-template-columns: repeat(2, minmax(0, max-content));
   column-gap: 64px;
   row-gap: 28px;
-  margin-top: 36px;
 }
 
 @media (max-width: 767px) {
