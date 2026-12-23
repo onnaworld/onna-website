@@ -33,9 +33,9 @@ const ROLES = [
   {
     title: "Producer",
     location: "Dubai",
-    type: "Freelance",
+    type: "Full Time",
     overview:
-      "We are looking for a seasoned Freelance Producer based in Dubai to execute luxury, hospitality, fashion, and commercial shoots across the UAE and wider GCC. You will bridge international creative standards with sharp local ground execution.",
+      "We are looking for a seasoned Producer based in Dubai to execute luxury, hospitality, fashion, and commercial shoots across the UAE and wider GCC. You will bridge international creative standards with sharp local ground execution.",
     responsibilities: [
       "Manage full-service production budgets, schedules, permits, and customs/carnet logistics across the UAE & GCC.",
       "Assemble trusted local and international crew, casting, locations, and equipment packages.",
