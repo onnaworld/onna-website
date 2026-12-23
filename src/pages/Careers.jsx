@@ -13,7 +13,7 @@ const ROLES = [
     location: "New York",
     type: "Freelance",
     overview:
-      "We are looking for an experienced, detail-obsessed Freelance Producer to lead end-to-end commercial, editorial, and hospitality productions across New York and the US. You will work directly with the Executive Producer to deliver seamless, high-craft shoots on budget and on schedule.",
+      "We are looking for an experienced Freelance Producer to lead end-to-end commercial, editorial, and hospitality productions across New York and the US. You will work directly with the Executive Producer to deliver seamless, high-craft shoots on budget and on schedule.",
     responsibilities: [
       "Build and manage production budgets, schedules, call sheets, and vendor contracts.",
       "Source and book crew, talent, locations, equipment, and permitting across New York and tri-state.",

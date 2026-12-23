@@ -18,12 +18,12 @@ const PILLARS = [
   {
     offer: "Editorial",
     description: "Story-driven visual content built for print, digital, and cultural platforms.",
-    services: ["Content & Editorial", "Concept Development", "Talent Production", "Branded Content", "Still Life & Motion"],
+    services: ["Content & Editorial", "Concept Development", "Talent Casting", "Branded Content", "Stills & Motion"],
   },
   {
     offer: "Cross-Market",
     description: "Seamless execution built to scale and translate across international territories.",
-    services: ["Global Line Production", "Multi-Market Localization", "Unit & Crew Management", "Budgeting & Logistics", "Permitting & Insurance"],
+    services: ["Global Production", "Multi-Market Localization", "Cultural Consultancy", "Unit & Crew Management", "Budgeting & Logistics", "Permitting & Insurance"],
   },
 ];
 

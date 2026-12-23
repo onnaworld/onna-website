@@ -97,8 +97,14 @@ export const PROJECTS = [
     category: "Hospitality",
     location: "New York",
     year: null,
-    featured: false,
-    frames: [], // real frames pending
+    featured: true,
+    frames: [
+      { src: "/work/aman-new-york/1.gif", aspect: LANDSCAPE },
+      { src: "/work/aman-new-york/2.gif", aspect: LANDSCAPE },
+      { src: "/work/aman-new-york/3.gif", aspect: LANDSCAPE },
+      { src: "/work/aman-new-york/4.gif", aspect: LANDSCAPE },
+      { src: "/work/aman-new-york/5.gif", aspect: LANDSCAPE },
+    ],
   },
   {
     slug: "oysho-new-york",
@@ -185,9 +191,9 @@ export const PROJECTS = [
 // production stills/clips, not finished cover artwork.
 const COVERS = [
   { slug: "vogue-arabia-march-en", title: "Vogue Arabia, March 2025", src: "/work/covers/vogue-arabia-march-en.jpg" },
-  { slug: "vogue-arabia-march-ar", title: "Vogue Arabia, March 2025", src: "/work/covers/vogue-arabia-march-ar.jpg" },
+  { slug: "vogue-arabia-march-ar", title: null, src: "/work/covers/vogue-arabia-march-ar.jpg" },
   { slug: "vogue-arabia-april-en", title: "Vogue Arabia, April 2025", src: "/work/covers/vogue-arabia-april-en.jpg" },
-  { slug: "vogue-arabia-april-ar", title: "Vogue Arabia, April 2025", src: "/work/covers/vogue-arabia-april-ar.jpg" },
+  { slug: "vogue-arabia-april-ar", title: null, src: "/work/covers/vogue-arabia-april-ar.jpg" },
 ];
 
 // Secondary credits — no strip of their own, listed in the tabular
@@ -383,18 +389,20 @@ function CoversShelf() {
                 style={{ width: "100%", height: "100%", objectFit: "cover" }}
               />
             </div>
-            <div
-              style={{
-                marginTop: 6,
-                fontFamily: MONO,
-                fontSize: 11,
-                letterSpacing: "0.03em",
-                color: "#111",
-                textTransform: "uppercase",
-              }}
-            >
-              {cover.title}
-            </div>
+            {cover.title && (
+              <div
+                style={{
+                  marginTop: 6,
+                  fontFamily: MONO,
+                  fontSize: 11,
+                  letterSpacing: "0.03em",
+                  color: "#111",
+                  textTransform: "uppercase",
+                }}
+              >
+                {cover.title}
+              </div>
+            )}
             {cover.creditLine && (
               <div
                 style={{
