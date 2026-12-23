@@ -95,7 +95,17 @@ export const PROJECTS = [
       "/work/cipriani/5.jpg",
     ],
   },
-  { title: "Mastercard × SailGP, Luís Figo" },
+  {
+    title: "Mastercard × SailGP, Luís Figo",
+    aspects: [LANDSCAPE, LANDSCAPE, LANDSCAPE, LANDSCAPE, LANDSCAPE], // matches the real clips' native 16:9 closely enough
+    media: [
+      "/work/mastercard/1.gif",
+      "/work/mastercard/2.gif",
+      "/work/mastercard/3.gif",
+      "/work/mastercard/4.gif",
+      "/work/mastercard/5.gif",
+    ],
+  },
   { title: "JA Resort, Maldives & Dubai" },
   { title: "Jumeirah, Al Bahar Villas" },
   { title: "The Cliffs" },
