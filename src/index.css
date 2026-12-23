@@ -28,17 +28,51 @@ img {
   display: block;
 }
 
+/* Every plain bullet list site-wide gets the O mark as its marker
+   instead of a browser disc. */
+ul {
+  list-style: none;
+}
+
+ul > li {
+  position: relative;
+  padding-left: 22px;
+}
+
+ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 9px;
+  height: 9px;
+  background-image: url("/onna-mark.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
 
 /* Desktop/laptop (1024px+): 4-column architectural grid. Label in
    column 1, content spans the remaining 3 columns. */
 .info-grid {
   display: grid;
   grid-template-columns: minmax(120px, 0.9fr) minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr);
-  column-gap: 40px;
+  column-gap: 24px;
 }
 
 .info-grid > *:nth-child(2) {
   grid-column: 2 / -1;
+}
+
+/* The section label itself (About/Contact/Pillars/Open Roles/General)
+   — right-aligned and uppercase so it reads as a tight, shifted-right
+   label sitting close to its content, not a loose left-hung word.
+   Scoped to the grid's own direct child so it doesn't catch the
+   unrelated nested .info-label uses (Brooklyn/Business Bay/clocks). */
+.info-grid > .info-label {
+  text-align: right;
+  text-transform: uppercase;
 }
 
 /* Tablet (768-1023px): 2-column — label/meta left, content right. */
@@ -70,7 +104,7 @@ img {
 .pillar-row {
   color: #111111;
   transition: color 200ms ease;
-  cursor: default;
+  cursor: url("/onna-cursor.png") 8 8, default;
 }
 
 /* Three columns of running text (offer/description/services) have no
@@ -87,20 +121,6 @@ img {
   }
 }
 
-.clients-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: 40px;
-  row-gap: 16px;
-}
-
-@media (max-width: 767px) {
-  .clients-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 24px;
-  }
-}
-
 .pillars:hover .pillar-row {
   color: #a3a3a3;
 }
@@ -109,19 +129,9 @@ img {
   color: #111111;
 }
 
-.client-name {
-  color: #111111;
-  font-size: 16px;
-  transition: color 200ms ease;
-}
-
-.client-name:hover {
-  color: #737373;
-}
-
 .email-link {
   color: #111111 !important;
-  font-size: 16px;
+  font-size: 14px;
   text-decoration: none;
   background-image: linear-gradient(#111111, #111111);
   background-size: 0% 1px;
@@ -135,7 +145,7 @@ img {
 }
 
 .role-row {
-  cursor: pointer;
+  cursor: url("/onna-cursor.png") 8 8, pointer;
 }
 
 /* 3-column, matching Information's Pillars sub-grid exactly (Role
@@ -157,13 +167,13 @@ img {
 
 .role-title {
   color: #111111;
-  font-size: 20px;
+  font-size: 18px;
   transition: color 200ms ease;
 }
 
 .role-meta {
   color: #737373;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .role-row:hover .role-title {
@@ -172,7 +182,7 @@ img {
 
 .role-action {
   color: #a3a3a3;
-  font-size: 14px;
+  font-size: 13px;
   transition: color 200ms ease, transform 200ms ease;
   display: inline-block;
 }
@@ -213,22 +223,22 @@ img {
    labels/metadata, sans for the lead intro and body copy. */
 .info-label {
   font-family: "JetBrains Mono", "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
-  font-size: 15px;
+  font-size: 13px;
   letter-spacing: 0.03em;
   color: #a3a3a3;
 }
 
 .info-micro {
   font-family: "JetBrains Mono", "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
-  font-size: 13px;
+  font-size: 12px;
   letter-spacing: 0.03em;
   color: #a3a3a3;
   text-transform: uppercase;
 }
 
 .info-about {
-  font-size: clamp(24px, 1.8vw, 32px);
-  line-height: 1.35;
+  font-size: clamp(18px, 1.3vw, 24px); /* matches .home-bio exactly */
+  line-height: 1.5;
   letter-spacing: -0.01em;
   color: #111111;
   max-width: 68ch;
@@ -236,42 +246,20 @@ img {
 }
 
 .info-heading {
-  font-size: 20px;
+  font-size: 18px;
   color: #111111;
 }
 
 .info-body {
-  font-size: 16px;
+  font-size: 14px;
   line-height: 1.6;
   color: #222222;
 }
 
 .info-body-muted {
-  font-size: 16px;
+  font-size: 14px;
   line-height: 1.6;
   color: #737373;
-}
-
-.contact-studios {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  row-gap: 32px;
-  max-width: 540px;
-  margin-top: 32px;
-}
-
-@media (min-width: 640px) {
-  .contact-studios {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 64px;
-    row-gap: 0;
-  }
-}
-
-@media (min-width: 1024px) {
-  .contact-studios {
-    column-gap: 96px;
-  }
 }
 
 /* Fixed-chrome typography — explicit px, not vw. vw-based clamp()

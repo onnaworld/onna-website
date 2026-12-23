@@ -185,9 +185,9 @@ export const PROJECTS = [
 // production stills/clips, not finished cover artwork.
 const COVERS = [
   { slug: "vogue-arabia-march-en", title: "Vogue Arabia, March 2025", src: "/work/covers/vogue-arabia-march-en.jpg" },
-  { slug: "vogue-arabia-march-ar", title: "Vogue Arabia, March 2025 — Arabic", src: "/work/covers/vogue-arabia-march-ar.jpg" },
+  { slug: "vogue-arabia-march-ar", title: "Vogue Arabia, March 2025", src: "/work/covers/vogue-arabia-march-ar.jpg" },
   { slug: "vogue-arabia-april-en", title: "Vogue Arabia, April 2025", src: "/work/covers/vogue-arabia-april-en.jpg" },
-  { slug: "vogue-arabia-april-ar", title: "Vogue Arabia, April 2025 — Arabic", src: "/work/covers/vogue-arabia-april-ar.jpg" },
+  { slug: "vogue-arabia-april-ar", title: "Vogue Arabia, April 2025", src: "/work/covers/vogue-arabia-april-ar.jpg" },
 ];
 
 // Secondary credits — no strip of their own, listed in the tabular
@@ -361,7 +361,7 @@ function CoversShelf() {
           whiteSpace: "nowrap",
         }}
       >
-        Selected Covers
+        Vogue Covers
       </div>
 
       <div className="ws-covers" style={{ "--cols": COVERS.length }}>

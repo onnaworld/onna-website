@@ -11,7 +11,7 @@ const ROLES = [
   {
     title: "Freelance Producer",
     location: "New York",
-    type: "Freelance / Project-Based",
+    type: "Freelance",
     overview:
       "We are looking for an experienced, detail-obsessed Freelance Producer to lead end-to-end commercial, editorial, and hospitality productions across New York and the US. You will work directly with the Executive Producer to deliver seamless, high-craft shoots on budget and on schedule.",
     responsibilities: [
@@ -32,7 +32,7 @@ const ROLES = [
   {
     title: "Freelance Producer",
     location: "Dubai",
-    type: "Freelance / Project-Based",
+    type: "Freelance",
     overview:
       "We are looking for a seasoned Freelance Producer based in Dubai to execute luxury, hospitality, fashion, and commercial shoots across the UAE and wider GCC. You will bridge international creative standards with sharp local ground execution.",
     responsibilities: [
@@ -64,7 +64,7 @@ function RoleRow({ role, isOpen, onToggle }) {
       <div className="role-row-head">
         <div className="role-title">{role.title}</div>
         <div className="role-meta">
-          {role.location} — {role.type}
+          {role.location} | {role.type}
         </div>
         <div className="role-action">{isOpen ? "Close –" : "View Role +"}</div>
       </div>

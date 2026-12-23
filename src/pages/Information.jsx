@@ -1,5 +1,5 @@
 import { useState } from "react";
-import SiteChrome, { useClock, useChromeMetrics } from "../components/SiteChrome";
+import SiteChrome, { useChromeMetrics } from "../components/SiteChrome";
 
 // Content here includes &, @, and : — the Unica77 trial font is missing
 // proper glyphs for those (they render as a stray bullet), same issue
@@ -30,8 +30,6 @@ const PILLARS = [
 const DIVIDER = { borderTop: "1px solid #eaeaea", margin: "56px 0" };
 
 function Information() {
-  const nyc = useClock("America/New_York");
-  const dubai = useClock("Asia/Dubai");
   const [showContent, setShowContent] = useState(false);
   const { MARGIN, CONTENT_TOP, FOOTER_BAR } = useChromeMetrics();
 
@@ -61,26 +59,18 @@ function Information() {
         {/* Row 2 — Contact */}
         <div className="info-grid">
           <div className="info-label">Contact</div>
-          <div>
-            <p className="info-body-muted" style={{ margin: "0 0 12px" }}>
-              For general inquiries and commissions, please email:
-            </p>
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             <a href="mailto:hello@onnaproduction.com" className="email-link">
               hello@onnaproduction.com
             </a>
-
-            <div className="contact-studios">
-              <div>
-                <div style={{ fontWeight: 600, color: "#111111", fontSize: 17, marginBottom: 4 }}>New York</div>
-                <div className="info-label">Brooklyn</div>
-                <div className="info-label">NYC {nyc}</div>
-              </div>
-              <div>
-                <div style={{ fontWeight: 600, color: "#111111", fontSize: 17, marginBottom: 4 }}>Dubai</div>
-                <div className="info-label">Business Bay</div>
-                <div className="info-label">DXB {dubai}</div>
-              </div>
-            </div>
+            <a
+              href="https://www.instagram.com/onnaproduction/"
+              target="_blank"
+              rel="noreferrer"
+              className="email-link"
+            >
+              Instagram
+            </a>
           </div>
         </div>
 

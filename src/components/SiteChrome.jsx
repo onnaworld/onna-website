@@ -22,8 +22,8 @@ export const BREAKPOINT = 767;
 function computeMetrics(isMobile) {
   const MARGIN = isMobile ? 16 : 48;
   const SIZE = isMobile ? 36 : 52; // the O mark — slick and thin, not a hero-sized logo
-  const HEADER_BAR = isMobile ? 76 : 112;
-  const FOOTER_BAR = isMobile ? 64 : 84;
+  const HEADER_BAR = isMobile ? 66 : 92;
+  const FOOTER_BAR = isMobile ? 54 : 70;
   const oTop = (HEADER_BAR - SIZE) / 2 - (isMobile ? 10 : 14); // nudged up slightly so the nav line sits under it within the same bar, both roughly centered as a pair
   return {
     isMobile,
@@ -44,7 +44,7 @@ function computeMetrics(isMobile) {
     CONTENT_TOP: isMobile ? HEADER_BAR + 20 : HEADER_BAR + 30, // where page body content starts on subpages, clearing the thin header bar
     navGap: isMobile ? 14 : 28,
     clockGap: isMobile ? 10 : 20,
-    bioMaxWidth: isMobile ? "58vw" : 1960,
+    bioMaxWidth: "60vw",
   };
 }
 
@@ -213,7 +213,7 @@ function RollSettleIntro({ onSettled, invert, metrics }) {
           width: SIZE,
           height: SIZE,
           pointerEvents: phase === "settled" ? "auto" : "none",
-          cursor: phase === "settled" ? "pointer" : "default",
+          cursor: phase === "settled" ? 'url("/onna-cursor.png") 8 8, pointer' : 'url("/onna-cursor.png") 8 8, default',
           // Only on the homepage, once it's parked in the corner —
           // invert(1) first turns the black ring white, so blended with
           // "difference" it reads as a true color inversion of the video

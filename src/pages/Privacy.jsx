@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import SiteChrome, { useChromeMetrics } from "../components/SiteChrome";
 
 // Dense legal copy is full of &, curly quotes, and dashes — the Unica77
 // trial font is missing glyphs for several of those (they render as a
@@ -32,7 +33,7 @@ const SECTIONS = [
   {
     heading: "Introduction",
     body: [
-      ["Who we are", `We are Onna Film, TV & Radio Production Services L.L.C of registered address of Office No. F1-022, Property Investment Office 4-F1, Dubai and/or its affiliates and business divisions (collectively "ONNA" "we", "us" or "our"). We are a full service creative production company specializing in stills & motion production, casting, art buying, creative consultancy. For the purposes of this Privacy Notice ("the Privacy Notice") we are the Data Controller (this means we decide what happens to Personal Data in our control).`],
+      ["Who we are", `We are ONNA Film, TV & Radio Production Services L.L.C, registered at Iris Bay 2205, Business Bay, Dubai, United Arab Emirates (licence no. 1541190, TRN 105161036600003), for projects in the UAE, and ONNA Production LLC, registered in Brooklyn, New York, USA, for projects in the United States (collectively "ONNA" "we", "us" or "our"). We are a full service creative production company specializing in stills & motion production, casting, art buying, creative consultancy. For the purposes of this Privacy Notice ("the Privacy Notice") we are the Data Controller (this means we decide what happens to Personal Data in our control).`],
       ["Who this Privacy Notice is for and what it covers", `This Privacy Notice is for people who appear in our content ("contributors"), help produce our content, or otherwise work with us.\n\nThis Privacy Notice describes how we may collect, use, process, disclose or transfer information about you, or which identifies you or relates to you (your "Personal Data") in our role as Data Controller in connection with your contribution or participation in one or more of our projects (referred to in this notice as "Projects").`],
       ["Our commitment to you", `Your Personal Data is very important to us, we are committed to looking after it in line with applicable privacy and data protection laws. It is important that you read this notice, together with any other privacy information we may provide to you, so that you are aware of how and why we are using your Personal Data.\n\nWe may update this notice from time to time, so it is important that you review this notice regularly to check for updates.`],
     ],
@@ -170,9 +171,19 @@ function Table({ rows }) {
 }
 
 function Privacy() {
+  const { CONTENT_TOP, FOOTER_BAR } = useChromeMetrics();
+
   return (
     <div style={{ minHeight: "100vh", position: "relative", background: "#fff", fontFamily: FONT, color: "#111" }}>
-      <div style={{ maxWidth: 820, margin: "0 auto", padding: "clamp(28px, 5vw, 72px) clamp(20px, 4vw, 32px) 120px" }}>
+      <SiteChrome barColor="#fff" />
+
+      <div
+        style={{
+          maxWidth: 820,
+          margin: "0 auto",
+          padding: `${CONTENT_TOP}px clamp(20px, 4vw, 32px) ${FOOTER_BAR + 48}px`,
+        }}
+      >
         <Link
           to="/"
           style={{ display: "inline-block", marginBottom: 32, fontSize: 14, color: "#777", textDecoration: "none" }}
