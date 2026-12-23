@@ -20,7 +20,6 @@ function Work() {
           opacity: showContent ? 1 : 0,
           transform: showContent ? "translateY(0)" : "translateY(8px)",
           transition: "opacity 250ms ease, transform 250ms ease",
-          zoom: 0.9,
         }}
       >
         <ContactSheet />

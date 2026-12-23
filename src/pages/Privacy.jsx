@@ -184,7 +184,6 @@ function Privacy() {
           paddingBottom: FOOTER_BAR + 72,
           paddingLeft: CONTENT_MARGIN,
           paddingRight: CONTENT_MARGIN,
-          zoom: 0.9,
         }}
       >
         <Link to="/" className="info-label" style={{ display: "inline-block", marginBottom: 32, textDecoration: "none" }}>
