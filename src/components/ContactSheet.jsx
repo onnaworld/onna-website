@@ -313,15 +313,6 @@ const ARCHIVE = [
     ],
   },
   {
-    title: "JA Resort Global Campaign",
-    category: "Hospitality",
-    location: "Maldives & Dubai",
-    year: null,
-    // Motion clips from the master edit, cut at 3:2 (logo end card
-    // framed right so the JA mark stays in), with .jpg posters.
-    frames: [1, 2, 3, 4, 5].map((n) => ({ src: `/work/ja-resorts/${n}.mp4`, aspect: LANDSCAPE })),
-  },
-  {
     title: "The Cliffs",
     category: "Hospitality",
     location: "Dubai",
@@ -357,6 +348,15 @@ const ARCHIVE = [
       { src: "/work/mastercard/5.mp4", aspect: LANDSCAPE },
     ],
   },
+  {
+    title: "JA Resort Global Campaign",
+    category: "Hospitality",
+    location: "Maldives & Dubai",
+    year: null,
+    // Motion clips from the master edit, cut at 3:2 (logo end card
+    // framed right so the JA mark stays in), with .jpg posters.
+    frames: [1, 2, 3, 4, 5].map((n) => ({ src: `/work/ja-resorts/${n}.mp4`, aspect: LANDSCAPE })),
+  },
 ];
 
 // A project with no real frames yet (frames: []) still renders 5
@@ -388,19 +388,21 @@ function Frame({ number, alt, marked, hovered, dimmed, src, orientation = "lands
       onMouseEnter={onHoverStart}
       onMouseLeave={onHoverEnd}
     >
-      <div
-        style={{
-          fontFamily: MONO,
-          fontSize: 11,
-          lineHeight: 1.2,
-          letterSpacing: "0.03em",
-          color: "#111",
-          marginBottom: 4,
-          whiteSpace: "nowrap",
-        }}
-      >
-        {number}
-      </div>
+      {number && (
+        <div
+          style={{
+            fontFamily: MONO,
+            fontSize: 11,
+            lineHeight: 1.2,
+            letterSpacing: "0.03em",
+            color: "#111",
+            marginBottom: 4,
+            whiteSpace: "nowrap",
+          }}
+        >
+          {number}
+        </div>
+      )}
 
       <div
         onClick={onClick}
@@ -470,7 +472,7 @@ function Strip({ index, project }) {
   return (
     <motion.div
       className="ws-row"
-      style={{ marginBottom: 28 }}
+      style={{ marginBottom: isMobile ? 16 : 28 }}
       initial={{ opacity: 0, y: 6 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.05 }}
@@ -486,12 +488,14 @@ function Strip({ index, project }) {
       {/* Right track: the frame grid — 5 columns normally, but a
           project with fewer real frames (e.g. Vogue Covers, 4) gets
           that many columns instead of a dangling empty one. Mobile
-          caps at 3 columns instead of scrolling sideways. */}
+          caps at 3 columns instead of scrolling sideways, and skips
+          the per-tile "01.1" numbers — redundant once there's no
+          index to navigate by. */}
       <div className="ws-frames" style={{ "--cols": frames.reduce((n, f) => n + (f.span || 1), 0) }}>
         {frames.map((frame, i) => (
           <Frame
             key={i}
-            number={`${String(index + 1).padStart(2, "0")}.${i + 1}`}
+            number={isMobile ? null : `${String(index + 1).padStart(2, "0")}.${i + 1}`}
             alt={`${project.title}, frame ${i + 1}`}
             marked={marked === i}
             hovered={hoveredIndex === i}

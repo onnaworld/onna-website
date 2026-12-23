@@ -389,7 +389,14 @@ function SiteChrome({ onReady, leftExtra, textColor = "#111", blend = "normal", 
           &copy; {new Date().getFullYear()} ONNA. All rights reserved
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: clockGap * 1.4 }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: clockGap * 1.4,
+            ...(isMobile && { width: "100%", justifyContent: "space-between" }),
+          }}
+        >
           <div style={{ display: "flex", gap: clockGap, fontFamily: SYSTEM_FONT }}>
             <span className="home-clock" style={{ color: textColor, mixBlendMode: blend }}>
               DXB {dxb}

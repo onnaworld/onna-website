@@ -158,6 +158,21 @@ ul > li::before {
   transform: translateX(0);
 }
 
+/* Both hover effects rely on a real :hover state a touch device
+   doesn't have — tapping would otherwise leave the arrow/underline
+   stuck "on" until something else is tapped. Mobile just shows plain
+   links instead, which also keeps Contact's hello@/Instagram stacked
+   with nothing (the arrow's reserved gap) between them. */
+@media (max-width: 767px) {
+  .contact-link::after {
+    content: none;
+  }
+  .email-link,
+  .email-link:hover {
+    background-image: none;
+  }
+}
+
 .role-row {
   cursor: url("/onna-cursor.png") 8 8, pointer;
 }
@@ -369,13 +384,22 @@ ul > li::before {
 
 /* The 5-frame contact-sheet grid. No horizontal scrolling on mobile —
    Strip/ArchiveRow (ContactSheet.jsx) already cut the frame set down
-   to a single tile below 768px via useChromeMetrics' isMobile, so
-   --cols is 1 there and this grid just renders one full-width box;
-   no separate mobile CSS override needed. */
+   to 3 tiles below 768px via useChromeMetrics' isMobile, so --cols is
+   3 there and this grid just renders those full-width, no separate
+   mobile CSS override needed for the column count. */
 .ws-frames {
   display: grid;
   grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr));
   gap: 12px;
+}
+
+/* Smaller gap between tiles on mobile — the row's own side padding
+   (.ws-row/MARGIN) is untouched, but shrinking the gap between tiles
+   gives each one a bit more width within that same outer edge. */
+@media (max-width: 767px) {
+  .ws-frames {
+    gap: 6px;
+  }
 }
 
 /* The Archive index table (desktop only — mobile uses a simpler
