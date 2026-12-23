@@ -10,7 +10,7 @@ const CONTACT_EMAIL = "hello@onnaproduction.com";
 
 const ROLES = [
   {
-    title: "Freelance Producer",
+    title: "Producer",
     location: "New York",
     type: "Freelance",
     overview:
@@ -28,10 +28,10 @@ const ROLES = [
       "Calm under pressure, solution-oriented, and committed to the details.",
     ],
     applyLabel: "Apply for New York",
-    applySubject: "Application | Freelance Producer, New York",
+    applySubject: "Application | Producer, New York",
   },
   {
-    title: "Freelance Producer",
+    title: "Producer",
     location: "Dubai",
     type: "Freelance",
     overview:
@@ -49,7 +49,7 @@ const ROLES = [
       "High taste level, operational rigor, and steady presence on set.",
     ],
     applyLabel: "Apply for Dubai",
-    applySubject: "Application | Freelance Producer, Dubai",
+    applySubject: "Application | Producer, Dubai",
   },
 ];
 
