@@ -171,7 +171,7 @@ function Table({ rows }) {
 }
 
 function Privacy() {
-  const { CONTENT_TOP, FOOTER_BAR } = useChromeMetrics();
+  const { MARGIN, CONTENT_TOP, FOOTER_BAR } = useChromeMetrics();
 
   return (
     <div style={{ minHeight: "100vh", position: "relative", background: "#fff", fontFamily: FONT, color: "#111" }}>
@@ -179,9 +179,10 @@ function Privacy() {
 
       <div
         style={{
-          maxWidth: 820,
-          margin: "0 auto",
-          padding: `${CONTENT_TOP}px clamp(20px, 4vw, 32px) ${FOOTER_BAR + 48}px`,
+          paddingTop: CONTENT_TOP,
+          paddingBottom: FOOTER_BAR + 48,
+          paddingLeft: MARGIN,
+          paddingRight: MARGIN,
         }}
       >
         <Link

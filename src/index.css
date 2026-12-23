@@ -71,7 +71,6 @@ ul > li::before {
    Scoped to the grid's own direct child so it doesn't catch the
    unrelated nested .info-label uses (Brooklyn/Business Bay/clocks). */
 .info-grid > .info-label {
-  text-align: right;
   text-transform: uppercase;
 }
 
@@ -267,15 +266,15 @@ ul > li::before {
    noticeably different scales in Chrome vs Safari at the same 100%
    zoom; fixed px renders identically in both. */
 .home-nav-link {
-  font-size: 0.8125rem; /* 13px */
+  font-size: 1.0625rem; /* 17px — two sizes up from 13px */
 }
 
 .home-copyright {
-  font-size: 0.75rem; /* 12px */
+  font-size: 1rem; /* 16px — two sizes up from 12px */
 }
 
 .home-clock {
-  font-size: 0.8125rem; /* 13px */
+  font-size: 1.0625rem; /* 17px — two sizes up from 13px */
 }
 
 /* The homepage's own intro statement — modest body-copy scale, not a
