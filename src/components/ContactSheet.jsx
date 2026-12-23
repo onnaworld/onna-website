@@ -178,21 +178,24 @@ export const PROJECTS = [
       { src: "/work/cipriani/5.mp4", aspect: LANDSCAPE },
     ],
   },
-  {
-    slug: "aman-new-york",
-    title: "Aman, New York",
-    category: "Hospitality",
-    location: "New York",
-    year: null,
-    featured: true,
-    frames: [
-      { src: "/work/aman-new-york/1.mp4", aspect: LANDSCAPE },
-      { src: "/work/aman-new-york/2.mp4", aspect: LANDSCAPE },
-      { src: "/work/aman-new-york/3.mp4", aspect: LANDSCAPE },
-      { src: "/work/aman-new-york/4.mp4", aspect: LANDSCAPE },
-      { src: "/work/aman-new-york/5.mp4", aspect: LANDSCAPE },
-    ],
-  },
+  // Hidden for now (not deleted — re-add to bring it back; the rest
+  // of the strips renumber automatically since numbering is just
+  // array position):
+  // {
+  //   slug: "aman-new-york",
+  //   title: "Aman Festive Campaign",
+  //   category: "Hospitality",
+  //   location: "New York",
+  //   year: null,
+  //   featured: true,
+  //   frames: [
+  //     { src: "/work/aman-new-york/1.mp4", aspect: LANDSCAPE },
+  //     { src: "/work/aman-new-york/2.mp4", aspect: LANDSCAPE },
+  //     { src: "/work/aman-new-york/3.mp4", aspect: LANDSCAPE },
+  //     { src: "/work/aman-new-york/4.mp4", aspect: LANDSCAPE },
+  //     { src: "/work/aman-new-york/5.mp4", aspect: LANDSCAPE },
+  //   ],
+  // },
   {
     slug: "nike",
     title: "Nike, Vomero 18",
