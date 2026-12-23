@@ -73,7 +73,17 @@ export const PROJECTS = [
       "/work/yasmin-mansoor/5.jpg",
     ],
   },
-  { title: "Columbia, Ramadan" },
+  {
+    title: "Columbia, Ramadan",
+    aspects: [LANDSCAPE, LANDSCAPE, LANDSCAPE, LANDSCAPE, LANDSCAPE], // matches the real clips' native 16:9 closely enough
+    media: [
+      "/work/columbia/1.gif",
+      "/work/columbia/2.gif",
+      "/work/columbia/3.gif",
+      "/work/columbia/4.gif",
+      "/work/columbia/5.gif",
+    ],
+  },
   {
     title: "Cipriani, Mr. C Residences",
     aspects: [LANDSCAPE, 933 / 1400, 933 / 1400, 1400 / 933, 933 / 1400], // real stills' exact native ratios
