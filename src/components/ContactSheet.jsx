@@ -21,15 +21,15 @@ const TILE_ASPECT = "3 / 2";
 // Public, released work only — prestige order, renumbered 01-12.
 export const PROJECTS = [
   "One&Only, Moonlight Basin",
-  "Bvlgari × Vogue Arabia, Advertorial",
-  "Nike Vomero Launch",
-  "Amansamar, Saudi Arabia",
-  "Vogue Arabia, March & April",
-  "Oysho",
+  "Bvlgari × Vogue Arabia",
+  "Oysho, New York",
+  "Nike, Vomero Launch",
+  "Aman, Amansamar",
+  "Vogue Arabia, Yasmin Mansoor",
+  "Columbia, Ramadan",
+  "Cipriani, Mr. C Residences",
   "Mastercard × SailGP, Luís Figo",
-  "JA Resort, Global Campaign (Maldives & Dubai)",
-  "Columbia, Ramadan Activation",
-  "Cipriani, Mr. C Residence",
+  "JA Resort, Maldives & Dubai",
   "Jumeirah, Al Bahar Villas",
   "The Cliffs",
 ];
