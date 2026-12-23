@@ -246,7 +246,7 @@ export const PROJECTS = [
   },
   {
     slug: "vogue-covers",
-    title: "Vogue Covers",
+    title: "Editorial Covers",
     category: "Fashion & Editorial",
     location: null,
     year: null,
