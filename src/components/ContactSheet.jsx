@@ -74,7 +74,17 @@ export const PROJECTS = [
     ],
   },
   { title: "Columbia, Ramadan" },
-  { title: "Cipriani, Mr. C Residences" },
+  {
+    title: "Cipriani, Mr. C Residences",
+    aspects: [LANDSCAPE, 933 / 1400, 933 / 1400, 1400 / 933, 933 / 1400], // real stills' exact native ratios
+    media: [
+      "/work/cipriani/1.gif",
+      "/work/cipriani/2.jpg",
+      "/work/cipriani/3.jpg",
+      "/work/cipriani/4.jpg",
+      "/work/cipriani/5.jpg",
+    ],
+  },
   { title: "Mastercard × SailGP, Luís Figo" },
   { title: "JA Resort, Maldives & Dubai" },
   { title: "Jumeirah, Al Bahar Villas" },
