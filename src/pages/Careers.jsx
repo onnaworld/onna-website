@@ -22,7 +22,7 @@ const ROLES = [
       "Maintain clear client communication and protect both creative integrity and margin.",
     ],
     lookFor: [
-      "4+ years producing fashion, luxury, editorial, or hospitality campaigns.",
+      "5+ years producing fashion, luxury, editorial, or hospitality campaigns.",
       "Strong established black book of NYC crew, studios, and production vendors.",
       "Sharp financial discipline and fluency in line production and cost reconciliation.",
       "Calm under pressure, solution-oriented, and committed to the details.",
