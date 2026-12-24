@@ -29,7 +29,7 @@ const PILLARS = [
   {
     offer: "Cross-Market",
     description: "Seamless execution built to scale and translate across international territories.",
-    services: ["Global Production", "Multi-Market Localization", "Cultural Consultancy", "Unit & Crew Management", "Budgeting & Logistics", "Permitting & Insurance"],
+    services: ["Global Production", "Multi-Market Localization", "Cultural Consultancy", "Cross Cultural Brand Collaborations", "Cultural Storytelling"],
   },
 ];
 
