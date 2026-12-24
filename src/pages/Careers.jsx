@@ -90,7 +90,7 @@ function RoleRow({ role, isOpen, onToggle }) {
               <h4 className="info-micro" style={{ margin: "0 0 12px" }}>
                 Apply for {role.location}
               </h4>
-              <ApplyForm role={role.title} location={role.location} />
+              <EmailLink className="contact-link">hello@onnaproduction.com</EmailLink>
             </div>
           </div>
         </div>
@@ -169,7 +169,7 @@ function Careers() {
         <div className="info-grid" style={{ marginTop: rowGap, marginBottom: rowGap }}>
           <div className="strip-label">03. General</div>
           <div>
-            <p className="info-body-muted" style={{ maxWidth: 760, margin: "0 0 20px" }}>
+            <p className="info-body" style={{ maxWidth: 760, margin: "0 0 20px" }}>
               For general submissions to our roster, reach out directly with your portfolio, day rate & location or send your details below.
             </p>
             <div style={{ display: "flex", alignItems: "center", gap: 28, flexWrap: "wrap" }}>
