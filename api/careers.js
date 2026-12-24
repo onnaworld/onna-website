@@ -5,6 +5,7 @@
 import { requireDb } from "./_db.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const URL_RE = /^https?:\/\/.+/i;
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -19,6 +20,18 @@ export default async function handler(req, res) {
   }
   if (!email || typeof email !== "string" || !EMAIL_RE.test(email)) {
     return res.status(400).json({ error: "A valid email is required." });
+  }
+  // A specific role application already has role/location fixed by the
+  // page it's submitted from; only the general roster submission needs
+  // its own free-text role, which is why only that case requires it.
+  if (!location && (!role || typeof role !== "string" || !role.trim())) {
+    return res.status(400).json({ error: "Role is required." });
+  }
+  if (!portfolio || typeof portfolio !== "string" || !URL_RE.test(portfolio.trim())) {
+    return res.status(400).json({ error: "A portfolio link starting with http:// or https:// is required." });
+  }
+  if (!dayRate || typeof dayRate !== "string" || !dayRate.trim()) {
+    return res.status(400).json({ error: "Day rate is required." });
   }
 
   try {

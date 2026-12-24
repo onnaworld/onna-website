@@ -23,6 +23,11 @@ function ApplyForm({ role = null, location = null }) {
     e.preventDefault();
     // noValidate on the form so these render as the site's own inline
     // message instead of the browser's native validation bubble.
+    if (isGeneral && !values.roleInterest.trim()) {
+      setStatus("error");
+      setError("Please enter a role.");
+      return;
+    }
     if (!values.name.trim()) {
       setStatus("error");
       setError("Please enter your name.");
@@ -33,9 +38,14 @@ function ApplyForm({ role = null, location = null }) {
       setError("Please enter a valid email address.");
       return;
     }
-    if (values.portfolio.trim() && !URL_RE.test(values.portfolio.trim())) {
+    if (!URL_RE.test(values.portfolio.trim())) {
       setStatus("error");
       setError("Please enter a portfolio link starting with http:// or https://");
+      return;
+    }
+    if (!values.dayRate.trim()) {
+      setStatus("error");
+      setError("Please enter a day rate.");
       return;
     }
     setStatus("submitting");
