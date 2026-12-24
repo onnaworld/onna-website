@@ -170,7 +170,7 @@ function Careers() {
           <div className="strip-label">03. General</div>
           <div>
             <p className="info-body" style={{ maxWidth: 760, margin: "0 0 20px" }}>
-              For general submissions to our roster, reach out directly with your portfolio, day rate & location or send your details below.
+              For general submissions to our roster, reach out directly with your portfolio & location or send your details below.
             </p>
             <div style={{ display: "flex", alignItems: "center", gap: 28, flexWrap: "wrap" }}>
               <EmailLink className="contact-link">hello@onnaproduction.com</EmailLink>

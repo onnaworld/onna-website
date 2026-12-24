@@ -8,7 +8,7 @@ const URL_RE = /^https?:\/\/.+/i;
 // set) and the general roster submission (role/location null) — same
 // shape, same table, a null role column tells them apart.
 function ApplyForm({ role = null, location = null }) {
-  const [values, setValues] = useState({ name: "", email: "", portfolio: "", dayRate: "", roleInterest: "" });
+  const [values, setValues] = useState({ name: "", email: "", portfolio: "", roleInterest: "" });
   const [status, setStatus] = useState("idle"); // idle | submitting | success | error
   const [error, setError] = useState("");
 
@@ -41,11 +41,6 @@ function ApplyForm({ role = null, location = null }) {
     if (!URL_RE.test(values.portfolio.trim())) {
       setStatus("error");
       setError("Please enter a portfolio link starting with http:// or https://");
-      return;
-    }
-    if (!values.dayRate.trim()) {
-      setStatus("error");
-      setError("Please enter a day rate.");
       return;
     }
     setStatus("submitting");
@@ -114,17 +109,6 @@ function ApplyForm({ role = null, location = null }) {
           onChange={set("portfolio")}
         />
       </div>
-      <div className="form-row">
-        <input
-          aria-label="Day rate"
-          placeholder="Day Rate"
-          className="form-input"
-          type="text"
-          value={values.dayRate}
-          onChange={set("dayRate")}
-        />
-      </div>
-
       {status === "error" && (
         <p className="info-body-muted" style={{ margin: "12px 0 0" }}>{error}</p>
       )}

@@ -30,9 +30,6 @@ export default async function handler(req, res) {
   if (!portfolio || typeof portfolio !== "string" || !URL_RE.test(portfolio.trim())) {
     return res.status(400).json({ error: "A portfolio link starting with http:// or https:// is required." });
   }
-  if (!dayRate || typeof dayRate !== "string" || !dayRate.trim()) {
-    return res.status(400).json({ error: "Day rate is required." });
-  }
 
   try {
     const sql = requireDb();
