@@ -56,7 +56,7 @@ function SubscribeForm() {
         </button>
       </div>
       {status === "error" && (
-        <p className="info-body-muted" style={{ margin: 0, color: "#b3261e" }}>{error}</p>
+        <p className="info-body-muted" style={{ margin: 0 }}>{error}</p>
       )}
     </form>
   );
