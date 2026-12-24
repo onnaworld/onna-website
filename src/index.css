@@ -76,6 +76,20 @@ img {
   border-bottom-color: #111111;
 }
 
+/* Chrome/Safari paint autofilled fields with their own blue-tinted
+   background by default (not something a plain background rule can
+   override) — this trick re-fills that layer with the page's own
+   background instead, so an autofilled field looks identical to one
+   typed by hand. */
+.form-input:-webkit-autofill,
+.form-input:-webkit-autofill:hover,
+.form-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #111111;
+  -webkit-box-shadow: 0 0 0 1000px #FAF9F6 inset;
+  box-shadow: 0 0 0 1000px #FAF9F6 inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
 .form-input::placeholder,
 .form-textarea::placeholder {
   color: #a3a3a3;
