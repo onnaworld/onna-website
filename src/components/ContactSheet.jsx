@@ -377,7 +377,7 @@ const MARK_PATTERN = [2, 0, 3, 1, 4];
 // default, 4:5 for a project/frame explicitly marked portrait — equal
 // grid columns divide the row evenly regardless, object-fit: cover
 // crops whatever the source's native ratio actually is.
-function Frame({ number, alt, marked, hovered, dimmed, src, orientation = "landscape", span = 1, onClick, onHoverStart, onHoverEnd }) {
+export function Frame({ number, alt, marked, hovered, dimmed, src, orientation = "landscape", span = 1, onClick, onHoverStart, onHoverEnd }) {
   // A spanning tile (span > 1) takes several grid columns and simply
   // stretches to the row height its 4:5/3:2 neighbours set.
   const wide = span > 1;

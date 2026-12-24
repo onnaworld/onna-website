@@ -7,9 +7,8 @@ import { PROJECTS, Media } from "../components/ContactSheet";
 // sitemap/robots and gets no prerendered SEO file — reachable by
 // direct URL only, for working on the template before it goes live.
 const FONT = "\"Helvetica Neue\", Helvetica, Arial, sans-serif";
-const MONO = "\"JetBrains Mono\", \"IBM Plex Mono\", \"SF Mono\", Menlo, Consolas, monospace";
-const LANDSCAPE = 3 / 2;
-const ORIENTATION_ASPECT = { landscape: LANDSCAPE, portrait: 4 / 5 };
+const SERIF = "\"Fraunces\", Georgia, serif";
+const ORIENTATION_ASPECT = { landscape: 3 / 2, portrait: 4 / 5 };
 
 // Optional, per-project — fill in as real credits come in. A field
 // left out just doesn't render; nothing here is placeholder/fake text.
@@ -29,119 +28,117 @@ function CaseStudy() {
   const prev = PROJECTS[(index - 1 + PROJECTS.length) % PROJECTS.length];
   const next = PROJECTS[(index + 1) % PROJECTS.length];
   const credits = CREDITS[project.slug];
-  const hero = project.frames[0];
+  const [hero, ...rest] = project.frames;
 
   return (
     <div style={{ minHeight: "100vh", position: "relative", background: "#FAF9F6", fontFamily: FONT }}>
-      <SiteChrome barColor="#FAF9F6" />
+      <SiteChrome barColor="transparent" textColor="#fff" blend="difference" invertO />
+
+      {/* Full-bleed hero — breaks out of the margin container entirely,
+          tall and immersive, the way an editorial spread opens. No
+          text on top of it; the title follows below, on the page's own
+          ground, the way the rest of the site keeps type off imagery. */}
+      {hero && (
+        <div style={{ width: "100%", height: isMobile ? "70vh" : "92vh", background: "#111", overflow: "hidden" }}>
+          <Media src={hero.src} alt={project.title} />
+        </div>
+      )}
 
       <div
         style={{
-          maxWidth: 1200,
-          paddingTop: CONTENT_TOP + 24,
-          paddingBottom: FOOTER_BAR + 48,
+          maxWidth: 900,
+          margin: "0 auto",
+          paddingTop: isMobile ? 48 : 88,
+          paddingBottom: FOOTER_BAR + 64,
           paddingLeft: CONTENT_MARGIN,
           paddingRight: CONTENT_MARGIN,
         }}
       >
-        <Link to="/work" className="strip-label" style={{ display: "inline-block", marginBottom: 32, textDecoration: "none" }}>
-          &larr; Work
-        </Link>
+        {/* Masthead: a small mono eyebrow, then the one serif moment on
+            the whole site — reserved for this, so it still reads as
+            considered rather than decorative. */}
+        <div className="strip-label" style={{ marginBottom: 20 }}>
+          {String(index + 1).padStart(2, "0")} | Work
+        </div>
+        <h1
+          style={{
+            fontFamily: SERIF,
+            fontWeight: 300,
+            fontStyle: "italic",
+            fontSize: "clamp(36px, 6vw, 84px)",
+            lineHeight: 1.05,
+            letterSpacing: "-0.01em",
+            color: "#111",
+            margin: "0 0 24px",
+          }}
+        >
+          {project.title}
+        </h1>
+        <div className="info-micro" style={{ marginBottom: credits ? 12 : 0 }}>
+          {[project.category, project.location].filter(Boolean).join(" | ")}
+        </div>
+        {credits && (
+          <div className="info-micro">
+            {Object.values(credits).join(" | ")}
+          </div>
+        )}
+      </div>
 
-        {/* Hero — the project's own logo/opener frame, full width. */}
-        {hero && (
+      {/* The rest of the set — one image per row, full width, generous
+          vertical space between each. No grid, no packed tiles: the
+          editorial pacing is the point. */}
+      <div
+        style={{
+          maxWidth: 1100,
+          margin: "0 auto",
+          paddingLeft: CONTENT_MARGIN,
+          paddingRight: CONTENT_MARGIN,
+          paddingBottom: isMobile ? 64 : 120,
+          display: "flex",
+          flexDirection: "column",
+          gap: isMobile ? 48 : 120,
+        }}
+      >
+        {rest.map((frame, i) => (
           <div
+            key={i}
             style={{
-              width: "100%",
-              aspectRatio: isMobile ? 4 / 5 : 21 / 9,
+              width: frame.orientation === "portrait" ? (isMobile ? "100%" : "62%") : "100%",
+              aspectRatio: ORIENTATION_ASPECT[frame.orientation || "landscape"],
               overflow: "hidden",
-              marginBottom: isMobile ? 24 : 40,
               background: "#efefed",
             }}
           >
-            <Media src={hero.src} alt={project.title} />
+            <Media src={frame.src} alt={`${project.title}, frame ${i + 2}`} />
           </div>
-        )}
+        ))}
+      </div>
 
-        {/* Title + meta */}
-        <div style={{ marginBottom: credits ? 24 : 40 }}>
-          <div className="strip-label" style={{ marginBottom: 12 }}>
-            {String(index + 1).padStart(2, "0")}. {project.title.toUpperCase()}
-          </div>
-          <h1 style={{ fontSize: "clamp(28px, 4vw, 48px)", margin: "0 0 12px", color: "#111", letterSpacing: "-0.01em" }}>
-            {project.title}
-          </h1>
-          <div className="info-micro">
-            {[project.category, project.location].filter(Boolean).join(" | ")}
-          </div>
-        </div>
-
-        {/* Credits — only the fields actually filled in for CREDITS[slug]. */}
-        {credits && (
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: isMobile ? 16 : 48,
-              marginBottom: 40,
-              paddingBottom: 24,
-              borderBottom: "1px solid #eaeaea",
-            }}
-          >
-            {Object.entries(credits).map(([label, value]) => (
-              <div key={label}>
-                <div className="info-micro" style={{ marginBottom: 4 }}>{label}</div>
-                <div className="info-body" style={{ color: "#111" }}>{value}</div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* Full gallery — every frame, each kept to its own orientation's
-            box but laid out two-up (one-up on mobile) instead of the
-            compact 5-across grid Work uses, for a spacious case-study
-            read rather than a contact sheet. */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: isMobile ? "1fr" : "repeat(2, minmax(0, 1fr))",
-            gap: isMobile ? 16 : 24,
-          }}
-        >
-          {project.frames.map((frame, i) => (
-            <div
-              key={i}
-              style={{
-                width: "100%",
-                aspectRatio: ORIENTATION_ASPECT[frame.orientation || "landscape"],
-                overflow: "hidden",
-                background: "#efefed",
-                gridColumn: !isMobile && frame.span > 1 ? "span 2" : undefined,
-              }}
-            >
-              <Media src={frame.src} alt={`${project.title}, frame ${i + 1}`} />
-            </div>
-          ))}
-        </div>
-
-        {/* Prev / next project */}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            marginTop: 56,
-            paddingTop: 24,
-            borderTop: "1px solid #eaeaea",
-            fontFamily: MONO,
-          }}
-        >
-          <Link to={`/work/${prev.slug}`} className="strip-label" style={{ textDecoration: "none" }}>
-            &larr; {prev.title}
-          </Link>
-          <Link to={`/work/${next.slug}`} className="strip-label" style={{ textDecoration: "none" }}>
-            {next.title} &rarr;
-          </Link>
-        </div>
+      {/* Prev / next — minimal, same strip-label treatment as the rest
+          of the site, not a new footer style. */}
+      <div
+        style={{
+          maxWidth: 1100,
+          margin: "0 auto",
+          paddingLeft: CONTENT_MARGIN,
+          paddingRight: CONTENT_MARGIN,
+          paddingBottom: FOOTER_BAR + 48,
+          paddingTop: 32,
+          borderTop: "1px solid #eaeaea",
+          display: "flex",
+          justifyContent: "space-between",
+          gap: 24,
+        }}
+      >
+        <Link to={`/work/${prev.slug}`} className="strip-label" style={{ textDecoration: "none" }}>
+          &larr; {prev.title.toUpperCase()}
+        </Link>
+        <Link to="/work" className="strip-label" style={{ textDecoration: "none" }}>
+          Index
+        </Link>
+        <Link to={`/work/${next.slug}`} className="strip-label" style={{ textDecoration: "none" }}>
+          {next.title.toUpperCase()} &rarr;
+        </Link>
       </div>
     </div>
   );
