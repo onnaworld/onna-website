@@ -28,7 +28,7 @@ const PILLARS = [
   },
   {
     offer: "Cross-Market",
-    description: "Seamless execution built to scale and translate across international territories, with on-the-ground capability in London as well as the GCC and US.",
+    description: "Seamless execution built to scale and translate across international territories, with on-the-ground capability in London and Tokyo as well as the GCC and US.",
     services: ["Global Production", "Multi-Market Localization", "Consultancy", "Cross-cultural brand collaborations", "Cultural Storytelling"],
   },
 ];
