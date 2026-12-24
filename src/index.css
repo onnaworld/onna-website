@@ -60,7 +60,11 @@ img {
      #eaeaea), not a separate, heavier "form" grey. */
   border-bottom: 1px solid #eaeaea;
   border-radius: 0;
-  padding: 6px 0;
+  /* Top padding pushed the glyph itself down inside an equal-height
+     box, so it visibly sat lower than a plain label next to it on the
+     same row (e.g. "04. Mailing List") even though both boxes start
+     at the same y. All the breathing room goes below the text instead. */
+  padding: 0 0 6px;
   outline: none;
   width: 100%;
   transition: border-color 200ms ease;
