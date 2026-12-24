@@ -141,24 +141,6 @@ img {
   opacity: 0;
 }
 
-/* Expand/collapse toggle (Careers "General" — email vs. form), same
-   quiet mono-micro weight as the role-row open/close control. */
-.text-toggle {
-  font-family: "JetBrains Mono", "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
-  font-size: 12px;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: #a3a3a3;
-  background: none;
-  border: none;
-  padding: 0;
-  transition: color 200ms ease;
-}
-
-.text-toggle:hover {
-  color: #111111;
-}
-
 /* Every plain bullet list site-wide gets the O mark as its marker
    instead of a browser disc. */
 ul {
@@ -343,11 +325,23 @@ ul > li::before {
 .role-action {
   color: #a3a3a3;
   font-size: 13px;
+  font-family: inherit;
+  background: none;
+  border: none;
+  padding: 0;
   transition: color 200ms ease, transform 200ms ease;
   display: inline-block;
 }
 
 .role-row:hover .role-action {
+  color: #111111;
+  transform: translateX(4px);
+}
+
+/* General's own toggle isn't nested in a clickable .role-row (the
+   button itself is the target), so it needs its own hover instead of
+   relying on a parent's — otherwise identical to "View Role +". */
+.role-action:hover {
   color: #111111;
   transform: translateX(4px);
 }

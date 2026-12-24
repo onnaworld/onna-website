@@ -51,7 +51,7 @@ function ApplyForm({ role = null, location = null }) {
   };
 
   if (status === "success") {
-    return <p className="info-body" style={{ color: "#111", margin: 0 }}>Thank you | we've received your submission.</p>;
+    return <p className="info-body" style={{ color: "#111", margin: 0, lineHeight: "normal" }}>Thank you | we've received your submission.</p>;
   }
 
   return (

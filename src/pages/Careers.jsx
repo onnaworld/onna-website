@@ -176,7 +176,7 @@ function Careers() {
               <EmailLink className="contact-link">hello@onnaproduction.com</EmailLink>
               <button
                 type="button"
-                className="text-toggle"
+                className="role-action"
                 onClick={() => setGeneralOpen((o) => !o)}
               >
                 {generalOpen ? "Close –" : "Submit Details +"}

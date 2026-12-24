@@ -36,7 +36,10 @@ function SubscribeForm() {
   };
 
   if (status === "success") {
-    return <p className="info-body" style={{ color: "#111", margin: 0 }}>You're on the list.</p>;
+    // info-body's 1.6 line-height centers the glyph lower inside its
+    // own (equal-height) box than the label's default line-height —
+    // same box, different-looking baseline. Match the label's.
+    return <p className="info-body" style={{ color: "#111", margin: 0, lineHeight: "normal" }}>You're on the list.</p>;
   }
 
   return (
