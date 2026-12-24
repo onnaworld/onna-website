@@ -1,12 +1,10 @@
 import { useState } from "react";
 import SiteChrome, { useChromeMetrics } from "../components/SiteChrome";
-import EmailLink from "../components/EmailLink";
+import ApplyForm from "../components/ApplyForm";
 
 // System font — avoids the Unica77 trial's missing glyphs (@, :, &, —)
 // found on the Privacy/Information pages.
 const FONT = "\"Helvetica Neue\", Helvetica, Arial, sans-serif";
-
-const CONTACT_EMAIL = "hello@onnaproduction.com";
 
 const ROLES = [
   {
@@ -27,8 +25,6 @@ const ROLES = [
       "Sharp financial discipline and fluency in line production and cost reconciliation.",
       "Calm under pressure, solution-oriented, and committed to the details.",
     ],
-    applyLabel: "Apply for New York",
-    applySubject: "Application | Producer, New York",
   },
   {
     title: "Senior Producer",
@@ -50,15 +46,10 @@ const ROLES = [
       "Fluent in English (Arabic a plus) with strong cross-cultural communication skills.",
       "High taste level, executive presence, and steady leadership on set.",
     ],
-    applyLabel: "Apply for Dubai",
-    applySubject: "Application | Senior Producer, Dubai",
   },
 ];
 
 const DIVIDER = { borderTop: "1px solid #eaeaea" };
-
-// Pre-filled message body for applications and roster submissions.
-const APPLY_BODY = "Name:\nBased in:\nPortfolio / website:\nDay rate:\n\nPlease attach your CV.\n";
 
 function RoleRow({ role, isOpen, onToggle }) {
   return (
@@ -98,13 +89,10 @@ function RoleRow({ role, isOpen, onToggle }) {
                 ))}
               </ul>
 
-              <EmailLink subject={role.applySubject} body={APPLY_BODY} className="email-link" style={{ fontWeight: 600, backgroundImage: "none" }}>
-                {role.applyLabel} &rarr;
-              </EmailLink>
-              {/* Copy-on-click carries no subject, so show the one to use. */}
-              <div className="info-body-muted" style={{ marginTop: 8 }}>
-                Subject: {role.applySubject}
-              </div>
+              <h4 className="info-micro" style={{ margin: "0 0 12px" }}>
+                Apply for {role.location}
+              </h4>
+              <ApplyForm role={role.title} location={role.location} />
             </div>
           </div>
         </div>
@@ -182,15 +170,10 @@ function Careers() {
         <div className="info-grid" style={{ marginTop: rowGap, marginBottom: rowGap }}>
           <div className="strip-label">03. General</div>
           <div>
-            <p className="info-body-muted" style={{ maxWidth: 760, margin: "0 0 6px" }}>
-              For general submissions to our database, please send your resume, portfolio &amp; day rate to:
+            <p className="info-body-muted" style={{ maxWidth: 760, margin: "0 0 20px" }}>
+              For general submissions to our roster, send your details below.
             </p>
-            <EmailLink subject="Roster Submission | [Role, City]" body={APPLY_BODY} className="contact-link">
-              {CONTACT_EMAIL}
-            </EmailLink>
-            <div className="info-body-muted" style={{ marginTop: 8 }}>
-              Subject: Roster Submission | [Role, City]
-            </div>
+            <ApplyForm />
           </div>
         </div>
       </div>

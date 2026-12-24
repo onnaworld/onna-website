@@ -1,6 +1,7 @@
 import { useState } from "react";
 import SiteChrome, { useChromeMetrics } from "../components/SiteChrome";
 import EmailLink from "../components/EmailLink";
+import SubscribeForm from "../components/SubscribeForm";
 
 // Content here includes &, @, and : — the Unica77 trial font is missing
 // proper glyphs for those (they render as a stray bullet), same issue
@@ -137,6 +138,14 @@ function Information() {
               ))}
             </div>
           </div>
+        </div>
+
+        <div style={{ ...DIVIDER, margin: `${sectionGap}px 0` }} />
+
+        {/* Row 4 — Mailing list */}
+        <div className="info-grid">
+          <div className="strip-label">04. Mailing List</div>
+          <SubscribeForm />
         </div>
       </div>
     </div>

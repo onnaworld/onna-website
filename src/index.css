@@ -28,6 +28,67 @@ img {
   display: block;
 }
 
+/* Form fields (Careers applications, mailer signup) — same restrained
+   language as everything else: no borders/radius/shadow, just a thin
+   underline that darkens on focus, mono micro label above. */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-input,
+.form-textarea {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  color: #111111;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #d9d9d6;
+  border-radius: 0;
+  padding: 6px 0;
+  outline: none;
+  width: 100%;
+  transition: border-color 200ms ease;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 72px;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  border-bottom-color: #111111;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: #a3a3a3;
+}
+
+.form-submit {
+  font-family: "JetBrains Mono", "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: #111111;
+  border: none;
+  border-radius: 0;
+  padding: 12px 24px;
+  align-self: flex-start;
+  transition: opacity 200ms ease;
+}
+
+.form-submit:hover {
+  opacity: 0.8;
+}
+
+.form-submit:disabled {
+  opacity: 0.5;
+}
+
 /* Every plain bullet list site-wide gets the O mark as its marker
    instead of a browser disc. */
 ul {
