@@ -185,7 +185,7 @@ function Careers() {
             <p className="info-body-muted" style={{ maxWidth: 760, margin: "0 0 6px" }}>
               For general submissions to our database, please send your resume, portfolio &amp; day rate to:
             </p>
-            <EmailLink subject="Roster Submission | [Role, City]" body={APPLY_BODY} className="email-link">
+            <EmailLink subject="Roster Submission | [Role, City]" body={APPLY_BODY} className="contact-link">
               {CONTACT_EMAIL}
             </EmailLink>
             <div className="info-body-muted" style={{ marginTop: 8 }}>
