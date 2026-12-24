@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { FONT } from "../font";
 
 // The real homepage's chrome (rolling O, Work/Information/Careers,
 // footer), shared so every route is pixel-identical — no separate
@@ -83,12 +84,8 @@ const RISE_MS = 960; // bounce -> rises to the corner, upright
 const MAX_DT = 40;
 const SEEN_KEY = "onna-intro-seen"; // sessionStorage — one play per browser session, site-wide
 
-// The whole fixed header/footer bar — nav links, copyright, clocks,
-// Privacy Policy — uses this one system stack, not the Unica77 display
-// font every other page already abandoned (missing glyphs for ":",
-// "&", "@", "©"). Keeps the chrome's typeface consistent with itself
-// and with the body copy on every page beneath it.
-export const SYSTEM_FONT = "\"Helvetica Neue\", Helvetica, Arial, sans-serif";
+// The fixed header/footer bar uses the same licensed Unica77 stack as every page.
+export const SYSTEM_FONT = FONT;
 
 const NAV_LINKS = [
   { label: "Work", to: "/work" },

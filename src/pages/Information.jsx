@@ -2,13 +2,7 @@ import { useState } from "react";
 import SiteChrome, { useChromeMetrics } from "../components/SiteChrome";
 import EmailLink from "../components/EmailLink";
 import SubscribeForm from "../components/SubscribeForm";
-
-// Content here includes &, @, and : — the Unica77 trial font is missing
-// proper glyphs for those (they render as a stray bullet), same issue
-// found on the Privacy page. Use the system font for this page's body
-// content instead.
-const FONT = "\"Helvetica Neue\", Helvetica, Arial, sans-serif";
-
+import { FONT } from "../font";
 
 // Registered entities, shown beneath the About copy.
 const ENTITIES = [

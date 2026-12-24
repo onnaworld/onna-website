@@ -1,6 +1,13 @@
+/*
+ * Legal Disclaimer for Web licence (Lineto)
+ * Licence to use self-hosted webfonts for displaying dynamic text on specified website domains.
+ * It is strictly prohibited to rename the font and to download or use these fonts in any other media.
+ * Licensed exclusively for: www.onnaproduction.com (monthly pageviews: <50K)
+ */
 @font-face {
-  font-family: "Unica77";
-  src: url("/fonts/Unica77-Regular.otf") format("opentype");
+  font-family: "Unica77LLWeb-Regular";
+  src: url("/fonts/Unica77LLWeb-Regular.woff2") format("woff2"),
+       url("/fonts/Unica77LLWeb-Regular.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -20,7 +27,7 @@ html, body {
   padding: 0;
   background: #FAF9F6;
   color: #000000;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "Unica77LLWeb-Regular", "Helvetica Neue", Helvetica, Arial, sans-serif;
   cursor: url("/onna-cursor.png") 8 8, auto;
 }
 
@@ -44,7 +51,7 @@ img {
 
 .form-input,
 .form-textarea {
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "Unica77LLWeb-Regular", "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 15px;
   color: #111111;
   background: transparent;

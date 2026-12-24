@@ -2,12 +2,13 @@ import { useState } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import SiteChrome, { useChromeMetrics } from "../components/SiteChrome";
 import { PROJECTS, Frame } from "../components/ContactSheet";
+import { FONT } from "../font";
 
 // Not linked from anywhere yet (Work's strips still just mark a tile
 // on click) and not in src/seo.js's PAGES, so it's excluded from the
 // sitemap/robots and gets no prerendered SEO file — reachable by
 // direct URL only, for working on the template before it goes live.
-const FONT = "\"Helvetica Neue\", Helvetica, Arial, sans-serif";
+
 const DIVIDER = { borderTop: "1px solid #eaeaea", margin: "32px 0" };
 
 // Optional, per-project — fill in as real credits come in. A field

@@ -1,12 +1,7 @@
 import { Link } from "react-router-dom";
 import SiteChrome, { useChromeMetrics } from "../components/SiteChrome";
 import { withEmailLinks } from "../components/EmailLink";
-
-// Dense legal copy is full of &, curly quotes, and dashes — the Unica77
-// trial font is missing glyphs for several of those (they render as a
-// stray bullet), so this page intentionally uses the plain system font
-// instead of the site's display font.
-const FONT = "\"Helvetica Neue\", Helvetica, Arial, sans-serif";
+import { FONT } from "../font";
 
 const TABLE_1 = [
   ["To contact you and general Project administration (including travel booking).", "Legitimate Interests. We have a legitimate interest in being able to contact you, so that we can respond to communications from you; make arrangements with you; and for the general administration of the Project."],

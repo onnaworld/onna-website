@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useChromeMetrics } from "./SiteChrome";
+import { FONT } from "../font";
 
 // Every tile's image or motion clip. Motion frames are small looping
 // MP4s (roughly 25x lighter than the GIFs they replaced) with a JPG
@@ -100,7 +101,6 @@ export function Media({ src, alt = "" }) {
 // Projects not currently fronted with real frames live in the
 // text-only Archive list below instead of taking up a strip.
 
-const FONT = "\"Helvetica Neue\", Helvetica, Arial, sans-serif";
 const MONO = "\"JetBrains Mono\", \"IBM Plex Mono\", \"SF Mono\", Menlo, Consolas, monospace";
 const LANDSCAPE = 3 / 2;
 const PORTRAIT = 3 / 4;

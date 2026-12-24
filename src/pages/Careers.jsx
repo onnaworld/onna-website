@@ -1,10 +1,7 @@
 import { useState } from "react";
 import SiteChrome, { useChromeMetrics } from "../components/SiteChrome";
 import ApplyForm from "../components/ApplyForm";
-
-// System font — avoids the Unica77 trial's missing glyphs (@, :, &, —)
-// found on the Privacy/Information pages.
-const FONT = "\"Helvetica Neue\", Helvetica, Arial, sans-serif";
+import { FONT } from "../font";
 
 const ROLES = [
   {
