@@ -8,7 +8,7 @@ const FONT = "\"Helvetica Neue\", Helvetica, Arial, sans-serif";
 
 const BIO = (
   <>
-    ONNA is a creative production company based in <strong>Dubai</strong> and <strong>New York</strong>, working
+    ONNA is a creative production company based in Dubai and New York, working
     across fashion, luxury, hospitality, and culture. We produce stills & motion campaigns, editorials and branded
     content designed to translate across international markets.
   </>

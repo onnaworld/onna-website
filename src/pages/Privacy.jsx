@@ -155,8 +155,8 @@ function Table({ rows }) {
     <table style={{ width: "100%", borderCollapse: "collapse", margin: "24px 0", fontSize: 15 }}>
       <thead>
         <tr>
-          <th style={{ ...cellStyle, fontWeight: 600, borderBottom: "2px solid #111" }}>Purpose</th>
-          <th style={{ ...cellStyle, fontWeight: 600, borderBottom: "2px solid #111" }}>Lawful basis</th>
+          <th style={{ ...cellStyle, fontWeight: 400, borderBottom: "2px solid #111" }}>Purpose</th>
+          <th style={{ ...cellStyle, fontWeight: 400, borderBottom: "2px solid #111" }}>Lawful basis</th>
         </tr>
       </thead>
       <tbody>
@@ -207,15 +207,15 @@ function Privacy() {
             <h2 className="info-heading" style={{ margin: "0 0 16px" }}>{section.heading}</h2>
             {section.body.map(([sub, text], i) => (
               <div key={i} style={{ marginBottom: 14 }}>
-                {sub && <h3 className="info-body" style={{ fontWeight: 600, margin: "0 0 6px" }}>{sub}</h3>}
+                {sub && <h3 className="info-body" style={{ fontWeight: 400, margin: "0 0 6px" }}>{sub}</h3>}
                 <p className="info-body" style={{ lineHeight: 1.7, margin: 0, whiteSpace: "pre-line" }}>{withEmailLinks(text, { subject: "Privacy Request", className: "home-link" })}</p>
               </div>
             ))}
             {section.table1 && (
               <>
-                <h3 className="info-body" style={{ fontWeight: 600, margin: "28px 0 4px" }}>Table 1: Personal Data Processing</h3>
+                <h3 className="info-body" style={{ fontWeight: 400, margin: "28px 0 4px" }}>Table 1: Personal Data Processing</h3>
                 <Table rows={TABLE_1} />
-                <h3 className="info-body" style={{ fontWeight: 600, margin: "28px 0 4px" }}>Table 2: Special Category Data and Sensitive Personal Data Processing</h3>
+                <h3 className="info-body" style={{ fontWeight: 400, margin: "28px 0 4px" }}>Table 2: Special Category Data and Sensitive Personal Data Processing</h3>
                 <Table rows={TABLE_2} />
               </>
             )}
