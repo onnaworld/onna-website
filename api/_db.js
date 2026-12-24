@@ -5,11 +5,24 @@
 // change needed here afterwards.
 import { neon } from "@neondatabase/serverless";
 
-const connectionString =
-  process.env.DATABASE_URL ||
-  process.env.POSTGRES_URL ||
-  process.env.DATABASE_URL_UNPOOLED ||
-  process.env.POSTGRES_URL_NON_POOLING;
+// Vercel's Storage integration prefixes its env vars with whatever
+// "Connection Name" you gave it when connecting the database (e.g.
+// "STORAGE" -> STORAGE_DATABASE_URL), so the exact var name isn't
+// knowable in advance. Check the plain names first, then search for
+// any *_DATABASE_URL / *_POSTGRES_URL var — pooled over unpooled.
+function findConnectionString() {
+  const env = process.env;
+  for (const key of ["DATABASE_URL", "POSTGRES_URL", "POSTGRES_PRISMA_URL"]) {
+    if (env[key]) return env[key];
+  }
+  const keys = Object.keys(env);
+  const pooled = keys.find((k) => /_(DATABASE|POSTGRES)_URL$/.test(k) && !/UNPOOLED|NON_POOLING/.test(k));
+  if (pooled) return env[pooled];
+  const any = keys.find((k) => /_(DATABASE|POSTGRES)_URL/.test(k));
+  return any ? env[any] : undefined;
+}
+
+const connectionString = findConnectionString();
 
 if (!connectionString) {
   // Thrown inside a handler's try/catch, not at import time, so one

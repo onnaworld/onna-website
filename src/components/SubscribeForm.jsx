@@ -32,21 +32,19 @@ function SubscribeForm() {
 
   return (
     <form onSubmit={onSubmit} style={{ display: "flex", flexDirection: "column", gap: 10, maxWidth: 360 }}>
-      <div style={{ display: "flex", alignItems: "flex-end", gap: 16 }}>
-        <div className="form-field" style={{ flex: 1 }}>
-          <label className="info-micro" htmlFor="mailer-email">Join our mailing list</label>
-          <input
-            id="mailer-email"
-            className="form-input"
-            type="email"
-            required
-            placeholder="you@email.com"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-        </div>
-        <button type="submit" className="form-submit" disabled={status === "submitting"} style={{ marginBottom: 1 }}>
-          {status === "submitting" ? "..." : "Subscribe"}
+      <div style={{ display: "flex", alignItems: "flex-end", gap: 24 }}>
+        <input
+          id="mailer-email"
+          className="form-input"
+          type="email"
+          required
+          placeholder="Email address"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          style={{ flex: 1 }}
+        />
+        <button type="submit" className="form-submit" disabled={status === "submitting"} style={{ paddingBottom: 7 }}>
+          {status === "submitting" ? "Sending" : "Subscribe"}
         </button>
       </div>
       {status === "error" && (

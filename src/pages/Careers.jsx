@@ -1,6 +1,7 @@
 import { useState } from "react";
 import SiteChrome, { useChromeMetrics } from "../components/SiteChrome";
 import ApplyForm from "../components/ApplyForm";
+import EmailLink from "../components/EmailLink";
 import { FONT } from "../font";
 
 const ROLES = [
@@ -100,6 +101,7 @@ function RoleRow({ role, isOpen, onToggle }) {
 
 function Careers() {
   const [openIndex, setOpenIndex] = useState(null);
+  const [generalOpen, setGeneralOpen] = useState(false);
   const [showContent, setShowContent] = useState(false);
   const { CONTENT_MARGIN, CONTENT_TOP, FOOTER_BAR, isMobile } = useChromeMetrics();
   // Mobile: tightened section gaps (the divider's own margin plus the
@@ -168,9 +170,25 @@ function Careers() {
           <div className="strip-label">03. General</div>
           <div>
             <p className="info-body-muted" style={{ maxWidth: 760, margin: "0 0 20px" }}>
-              For general submissions to our roster, send your details below.
+              For general submissions to our roster, reach out directly or send your details below.
             </p>
-            <ApplyForm />
+            <div style={{ display: "flex", alignItems: "center", gap: 28, flexWrap: "wrap" }}>
+              <EmailLink className="contact-link">hello@onnaproduction.com</EmailLink>
+              <button
+                type="button"
+                className="text-toggle"
+                onClick={() => setGeneralOpen((o) => !o)}
+              >
+                {generalOpen ? "Close –" : "Submit Details +"}
+              </button>
+            </div>
+            <div className={`role-expand${generalOpen ? " open" : ""}`}>
+              <div>
+                <div className="role-expand-inner" style={{ paddingTop: 24, paddingBottom: 0, maxWidth: 420 }}>
+                  <ApplyForm />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
