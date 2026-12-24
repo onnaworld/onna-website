@@ -22,7 +22,7 @@ export const ORG_JSONLD = {
     { "@type": "PostalAddress", streetAddress: "Iris Bay 2205, Business Bay", addressLocality: "Dubai", addressCountry: "AE" },
     { "@type": "PostalAddress", addressLocality: "Brooklyn", addressRegion: "NY", addressCountry: "US" },
   ],
-  areaServed: ["United Arab Emirates", "Saudi Arabia", "GCC", "United States"],
+  areaServed: ["United Arab Emirates", "Saudi Arabia", "GCC", "United States", "United Kingdom"],
   knowsAbout: ["Creative production", "Film production", "Photography production", "Fashion campaigns", "Luxury hospitality campaigns", "Editorial production"],
 };
 
