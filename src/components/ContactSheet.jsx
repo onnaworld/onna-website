@@ -40,7 +40,7 @@ function useInView(ref, rootMargin, once) {
   return inView;
 }
 
-function Media({ src, alt = "" }) {
+export function Media({ src, alt = "" }) {
   const boxRef = useRef(null);
   const videoRef = useRef(null);
   const isVideo = src.endsWith(".mp4");

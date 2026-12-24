@@ -24,6 +24,11 @@ function setMeta(selector, attr, value) {
 // with the current page as visitors navigate, and gives every page one
 // real <h1> (the visual design has none) for search engines and
 // screen readers.
+// Case-study pages (/work/:slug) aren't ready to go live — not in
+// PAGES, not in the sitemap, and not linked from Work's strips yet —
+// so also tell any crawler that does stumble onto one not to index it.
+const isUnlistedCaseStudy = (pathname) => /^\/work\/[^/]+\/?$/.test(pathname);
+
 function Seo() {
   const { pathname } = useLocation();
   const page = pageFor(pathname);
@@ -38,7 +43,8 @@ function Seo() {
     setMeta('meta[property="og:description"]', "content", page.description);
     setMeta('meta[name="twitter:title"]', "content", page.title);
     setMeta('meta[name="twitter:description"]', "content", page.description);
-  }, [page, url]);
+    setMeta('meta[name="robots"]', "content", isUnlistedCaseStudy(pathname) ? "noindex, nofollow" : "index, follow");
+  }, [page, url, pathname]);
 
   return <h1 style={VISUALLY_HIDDEN}>{page.h1}</h1>;
 }
