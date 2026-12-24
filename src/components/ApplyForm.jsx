@@ -61,21 +61,20 @@ function ApplyForm({ role = null, location = null }) {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate style={{ display: "flex", flexDirection: "column", gap: 20, maxWidth: 420 }}>
+    <form onSubmit={onSubmit} noValidate style={{ display: "flex", flexDirection: "column", gap: 4, maxWidth: 560 }}>
       {isGeneral && (
-        <div className="form-field">
+        <div className="form-row">
           <label className="info-micro" htmlFor="general-role">Role</label>
           <input
             id="general-role"
             className="form-input"
             type="text"
-            placeholder="Producer, Stylist, Photographer..."
             value={values.roleInterest}
             onChange={set("roleInterest")}
           />
         </div>
       )}
-      <div className="form-field">
+      <div className="form-row">
         <label className="info-micro" htmlFor={`${role || "general"}-name`}>Name</label>
         <input
           id={`${role || "general"}-name`}
@@ -85,7 +84,7 @@ function ApplyForm({ role = null, location = null }) {
           onChange={set("name")}
         />
       </div>
-      <div className="form-field">
+      <div className="form-row">
         <label className="info-micro" htmlFor={`${role || "general"}-email`}>Email</label>
         <input
           id={`${role || "general"}-email`}
@@ -95,7 +94,7 @@ function ApplyForm({ role = null, location = null }) {
           onChange={set("email")}
         />
       </div>
-      <div className="form-field">
+      <div className="form-row">
         <label className="info-micro" htmlFor={`${role || "general"}-portfolio`}>Portfolio / resume link</label>
         <input
           id={`${role || "general"}-portfolio`}
@@ -105,7 +104,7 @@ function ApplyForm({ role = null, location = null }) {
           onChange={set("portfolio")}
         />
       </div>
-      <div className="form-field">
+      <div className="form-row">
         <label className="info-micro" htmlFor={`${role || "general"}-rate`}>Day rate</label>
         <input
           id={`${role || "general"}-rate`}
@@ -117,10 +116,10 @@ function ApplyForm({ role = null, location = null }) {
       </div>
 
       {status === "error" && (
-        <p className="info-body-muted" style={{ margin: 0 }}>{error}</p>
+        <p className="info-body-muted" style={{ margin: "12px 0 0" }}>{error}</p>
       )}
 
-      <button type="submit" className="form-submit" disabled={status === "submitting"}>
+      <button type="submit" className="form-submit" disabled={status === "submitting"} style={{ marginTop: 16 }}>
         {status === "submitting" ? "Sending..." : "Submit"}
       </button>
     </form>
