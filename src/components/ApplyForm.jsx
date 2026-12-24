@@ -20,17 +20,17 @@ function ApplyForm({ role = null, location = null }) {
     // message instead of the browser's native validation bubble.
     if (!values.name.trim()) {
       setStatus("error");
-      setError("Enter your name.");
+      setError("Please enter your name.");
       return;
     }
     if (!EMAIL_RE.test(values.email)) {
       setStatus("error");
-      setError("Enter a valid email address.");
+      setError("Please enter a valid email address.");
       return;
     }
     if (values.portfolio.trim() && !URL_RE.test(values.portfolio.trim())) {
       setStatus("error");
-      setError("Portfolio / resume link must start with http:// or https://");
+      setError("Please enter a portfolio / resume link starting with http:// or https://");
       return;
     }
     setStatus("submitting");
@@ -82,7 +82,6 @@ function ApplyForm({ role = null, location = null }) {
           id={`${role || "general"}-portfolio`}
           className="form-input"
           type="url"
-          placeholder="yourportfolio.com"
           value={values.portfolio}
           onChange={set("portfolio")}
         />

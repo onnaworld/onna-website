@@ -15,7 +15,7 @@ function SubscribeForm() {
     // message instead of the browser's native validation bubble.
     if (!EMAIL_RE.test(email)) {
       setStatus("error");
-      setError("Enter a valid email address.");
+      setError("Please enter a valid email address.");
       return;
     }
     setStatus("submitting");
