@@ -1,5 +1,8 @@
 import { useState } from "react";
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const URL_RE = /^https?:\/\/.+/i;
+
 // Posts to /api/careers (a Vercel serverless function backed by
 // Postgres). Used for both a specific role application (role/location
 // set) and the general roster submission (role/location null) — same
@@ -13,6 +16,23 @@ function ApplyForm({ role = null, location = null }) {
 
   const onSubmit = async (e) => {
     e.preventDefault();
+    // noValidate on the form so these render as the site's own inline
+    // message instead of the browser's native validation bubble.
+    if (!values.name.trim()) {
+      setStatus("error");
+      setError("Enter your name.");
+      return;
+    }
+    if (!EMAIL_RE.test(values.email)) {
+      setStatus("error");
+      setError("Enter a valid email address.");
+      return;
+    }
+    if (values.portfolio.trim() && !URL_RE.test(values.portfolio.trim())) {
+      setStatus("error");
+      setError("Portfolio / resume link must start with http:// or https://");
+      return;
+    }
     setStatus("submitting");
     setError("");
     try {
@@ -35,14 +55,13 @@ function ApplyForm({ role = null, location = null }) {
   }
 
   return (
-    <form onSubmit={onSubmit} style={{ display: "flex", flexDirection: "column", gap: 20, maxWidth: 420 }}>
+    <form onSubmit={onSubmit} noValidate style={{ display: "flex", flexDirection: "column", gap: 20, maxWidth: 420 }}>
       <div className="form-field">
         <label className="info-micro" htmlFor={`${role || "general"}-name`}>Name</label>
         <input
           id={`${role || "general"}-name`}
           className="form-input"
           type="text"
-          required
           value={values.name}
           onChange={set("name")}
         />
@@ -53,7 +72,6 @@ function ApplyForm({ role = null, location = null }) {
           id={`${role || "general"}-email`}
           className="form-input"
           type="email"
-          required
           value={values.email}
           onChange={set("email")}
         />
@@ -64,7 +82,7 @@ function ApplyForm({ role = null, location = null }) {
           id={`${role || "general"}-portfolio`}
           className="form-input"
           type="url"
-          placeholder="https://"
+          placeholder="yourportfolio.com"
           value={values.portfolio}
           onChange={set("portfolio")}
         />

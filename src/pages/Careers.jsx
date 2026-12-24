@@ -170,7 +170,7 @@ function Careers() {
           <div className="strip-label">03. General</div>
           <div>
             <p className="info-body-muted" style={{ maxWidth: 760, margin: "0 0 20px" }}>
-              For general submissions to our roster, reach out directly or send your details below.
+              For general submissions to our roster, reach out directly with your portfolio, day rate & location or send your details below.
             </p>
             <div style={{ display: "flex", alignItems: "center", gap: 28, flexWrap: "wrap" }}>
               <EmailLink className="contact-link">hello@onnaproduction.com</EmailLink>
@@ -185,6 +185,9 @@ function Careers() {
             <div className={`role-expand${generalOpen ? " open" : ""}`}>
               <div>
                 <div className="role-expand-inner" style={{ paddingTop: 24, paddingBottom: 0, maxWidth: 420 }}>
+                  <h4 className="info-micro" style={{ margin: "0 0 12px" }}>
+                    General Application
+                  </h4>
                   <ApplyForm />
                 </div>
               </div>

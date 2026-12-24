@@ -56,7 +56,9 @@ img {
   color: #111111;
   background: transparent;
   border: none;
-  border-bottom: 1px solid #d9d9d6;
+  /* Same line weight/color as the page's own dividers (DIVIDER's
+     #eaeaea), not a separate, heavier "form" grey. */
+  border-bottom: 1px solid #eaeaea;
   border-radius: 0;
   padding: 6px 0;
   outline: none;
@@ -101,6 +103,12 @@ img {
 
 .form-submit::after {
   content: "→";
+  /* .contact-link's arrow is set in the sans body font at 16px; match
+     it here instead of inheriting the mono label's 12px, which read as
+     a stubby, cut-off arrow next to the rest of the site's. */
+  font-family: "Unica77LLWeb-Regular", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  text-transform: none;
   opacity: 0;
   transform: translateX(-4px);
   transition: opacity 200ms ease, transform 200ms ease;
