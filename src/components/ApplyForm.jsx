@@ -8,9 +8,14 @@ const URL_RE = /^https?:\/\/.+/i;
 // set) and the general roster submission (role/location null) — same
 // shape, same table, a null role column tells them apart.
 function ApplyForm({ role = null, location = null }) {
-  const [values, setValues] = useState({ name: "", email: "", portfolio: "", dayRate: "" });
+  const [values, setValues] = useState({ name: "", email: "", portfolio: "", dayRate: "", roleInterest: "" });
   const [status, setStatus] = useState("idle"); // idle | submitting | success | error
   const [error, setError] = useState("");
+
+  // A specific role application already knows its role (passed in as
+  // the role prop, fixed); the general roster submission doesn't, so
+  // it gets its own free-text field for it instead.
+  const isGeneral = !role;
 
   const set = (field) => (e) => setValues((v) => ({ ...v, [field]: e.target.value }));
 
@@ -36,10 +41,11 @@ function ApplyForm({ role = null, location = null }) {
     setStatus("submitting");
     setError("");
     try {
+      const { roleInterest, ...rest } = values;
       const res = await fetch("/api/careers", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, role, location }),
+        body: JSON.stringify({ ...rest, role: isGeneral ? roleInterest.trim() || null : role, location }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Something went wrong.");
@@ -56,6 +62,19 @@ function ApplyForm({ role = null, location = null }) {
 
   return (
     <form onSubmit={onSubmit} noValidate style={{ display: "flex", flexDirection: "column", gap: 20, maxWidth: 420 }}>
+      {isGeneral && (
+        <div className="form-field">
+          <label className="info-micro" htmlFor="general-role">Role</label>
+          <input
+            id="general-role"
+            className="form-input"
+            type="text"
+            placeholder="Producer, Stylist, Photographer..."
+            value={values.roleInterest}
+            onChange={set("roleInterest")}
+          />
+        </div>
+      )}
       <div className="form-field">
         <label className="info-micro" htmlFor={`${role || "general"}-name`}>Name</label>
         <input
