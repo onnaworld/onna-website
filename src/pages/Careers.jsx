@@ -184,11 +184,13 @@ function Careers() {
             </div>
             <div className={`role-expand${generalOpen ? " open" : ""}`}>
               <div>
-                <div className="role-expand-inner" style={{ paddingTop: 24, paddingBottom: 0, maxWidth: 420 }}>
-                  <h4 className="info-micro" style={{ margin: "0 0 12px" }}>
-                    Apply to the Roster
-                  </h4>
-                  <ApplyForm />
+                <div className="role-expand-inner" style={{ paddingTop: 24 }}>
+                  <div style={{ maxWidth: 900 }}>
+                    <h4 className="info-micro" style={{ margin: "0 0 12px" }}>
+                      Apply to the Roster
+                    </h4>
+                    <ApplyForm />
+                  </div>
                 </div>
               </div>
             </div>
