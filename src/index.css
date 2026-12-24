@@ -46,38 +46,22 @@ img {
 /* Tight inline row: label | input on one line, instead of a label
    stacked above a full-width field — keeps each row compact so a
    5-field form doesn't read as a long stacked block. */
+/* Each row is just its one input — the field's name lives in the
+   placeholder (and an aria-label for screen readers) instead of a
+   separate persistent label, so clicking in wipes "Role"/"Name"/etc.
+   and you type straight over it. */
 .form-row {
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
   padding: 10px 0;
   border-bottom: 1px solid #eaeaea;
 }
 
-.form-row .info-micro {
-  flex: 0 0 200px;
-  white-space: nowrap;
-}
-
 .form-row .form-input {
-  flex: 1;
   border-bottom: none;
   padding: 0;
 }
 
 .form-row:focus-within {
   border-bottom-color: #111111;
-}
-
-@media (max-width: 767px) {
-  .form-row {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4px;
-  }
-  .form-row .info-micro {
-    flex: none;
-  }
 }
 
 .form-input,

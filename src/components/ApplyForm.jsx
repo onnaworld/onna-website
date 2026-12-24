@@ -35,7 +35,7 @@ function ApplyForm({ role = null, location = null }) {
     }
     if (values.portfolio.trim() && !URL_RE.test(values.portfolio.trim())) {
       setStatus("error");
-      setError("Please enter a portfolio / resume link starting with http:// or https://");
+      setError("Please enter a portfolio link starting with http:// or https://");
       return;
     }
     setStatus("submitting");
@@ -64,9 +64,9 @@ function ApplyForm({ role = null, location = null }) {
     <form onSubmit={onSubmit} noValidate style={{ display: "flex", flexDirection: "column", gap: 4, maxWidth: 560 }}>
       {isGeneral && (
         <div className="form-row">
-          <label className="info-micro" htmlFor="general-role">Role</label>
           <input
-            id="general-role"
+            aria-label="Role"
+            placeholder="Role"
             className="form-input"
             type="text"
             value={values.roleInterest}
@@ -75,9 +75,9 @@ function ApplyForm({ role = null, location = null }) {
         </div>
       )}
       <div className="form-row">
-        <label className="info-micro" htmlFor={`${role || "general"}-name`}>Name</label>
         <input
-          id={`${role || "general"}-name`}
+          aria-label="Name"
+          placeholder="Name"
           className="form-input"
           type="text"
           value={values.name}
@@ -85,9 +85,9 @@ function ApplyForm({ role = null, location = null }) {
         />
       </div>
       <div className="form-row">
-        <label className="info-micro" htmlFor={`${role || "general"}-email`}>Email</label>
         <input
-          id={`${role || "general"}-email`}
+          aria-label="Email"
+          placeholder="Email"
           className="form-input"
           type="email"
           value={values.email}
@@ -95,9 +95,9 @@ function ApplyForm({ role = null, location = null }) {
         />
       </div>
       <div className="form-row">
-        <label className="info-micro" htmlFor={`${role || "general"}-portfolio`}>Portfolio / resume link</label>
         <input
-          id={`${role || "general"}-portfolio`}
+          aria-label="Portfolio"
+          placeholder="Portfolio"
           className="form-input"
           type="url"
           value={values.portfolio}
@@ -105,9 +105,9 @@ function ApplyForm({ role = null, location = null }) {
         />
       </div>
       <div className="form-row">
-        <label className="info-micro" htmlFor={`${role || "general"}-rate`}>Day rate</label>
         <input
-          id={`${role || "general"}-rate`}
+          aria-label="Day rate"
+          placeholder="Day Rate"
           className="form-input"
           type="text"
           value={values.dayRate}
