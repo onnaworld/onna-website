@@ -1,9 +1,11 @@
-// POST /api/subscribe — mailer list signup. Captures email only (no
-// sending capability here, by design): export/query this table
-// yourself when you want to actually send something. Table is
-// created on first call.
+// POST /api/subscribe — mailer list signup. Saved to our own Postgres
+// table (system of record) and pushed into Resend's "Mailing List"
+// segment, so an actual campaign can be sent to subscribers later
+// from Resend's dashboard (Audience -> Broadcasts) without writing
+// any send-side code here.
 import { requireDb } from "./_db.js";
 import { sendNotification, row } from "./_email.js";
+import { addToMailingList } from "./_audience.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -36,9 +38,14 @@ export default async function handler(req, res) {
       ON CONFLICT (email) DO NOTHING
     `;
 
-    // Awaited, not fire-and-forget — see the comment in careers.js:
-    // an un-awaited fetch can get killed mid-connection the instant
-    // this function returns its response.
+    // Both awaited, not fire-and-forget — see the comment in
+    // careers.js: an un-awaited fetch can get killed mid-connection
+    // the instant this function returns its response.
+    try {
+      await addToMailingList(email.trim().toLowerCase());
+    } catch (err) {
+      console.error("subscribe mailing-list add failed:", err);
+    }
     try {
       await sendNotification({
         subject: "New mailing list subscriber",
