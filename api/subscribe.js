@@ -3,6 +3,7 @@
 // yourself when you want to actually send something. Table is
 // created on first call.
 import { requireDb } from "./_db.js";
+import { sendNotification, row } from "./_email.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -34,6 +35,11 @@ export default async function handler(req, res) {
       VALUES (${email.trim().toLowerCase()})
       ON CONFLICT (email) DO NOTHING
     `;
+
+    sendNotification({
+      subject: "New mailing list subscriber",
+      html: row("Email", email.trim().toLowerCase()),
+    }).catch((err) => console.error("subscribe notification email failed:", err));
 
     return res.status(200).json({ ok: true });
   } catch (err) {

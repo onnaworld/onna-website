@@ -3,6 +3,7 @@
 // general submission). Table is created on first call, so there's no
 // separate migration step beyond provisioning the database itself.
 import { requireDb } from "./_db.js";
+import { sendNotification, row } from "./_email.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const URL_RE = /^https?:\/\/.+/i;
@@ -52,6 +53,21 @@ export default async function handler(req, res) {
       INSERT INTO careers_submissions (name, email, role, location, portfolio, day_rate, message)
       VALUES (${name.trim()}, ${email.trim().toLowerCase()}, ${role || null}, ${location || null}, ${portfolio || null}, ${dayRate || null}, ${message || null})
     `;
+
+    // Best-effort: a submission is already saved at this point, so a
+    // failed notification email should never turn into a 500 for the
+    // person applying.
+    sendNotification({
+      subject: `Careers submission: ${role || "General roster"}`,
+      html: [
+        row("Name", name.trim()),
+        row("Email", email.trim().toLowerCase()),
+        row("Role", role),
+        row("Location", location),
+        row("Portfolio", portfolio),
+        row("Message", message),
+      ].join(""),
+    }).catch((err) => console.error("careers notification email failed:", err));
 
     return res.status(200).json({ ok: true });
   } catch (err) {
