@@ -54,20 +54,28 @@ export default async function handler(req, res) {
       VALUES (${name.trim()}, ${email.trim().toLowerCase()}, ${role || null}, ${location || null}, ${portfolio || null}, ${dayRate || null}, ${message || null})
     `;
 
-    // Best-effort: a submission is already saved at this point, so a
-    // failed notification email should never turn into a 500 for the
-    // person applying.
-    sendNotification({
-      subject: `Careers submission: ${role || "General roster"}`,
-      html: [
-        row("Name", name.trim()),
-        row("Email", email.trim().toLowerCase()),
-        row("Role", role),
-        row("Location", location),
-        row("Portfolio", portfolio),
-        row("Message", message),
-      ].join(""),
-    }).catch((err) => console.error("careers notification email failed:", err));
+    // A submission is already saved at this point, so a failed
+    // notification email is caught rather than turned into a 500 for
+    // the person applying — but it must be awaited: Vercel can freeze
+    // the function the instant the response is sent, killing any
+    // still-in-flight fetch (this is what was silently dropping the
+    // email before — the connection to Resend never got the chance
+    // to finish its TLS handshake).
+    try {
+      await sendNotification({
+        subject: `Careers submission: ${role || "General roster"}`,
+        html: [
+          row("Name", name.trim()),
+          row("Email", email.trim().toLowerCase()),
+          row("Role", role),
+          row("Location", location),
+          row("Portfolio", portfolio),
+          row("Message", message),
+        ].join(""),
+      });
+    } catch (err) {
+      console.error("careers notification email failed:", err);
+    }
 
     return res.status(200).json({ ok: true });
   } catch (err) {

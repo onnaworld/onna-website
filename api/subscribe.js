@@ -36,10 +36,17 @@ export default async function handler(req, res) {
       ON CONFLICT (email) DO NOTHING
     `;
 
-    sendNotification({
-      subject: "New mailing list subscriber",
-      html: row("Email", email.trim().toLowerCase()),
-    }).catch((err) => console.error("subscribe notification email failed:", err));
+    // Awaited, not fire-and-forget — see the comment in careers.js:
+    // an un-awaited fetch can get killed mid-connection the instant
+    // this function returns its response.
+    try {
+      await sendNotification({
+        subject: "New mailing list subscriber",
+        html: row("Email", email.trim().toLowerCase()),
+      });
+    } catch (err) {
+      console.error("subscribe notification email failed:", err);
+    }
 
     return res.status(200).json({ ok: true });
   } catch (err) {
