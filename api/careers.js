@@ -6,7 +6,10 @@ import { requireDb } from "./_db.js";
 import { sendNotification, row } from "./_email.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const URL_RE = /^https?:\/\/.+/i;
+// Mirrors ApplyForm.jsx's client-side check: accepts the scheme if a
+// caller includes it (the form doesn't ask for one), strips it, then
+// requires a plain www.example.tld shape.
+const WWW_RE = /^www\.[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i;
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -28,9 +31,11 @@ export default async function handler(req, res) {
   if (!location && (!role || typeof role !== "string" || !role.trim())) {
     return res.status(400).json({ error: "Role is required." });
   }
-  if (!portfolio || typeof portfolio !== "string" || !URL_RE.test(portfolio.trim())) {
-    return res.status(400).json({ error: "A portfolio link starting with http:// or https:// is required." });
+  const bareDomain = typeof portfolio === "string" ? portfolio.trim().replace(/^https?:\/\//i, "") : "";
+  if (!WWW_RE.test(bareDomain)) {
+    return res.status(400).json({ error: "A portfolio link starting with www. is required." });
   }
+  const normalizedPortfolio = `https://${bareDomain}`;
 
   try {
     const sql = requireDb();
@@ -51,7 +56,7 @@ export default async function handler(req, res) {
 
     await sql`
       INSERT INTO careers_submissions (name, email, role, location, portfolio, day_rate, message)
-      VALUES (${name.trim()}, ${email.trim().toLowerCase()}, ${role || null}, ${location || null}, ${portfolio || null}, ${dayRate || null}, ${message || null})
+      VALUES (${name.trim()}, ${email.trim().toLowerCase()}, ${role || null}, ${location || null}, ${normalizedPortfolio}, ${dayRate || null}, ${message || null})
     `;
 
     // A submission is already saved at this point, so a failed
@@ -69,7 +74,7 @@ export default async function handler(req, res) {
           row("Email", email.trim().toLowerCase()),
           row("Role", role),
           row("Location", location),
-          row("Portfolio", portfolio),
+          row("Portfolio", normalizedPortfolio),
           row("Message", message),
         ].join(""),
       });

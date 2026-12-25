@@ -1,7 +1,14 @@
 import { useState } from "react";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const URL_RE = /^https?:\/\/.+/i;
+// www.example.com, www.example.co.uk, www.example.net/path — any TLD,
+// optional path. The scheme is never typed; we prepend https:// for
+// them, both for display back and for what actually gets submitted.
+const WWW_RE = /^www\.[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i;
+
+function normalizePortfolio(value) {
+  return value.trim().replace(/^https?:\/\//i, "");
+}
 
 // Posts to /api/careers (a Vercel serverless function backed by
 // Postgres). Used for both a specific role application (role/location
@@ -38,9 +45,10 @@ function ApplyForm({ role = null, location = null }) {
       setError("Please enter a valid email address.");
       return;
     }
-    if (!URL_RE.test(values.portfolio.trim())) {
+    const portfolio = normalizePortfolio(values.portfolio);
+    if (!WWW_RE.test(portfolio)) {
       setStatus("error");
-      setError("Please enter a portfolio link starting with http:// or https://");
+      setError("Please enter a portfolio link starting with www. (e.g. www.yoursite.com)");
       return;
     }
     setStatus("submitting");
@@ -50,7 +58,7 @@ function ApplyForm({ role = null, location = null }) {
       const res = await fetch("/api/careers", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...rest, role: isGeneral ? roleInterest.trim() || null : role, location }),
+        body: JSON.stringify({ ...rest, portfolio: `https://${portfolio}`, role: isGeneral ? roleInterest.trim() || null : role, location }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Something went wrong.");
@@ -104,7 +112,7 @@ function ApplyForm({ role = null, location = null }) {
           aria-label="Portfolio"
           placeholder="Portfolio"
           className="form-input"
-          type="url"
+          type="text"
           value={values.portfolio}
           onChange={set("portfolio")}
         />
