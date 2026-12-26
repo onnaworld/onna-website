@@ -21,6 +21,7 @@ const CREDITS = {
 function CaseStudy() {
   const { slug } = useParams();
   const { CONTENT_MARGIN, CONTENT_TOP, FOOTER_BAR, isMobile } = useChromeMetrics();
+  const [showContent, setShowContent] = useState(false);
   const [marked, setMarked] = useState(0);
   const [hoveredIndex, setHoveredIndex] = useState(null);
 
@@ -35,7 +36,7 @@ function CaseStudy() {
 
   return (
     <div style={{ minHeight: "100vh", position: "relative", background: "#FAF9F6", fontFamily: FONT }}>
-      <SiteChrome barColor="#FAF9F6" />
+      <SiteChrome onReady={() => setShowContent(true)} barColor="#FAF9F6" />
 
       <div
         style={{
@@ -44,6 +45,9 @@ function CaseStudy() {
           paddingBottom: FOOTER_BAR + 48,
           paddingLeft: CONTENT_MARGIN,
           paddingRight: CONTENT_MARGIN,
+          opacity: showContent ? 1 : 0,
+          transform: showContent ? "translateY(0)" : "translateY(8px)",
+          transition: "opacity 250ms ease, transform 250ms ease",
         }}
       >
         <Link to="/work" className="strip-label" style={{ display: "inline-block", marginBottom: 32, textDecoration: "none" }}>
