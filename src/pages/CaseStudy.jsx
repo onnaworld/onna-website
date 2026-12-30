@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import SiteChrome, { useChromeMetrics } from "../components/SiteChrome";
-import { PROJECTS, Frame } from "../components/ContactSheet";
+import { PROJECTS, Frame, Media } from "../components/ContactSheet";
+import { GALLERY } from "../caseStudyGallery";
 import { FONT } from "../font";
 
 // Not linked from anywhere yet (Work's strips still just mark a tile
@@ -33,6 +34,7 @@ function CaseStudy() {
   const next = PROJECTS[(index + 1) % PROJECTS.length];
   const credits = CREDITS[project.slug];
   const frames = project.frames;
+  const gallery = GALLERY[project.slug] || [];
 
   return (
     <div style={{ minHeight: "100vh", position: "relative", background: "#FAF9F6", fontFamily: FONT }}>
@@ -81,6 +83,31 @@ function CaseStudy() {
             ))}
           </div>
         </div>
+
+        {/* Stills gallery: justified rows. Each image's flex-grow is its
+            own aspect ratio and its box keeps that ratio, so every image
+            in a row lands at exactly the same height and the row fills
+            the full track width, whatever mix of portrait/landscape it
+            holds. Nothing is cropped. */}
+        {gallery.length > 0 && (
+          <>
+            <div style={DIVIDER} />
+            <div className="ws-row">
+              <div className="strip-label" style={{ whiteSpace: "nowrap" }}>Stills</div>
+              <div style={{ display: "flex", flexDirection: "column", gap: isMobile ? 4 : 12 }}>
+                {gallery.map((row, r) => (
+                  <div key={r} style={{ display: "flex", gap: isMobile ? 4 : 12 }}>
+                    {row.map((img, i) => (
+                      <div key={i} style={{ flex: `${img.aspect} 1 0%`, minWidth: 0, aspectRatio: img.aspect }}>
+                        <Media src={img.src} alt={`${project.title}, still`} />
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </>
+        )}
 
         <div style={DIVIDER} />
 
