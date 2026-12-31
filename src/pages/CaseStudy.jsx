@@ -2,21 +2,17 @@ import { useEffect, useRef, useState } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import SiteChrome, { useChromeMetrics } from "../components/SiteChrome";
 import { PROJECTS, Frame, Media } from "../components/ContactSheet";
-import { GALLERY, FILMS } from "../caseStudyGallery";
+import { GALLERY, FILMS, NO_PAGE } from "../caseStudyGallery";
 import { FONT } from "../font";
 
-// Not linked from anywhere yet (Work's strips still just mark a tile
-// on click) and not in src/seo.js's PAGES, so it's excluded from the
-// sitemap/robots and gets no prerendered SEO file — reachable by
-// direct URL only, for working on the template before it goes live.
+// One page per Work strip (except NO_PAGE), linked from each strip's
+// "View Project" line; listed in src/seo.js so it's prerendered and in
+// the sitemap.
 
 const DIVIDER = { borderTop: "1px solid #eaeaea", margin: "32px 0" };
 
 // Optional, per-project — fill in as real credits come in. A field
 // left out just doesn't render; nothing here is placeholder/fake text.
-// Projects that stay on the Work page but get no case-study page.
-const NO_PAGE = new Set(["vogue-covers"]);
-
 const CREDITS = {
   "moonlight-basin": { client: "One&Only Moonlight Basin", role: "Full-service production" },
   "aman-saudi": {

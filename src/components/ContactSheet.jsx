@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { hasCaseStudy } from "../caseStudyGallery";
 import { useChromeMetrics } from "./SiteChrome";
 import { FONT } from "../font";
 
@@ -496,23 +498,34 @@ function Strip({ index, project }) {
           caps at 3 columns instead of scrolling sideways, and skips
           the per-tile "01.1" numbers — redundant once there's no
           index to navigate by. */}
-      <div className="ws-frames" style={{ "--cols": frames.reduce((n, f) => n + (f.span || 1), 0) }}>
-        {frames.map((frame, i) => (
-          <Frame
-            key={i}
-            number={isMobile ? null : `${String(index + 1).padStart(2, "0")}.${i + 1}`}
-            alt={`${project.title}, frame ${i + 1}`}
-            marked={marked === i}
-            hovered={hoveredIndex === i}
-            dimmed={hoveredIndex !== null && hoveredIndex !== i}
-            src={frame.src}
-            orientation={frame.orientation}
-            span={frame.span}
-            onClick={() => setMarked(i)}
-            onHoverStart={() => setHoveredIndex(i)}
-            onHoverEnd={() => setHoveredIndex(null)}
-          />
-        ))}
+      <div>
+        <div className="ws-frames" style={{ "--cols": frames.reduce((n, f) => n + (f.span || 1), 0) }}>
+          {frames.map((frame, i) => (
+            <Frame
+              key={i}
+              number={isMobile ? null : `${String(index + 1).padStart(2, "0")}.${i + 1}`}
+              alt={`${project.title}, frame ${i + 1}`}
+              marked={marked === i}
+              hovered={hoveredIndex === i}
+              dimmed={hoveredIndex !== null && hoveredIndex !== i}
+              src={frame.src}
+              orientation={frame.orientation}
+              span={frame.span}
+              onClick={() => setMarked(i)}
+              onHoverStart={() => setHoveredIndex(i)}
+              onHoverEnd={() => setHoveredIndex(null)}
+            />
+          ))}
+        </div>
+        {hasCaseStudy(project.slug) && (
+          <Link
+            to={`/work/${project.slug}`}
+            className="strip-label"
+            style={{ display: "inline-block", marginTop: isMobile ? 8 : 12, textDecoration: "none", color: "#111" }}
+          >
+            View Project &rarr;
+          </Link>
+        )}
       </div>
     </motion.div>
   );

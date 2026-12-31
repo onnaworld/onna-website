@@ -55,12 +55,13 @@ for (const [path, page] of Object.entries(PAGES)) {
   html = html.replace(/https:\/\/onna-website\.vercel\.app/g, SITE);
   html = html.replace("</head>", `  <script type="application/ld+json">${JSON.stringify(ORG_JSONLD)}</script>\n  </head>`);
   // Same words a visitor sees, laid out plainly; React swaps it out on load.
+  const body = BODY[path] ?? `<p>${esc(page.description)}</p><p><a href="/work">All work</a></p>`;
   const hidden = "position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap";
-  html = html.replace('<div id="root"></div>', `<div id="root"><div style="${hidden}"><h1>${esc(page.h1)}</h1>${nav}${BODY[path]}</div></div>`);
+  html = html.replace('<div id="root"></div>', `<div id="root"><div style="${hidden}"><h1>${esc(page.h1)}</h1>${nav}${body}</div></div>`);
 
   if (path === "/") writeFileSync(new URL("index.html", dist), html);
   else {
-    mkdirSync(new URL("_seo/", dist), { recursive: true });
+    mkdirSync(new URL(`_seo${path.slice(0, path.lastIndexOf("/") + 1)}`, dist), { recursive: true });
     writeFileSync(new URL(`_seo${path}.html`, dist), html);
   }
 }

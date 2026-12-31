@@ -39,6 +39,42 @@ export const PAGES = {
       "Selected production work by ONNA: campaigns and editorials for Aman, One&Only, Cipriani, Nike, Columbia, Oysho, Vogue Arabia, Bvlgari, JA Resorts and more.",
     h1: "Work | Selected campaigns and editorials produced by ONNA",
   },
+  // Case studies (one per Work strip with a page).
+  "/work/moonlight-basin": {
+    title: "One&Only Moonlight Basin | Campaign Production | ONNA",
+    description: "One&Only Moonlight Basin, Montana: a stills and motion campaign produced by ONNA.",
+    h1: "One&Only Moonlight Basin | Campaign Production",
+  },
+  "/work/aman-saudi": {
+    title: "Aman, Saudi Arabia | Film & Stills Production | ONNA",
+    description: "Aman, Saudi Arabia: a film and stills campaign produced by ONNA in the Saudi desert.",
+    h1: "Aman, Saudi Arabia | Film & Stills Production",
+  },
+  "/work/cipriani-mr-c": {
+    title: "Cipriani, Mr. C Residences | Film & Stills Production | ONNA",
+    description: "Cipriani, Mr. C Residences: a brand film and lifestyle stills produced by ONNA with Noë & Associates.",
+    h1: "Cipriani, Mr. C Residences | Film & Stills Production",
+  },
+  "/work/nike": {
+    title: "Nike, Vomero 18 | Event Film & Stills | ONNA",
+    description: "Nike, Vomero 18: event film and stills produced by ONNA in Dubai, directed and photographed by Will Beach.",
+    h1: "Nike, Vomero 18 | Event Film & Stills",
+  },
+  "/work/columbia": {
+    title: "Columbia, Ramadan Activation | Film & Stills | ONNA",
+    description: "Columbia Hike Society Ramadan activation on Jebel Jais, Ras Al Khaimah: film and stills produced by ONNA for IMA.",
+    h1: "Columbia, Ramadan Activation | Film & Stills",
+  },
+  "/work/oysho-new-york": {
+    title: "Oysho, New York | Campaign Production | ONNA",
+    description: "Oysho, New York: a street campaign shot across SoHo, produced by ONNA and photographed by Jonny Nieves.",
+    h1: "Oysho, New York | Campaign Production",
+  },
+  "/work/yasmin-mansour": {
+    title: "Vogue Arabia, Yasmin Mansour | Editorial Production | ONNA",
+    description: "Vogue Arabia x Yasmin Mansour: a fashion editorial produced by ONNA.",
+    h1: "Vogue Arabia, Yasmin Mansour | Editorial Production",
+  },
   "/information": {
     title: "About ONNA | Production Services in Dubai & New York",
     description:

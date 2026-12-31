@@ -37,6 +37,10 @@
       "destination": "/_seo/privacy.html"
     },
     {
+      "source": "/work/:slug(moonlight-basin|aman-saudi|cipriani-mr-c|nike|columbia|oysho-new-york|yasmin-mansour)",
+      "destination": "/_seo/work/:slug.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

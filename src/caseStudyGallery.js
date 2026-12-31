@@ -3,6 +3,10 @@
 // out justified (CaseStudy.jsx) so its images share one height and
 // fill the full width, each at its own native ratio (no cropping).
 // aspect = width / height of the exported file.
+// Projects that stay on the Work page but get no case-study page.
+export const NO_PAGE = new Set(["vogue-covers"]);
+export const hasCaseStudy = (slug) => !!slug && !NO_PAGE.has(slug);
+
 export const GALLERY = {
   "moonlight-basin": [
     [{ src: "/work/one-only/gallery/01.jpg", aspect: 1800 / 1423 }, { src: "/work/one-only/gallery/02.jpg", aspect: 1334 / 1800 }, { src: "/work/one-only/gallery/03.jpg", aspect: 1800 / 1440 }],

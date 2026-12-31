@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { SITE, pageFor } from "../seo";
+import { SITE, PAGES, pageFor } from "../seo";
 
 // Screen-reader / crawler-only: present in the page, not drawn.
 const VISUALLY_HIDDEN = {
@@ -24,10 +24,10 @@ function setMeta(selector, attr, value) {
 // with the current page as visitors navigate, and gives every page one
 // real <h1> (the visual design has none) for search engines and
 // screen readers.
-// Case-study pages (/work/:slug) aren't ready to go live — not in
-// PAGES, not in the sitemap, and not linked from Work's strips yet —
-// so also tell any crawler that does stumble onto one not to index it.
-const isUnlistedCaseStudy = (pathname) => /^\/work\/[^/]+\/?$/.test(pathname);
+// A /work/:slug URL that isn't a listed case study (not in PAGES)
+// gets noindex, so crawlers never index a stray or retired slug.
+const isUnlistedCaseStudy = (pathname) =>
+  /^\/work\/[^/]+\/?$/.test(pathname) && !PAGES[pathname.replace(/\/+$/, "")];
 
 function Seo() {
   const { pathname } = useLocation();
