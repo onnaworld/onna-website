@@ -488,8 +488,15 @@ function Strip({ index, project }) {
       {/* Left rail: single-line index + title, never wraps. Shared
           .strip-label class — also used by Information/Careers'
           numbered section labels, so both match exactly. */}
-      <div className="strip-label" style={{ whiteSpace: "nowrap" }}>
-        {String(index + 1).padStart(2, "0")}. {project.title.toUpperCase()}
+      <div>
+        <div className="strip-label" style={{ whiteSpace: "nowrap" }}>
+          {String(index + 1).padStart(2, "0")}. {project.title.toUpperCase()}
+        </div>
+        {hasCaseStudy(project.slug) && (
+          <Link to={`/work/${project.slug}`} className="ws-view-link">
+            View Project &rarr;
+          </Link>
+        )}
       </div>
 
       {/* Right track: the frame grid — 5 columns normally, but a
@@ -498,34 +505,23 @@ function Strip({ index, project }) {
           caps at 3 columns instead of scrolling sideways, and skips
           the per-tile "01.1" numbers — redundant once there's no
           index to navigate by. */}
-      <div>
-        <div className="ws-frames" style={{ "--cols": frames.reduce((n, f) => n + (f.span || 1), 0) }}>
-          {frames.map((frame, i) => (
-            <Frame
-              key={i}
-              number={isMobile ? null : `${String(index + 1).padStart(2, "0")}.${i + 1}`}
-              alt={`${project.title}, frame ${i + 1}`}
-              marked={marked === i}
-              hovered={hoveredIndex === i}
-              dimmed={hoveredIndex !== null && hoveredIndex !== i}
-              src={frame.src}
-              orientation={frame.orientation}
-              span={frame.span}
-              onClick={() => setMarked(i)}
-              onHoverStart={() => setHoveredIndex(i)}
-              onHoverEnd={() => setHoveredIndex(null)}
-            />
-          ))}
-        </div>
-        {hasCaseStudy(project.slug) && (
-          <Link
-            to={`/work/${project.slug}`}
-            className="strip-label"
-            style={{ display: "inline-block", marginTop: isMobile ? 8 : 12, textDecoration: "none", color: "#111" }}
-          >
-            View Project &rarr;
-          </Link>
-        )}
+      <div className="ws-frames" style={{ "--cols": frames.reduce((n, f) => n + (f.span || 1), 0) }}>
+        {frames.map((frame, i) => (
+          <Frame
+            key={i}
+            number={isMobile ? null : `${String(index + 1).padStart(2, "0")}.${i + 1}`}
+            alt={`${project.title}, frame ${i + 1}`}
+            marked={marked === i}
+            hovered={hoveredIndex === i}
+            dimmed={hoveredIndex !== null && hoveredIndex !== i}
+            src={frame.src}
+            orientation={frame.orientation}
+            span={frame.span}
+            onClick={() => setMarked(i)}
+            onHoverStart={() => setHoveredIndex(i)}
+            onHoverEnd={() => setHoveredIndex(null)}
+          />
+        ))}
       </div>
     </motion.div>
   );

@@ -416,6 +416,20 @@ ul > li::before {
   text-transform: uppercase;
 }
 
+/* Quiet "View Project" line under each Work strip's title. */
+.ws-view-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-family: "JetBrains Mono", "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #a3a3a3;
+  transition: color 200ms ease;
+}
+.ws-view-link:hover { color: #111111; }
+
 .info-micro {
   font-family: "JetBrains Mono", "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
   font-size: 12px;
