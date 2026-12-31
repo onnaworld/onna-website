@@ -14,7 +14,14 @@ const DIVIDER = { borderTop: "1px solid #eaeaea", margin: "32px 0" };
 // Optional, per-project — fill in as real credits come in. A field
 // left out just doesn't render; nothing here is placeholder/fake text.
 const CREDITS = {
-  "moonlight-basin": { client: "One&Only Moonlight Basin", role: "Full-service production" },
+  "moonlight-basin": {
+    client: "One&Only Moonlight Basin",
+    role: "Full-service production",
+    team: [
+      ["Production", "ONNA"],
+      ["Local Production", "Willson Project"],
+    ],
+  },
   "aman-saudi": {
     client: "Aman, Saudi Arabia",
     role: "Full-service production",
