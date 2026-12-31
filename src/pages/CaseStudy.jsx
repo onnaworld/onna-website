@@ -52,6 +52,13 @@ const CREDITS = {
       ["Production", "ONNA"],
     ],
   },
+  nike: {
+    client: "Nike",
+    team: [
+      ["Photographer", "Will Beach"],
+      ["Production", "ONNA"],
+    ],
+  },
   "oysho-new-york": {
     client: "Oysho",
     team: [
