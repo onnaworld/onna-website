@@ -55,7 +55,7 @@ const CREDITS = {
   nike: {
     client: "Nike",
     team: [
-      ["Photographer", "Will Beach"],
+      ["Director & Photographer", "Will Beach"],
       ["Production", "ONNA"],
     ],
   },
