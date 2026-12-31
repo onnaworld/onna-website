@@ -29,11 +29,9 @@ export const GALLERY = {
     [{ src: "/work/nike/gallery/04.jpg", aspect: 1440 / 1800 }, { src: "/work/nike/gallery/05.jpg", aspect: 1440 / 1800 }, { src: "/work/nike/gallery/06.jpg", aspect: 1440 / 1800 }],
   ],
   "columbia": [
-    [{ src: "/work/columbia/gallery/01.jpg", aspect: 1800 / 1013 }, { src: "/work/columbia/gallery/02.jpg", aspect: 1800 / 1200 }],
+    [{ src: "/work/columbia/gallery/01.jpg", aspect: 1800 / 1200 }, { src: "/work/columbia/gallery/02.jpg", aspect: 1800 / 1200 }],
     [{ src: "/work/columbia/gallery/03.jpg", aspect: 1800 / 1200 }, { src: "/work/columbia/gallery/04.jpg", aspect: 1200 / 1800 }, { src: "/work/columbia/gallery/05.jpg", aspect: 1800 / 1200 }],
-    [{ src: "/work/columbia/gallery/06.jpg", aspect: 1800 / 1200 }, { src: "/work/columbia/gallery/07.jpg", aspect: 1800 / 1200 }],
-    [{ src: "/work/columbia/gallery/08.jpg", aspect: 1800 / 1200 }, { src: "/work/columbia/gallery/09.jpg", aspect: 1800 / 1200 }, { src: "/work/columbia/gallery/10.jpg", aspect: 1800 / 1200 }],
-    [{ src: "/work/columbia/gallery/11.jpg", aspect: 1800 / 1200 }, { src: "/work/columbia/gallery/12.jpg", aspect: 1200 / 1800 }, { src: "/work/columbia/gallery/13.jpg", aspect: 1800 / 1200 }],
+    [{ src: "/work/columbia/gallery/06.jpg", aspect: 1800 / 1200 }, { src: "/work/columbia/gallery/07.jpg", aspect: 1800 / 1200 }, { src: "/work/columbia/gallery/08.jpg", aspect: 1800 / 1200 }],
   ],
   "oysho-new-york": [
     [{ src: "/work/oysho/gallery/01.jpg", aspect: 1238 / 1800 }, { src: "/work/oysho/gallery/02.jpg", aspect: 1800 / 1308 }, { src: "/work/oysho/gallery/03.jpg", aspect: 1238 / 1800 }],
