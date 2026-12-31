@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import SiteChrome, { useChromeMetrics } from "../components/SiteChrome";
 import { PROJECTS, Frame, Media } from "../components/ContactSheet";
-import { GALLERY } from "../caseStudyGallery";
+import { GALLERY, FILMS } from "../caseStudyGallery";
 import { FONT } from "../font";
 
 // Not linked from anywhere yet (Work's strips still just mark a tile
@@ -14,10 +14,115 @@ const DIVIDER = { borderTop: "1px solid #eaeaea", margin: "32px 0" };
 
 // Optional, per-project — fill in as real credits come in. A field
 // left out just doesn't render; nothing here is placeholder/fake text.
+// Projects that stay on the Work page but get no case-study page.
+const NO_PAGE = new Set(["vogue-covers"]);
+
 const CREDITS = {
   "moonlight-basin": { client: "One&Only Moonlight Basin", role: "Full-service production" },
-  "aman-saudi": { client: "Aman, Saudi Arabia", role: "Full-service production" },
+  "aman-saudi": {
+    client: "Aman, Saudi Arabia",
+    role: "Full-service production",
+    team: [
+      ["Creative Director", "Alexandra Suzymanska"],
+      ["Art Director", "Filipe Valgode"],
+      ["Director & DOP", "Kristel & Vincent"],
+      ["Photographer", "Connor Langford"],
+      ["Production", "ONNA"],
+    ],
+  },
+  "cipriani-mr-c": {
+    client: "Mr. C Residences",
+    agency: "Noë & Associates",
+    team: [
+      ["Creative Director", "Cian O'Sullivan"],
+      ["Director & DOP", "Toby Knott"],
+      ["Photographer", "Daniel Benson"],
+      ["Stylist", "Sofia Lazzari"],
+      ["Hair & Make-up", "Sophie Leach"],
+      ["Production", "ONNA"],
+    ],
+  },
+  columbia: {
+    client: "Columbia",
+    agency: "IMA",
+    team: [
+      ["Creative Director", "Will Daulphino"],
+      ["Director & DOP", "Yusef de Rojas Bentoua"],
+      ["Photographer", "Nathan Evans"],
+      ["Production", "ONNA"],
+    ],
+  },
+  "oysho-new-york": {
+    client: "Oysho",
+    team: [
+      ["Photographer", "Jonny Nieves"],
+      ["Stylist", "Kostya Goncharuk"],
+      ["Make-up", "Mary Irwin"],
+      ["Model", "Bonnie Panasenko"],
+      ["Production", "ONNA"],
+    ],
+  },
 };
+
+// Full film in a pop-up. Nothing is fetched until it opens: the page
+// only ever carries the small looping clips, and the film itself
+// (self-hosted, faststart MP4, so it starts playing while it streams)
+// loads the moment someone asks for it. Esc, the Close label or a
+// click outside the video closes it.
+function FilmModal({ src, title, onClose }) {
+  const videoRef = useRef(null);
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = prev; };
+  }, [onClose]);
+  return (
+    <div
+      onClick={onClose}
+      role="dialog"
+      aria-label={`${title}, film`}
+      style={{
+        position: "fixed", inset: 0, zIndex: 2147483000, background: "#111",
+        display: "flex", alignItems: "center", justifyContent: "center", padding: "6vh 4vw",
+        animation: "filmFade 250ms ease",
+      }}
+    >
+      <style>{"@keyframes filmFade{from{opacity:0}to{opacity:1}}"}</style>
+      <button
+        onClick={onClose}
+        className="strip-label"
+        style={{ position: "absolute", top: 20, right: 24, background: "none", border: 0, color: "#FAF9F6", cursor: "pointer", padding: 4 }}
+      >
+        Close
+      </button>
+      <video
+        ref={videoRef}
+        src={src}
+        poster={src.replace(/\.mp4$/, ".jpg")}
+        controls
+        autoPlay
+        playsInline
+        preload="auto"
+        onClick={(e) => e.stopPropagation()}
+        style={{ maxWidth: "100%", maxHeight: "100%", width: "auto", height: "auto", display: "block", background: "#000" }}
+      />
+    </div>
+  );
+}
+
+const FILM_BADGE = (
+  <span
+    className="strip-label"
+    style={{
+      position: "absolute", left: 8, bottom: 8, zIndex: 2, pointerEvents: "none",
+      background: "rgba(250,249,246,0.92)", color: "#111", padding: "3px 7px", lineHeight: 1.2,
+    }}
+  >
+    &#9654; Film
+  </span>
+);
 
 function CaseStudy() {
   const { slug } = useParams();
@@ -25,16 +130,22 @@ function CaseStudy() {
   const [showContent, setShowContent] = useState(false);
   const [marked, setMarked] = useState(0);
   const [hoveredIndex, setHoveredIndex] = useState(null);
+  const [filmOpen, setFilmOpen] = useState(false);
 
+  // index = position on the Work page (keeps the 01./02. numbering in
+  // step with it); prev/next only cycle through projects with a page.
   const index = PROJECTS.findIndex((p) => p.slug === slug);
-  if (index === -1) return <Navigate to="/work" replace />;
+  if (index === -1 || NO_PAGE.has(slug)) return <Navigate to="/work" replace />;
 
   const project = PROJECTS[index];
-  const prev = PROJECTS[(index - 1 + PROJECTS.length) % PROJECTS.length];
-  const next = PROJECTS[(index + 1) % PROJECTS.length];
+  const paged = PROJECTS.filter((p) => !NO_PAGE.has(p.slug));
+  const pi = paged.findIndex((p) => p.slug === slug);
+  const prev = paged[(pi - 1 + paged.length) % paged.length];
+  const next = paged[(pi + 1) % paged.length];
   const credits = CREDITS[project.slug];
   const frames = project.frames;
   const gallery = GALLERY[project.slug] || [];
+  const film = FILMS[project.slug];
 
   return (
     <div style={{ minHeight: "100vh", position: "relative", background: "#FAF9F6", fontFamily: FONT }}>
@@ -76,7 +187,8 @@ function CaseStudy() {
                 src={frame.src}
                 orientation={frame.orientation}
                 span={isMobile ? 1 : frame.span}
-                onClick={() => setMarked(i)}
+                onClick={() => { setMarked(i); if (film && i === 0) setFilmOpen(true); }}
+                badge={film && i === 0 ? FILM_BADGE : null}
                 onHoverStart={() => setHoveredIndex(i)}
                 onHoverEnd={() => setHoveredIndex(null)}
               />
@@ -127,7 +239,7 @@ function CaseStudy() {
               </div>
             )}
             {credits &&
-              Object.entries(credits).map(([label, value]) => (
+              Object.entries(credits).filter(([label]) => label !== "team").map(([label, value]) => (
                 <div key={label}>
                   <div className="info-micro" style={{ marginBottom: 4 }}>{label}</div>
                   <div className="info-body" style={{ color: "#111" }}>{value}</div>
@@ -135,6 +247,23 @@ function CaseStudy() {
               ))}
           </div>
         </div>
+
+        {credits?.team?.length > 0 && (
+          <>
+            <div style={DIVIDER} />
+            <div className="ws-row">
+              <div className="strip-label" style={{ whiteSpace: "nowrap" }}>Credits</div>
+              <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(auto-fill, minmax(180px, 1fr))", gap: isMobile ? 16 : "20px 48px" }}>
+                {credits.team.map(([role, name]) => (
+                  <div key={role}>
+                    <div className="info-micro" style={{ marginBottom: 4 }}>{role}</div>
+                    <div className="info-body" style={{ color: "#111" }}>{name}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </>
+        )}
 
         <div style={DIVIDER} />
 
@@ -151,6 +280,7 @@ function CaseStudy() {
           </div>
         </div>
       </div>
+      {filmOpen && film && <FilmModal src={film} title={project.title} onClose={() => setFilmOpen(false)} />}
     </div>
   );
 }
