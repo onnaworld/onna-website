@@ -15,13 +15,8 @@ export const GALLERY = {
     [{ src: "/work/one-only/gallery/10.jpg", aspect: 1440 / 1800 }, { src: "/work/one-only/gallery/11.jpg", aspect: 1800 / 1177 }, { src: "/work/one-only/gallery/12.jpg", aspect: 1440 / 1800 }],
     [{ src: "/work/one-only/gallery/13.jpg", aspect: 1800 / 1404 }, { src: "/work/one-only/gallery/14.jpg", aspect: 1440 / 1800 }, { src: "/work/one-only/gallery/15.jpg", aspect: 1200 / 1800 }],
   ],
-  "aman-saudi": [
-    [{ src: "/work/aman/gallery/01.jpg", aspect: 1800 / 1405 }, { src: "/work/aman/gallery/02.jpg", aspect: 1439 / 1800 }, { src: "/work/aman/gallery/03.jpg", aspect: 1410 / 1800 }],
-    [{ src: "/work/aman/gallery/04.jpg", aspect: 1433 / 1800 }, { src: "/work/aman/gallery/05.jpg", aspect: 1800 / 1417 }, { src: "/work/aman/gallery/06.jpg", aspect: 1397 / 1800 }],
-    [{ src: "/work/aman/gallery/07.jpg", aspect: 1423 / 1800 }, { src: "/work/aman/gallery/08.jpg", aspect: 1800 / 1420 }, { src: "/work/aman/gallery/09.jpg", aspect: 1400 / 1800 }],
-    [{ src: "/work/aman/gallery/10.jpg", aspect: 1800 / 1320 }, { src: "/work/aman/gallery/11.jpg", aspect: 1800 / 1201 }, { src: "/work/aman/gallery/12.jpg", aspect: 1201 / 1800 }],
-    [{ src: "/work/aman/gallery/13.jpg", aspect: 1201 / 1800 }, { src: "/work/aman/gallery/14.jpg", aspect: 1201 / 1800 }, { src: "/work/aman/gallery/15.jpg", aspect: 1412 / 1800 }],
-  ],
+  // "aman-saudi": stills held back until the campaign is released.
+  // Restore from git (commit 8c17c00) when ready.
   "cipriani-mr-c": [
     [{ src: "/work/cipriani/gallery/01.jpg", aspect: 1800 / 1200 }, { src: "/work/cipriani/gallery/02.jpg", aspect: 1200 / 1800 }, { src: "/work/cipriani/gallery/03.jpg", aspect: 1800 / 1200 }],
     [{ src: "/work/cipriani/gallery/04.jpg", aspect: 1350 / 1800 }, { src: "/work/cipriani/gallery/05.jpg", aspect: 1800 / 1200 }, { src: "/work/cipriani/gallery/06.jpg", aspect: 1350 / 1800 }],
