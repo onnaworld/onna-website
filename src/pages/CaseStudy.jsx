@@ -119,18 +119,6 @@ function FilmModal({ src, title, onClose }) {
   );
 }
 
-const FILM_BADGE = (
-  <span
-    className="strip-label"
-    style={{
-      position: "absolute", left: 8, bottom: 8, zIndex: 2, pointerEvents: "none",
-      background: "rgba(250,249,246,0.92)", color: "#111", padding: "3px 7px", lineHeight: 1.2,
-    }}
-  >
-    &#9654; Film
-  </span>
-);
-
 function CaseStudy() {
   const { slug } = useParams();
   const { CONTENT_MARGIN, CONTENT_TOP, FOOTER_BAR, isMobile } = useChromeMetrics();
@@ -182,6 +170,7 @@ function CaseStudy() {
             {String(index + 1).padStart(2, "0")}. {project.title.toUpperCase()}
           </div>
 
+          <div>
           <div className="ws-frames" style={{ "--cols": frames.reduce((n, f) => n + (f.span || 1), 0) }}>
             {frames.map((frame, i) => (
               <Frame
@@ -194,12 +183,21 @@ function CaseStudy() {
                 src={frame.src}
                 orientation={frame.orientation}
                 span={isMobile ? 1 : frame.span}
-                onClick={() => { setMarked(i); if (film && i === 0) setFilmOpen(true); }}
-                badge={film && i === 0 ? FILM_BADGE : null}
+                onClick={() => setMarked(i)}
                 onHoverStart={() => setHoveredIndex(i)}
                 onHoverEnd={() => setHoveredIndex(null)}
               />
             ))}
+          </div>
+            {film && (
+              <button
+                onClick={() => setFilmOpen(true)}
+                className="strip-label"
+                style={{ marginTop: 14, background: "none", border: 0, padding: 0, color: "#111", cursor: 'url("/onna-cursor.png") 8 8, pointer' }}
+              >
+                Play Film &rarr;
+              </button>
+            )}
           </div>
         </div>
 
