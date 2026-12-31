@@ -30,11 +30,8 @@ export const GALLERY = {
     [{ src: "/work/cipriani/gallery/12.jpg", aspect: 1350 / 1800 }, { src: "/work/cipriani/gallery/13.jpg", aspect: 1440 / 1800 }, { src: "/work/cipriani/gallery/14.jpg", aspect: 1800 / 1200 }],
   ],
   "nike": [
-    [{ src: "/work/nike/gallery/01.jpg", aspect: 1800 / 1012 }, { src: "/work/nike/gallery/02.jpg", aspect: 1200 / 1800 }, { src: "/work/nike/gallery/03.jpg", aspect: 1800 / 1013 }],
-    [{ src: "/work/nike/gallery/04.jpg", aspect: 1800 / 1012 }, { src: "/work/nike/gallery/05.jpg", aspect: 1800 / 1012 }],
-    [{ src: "/work/nike/gallery/06.jpg", aspect: 1440 / 1800 }, { src: "/work/nike/gallery/07.jpg", aspect: 1800 / 1200 }, { src: "/work/nike/gallery/08.jpg", aspect: 1440 / 1800 }],
-    [{ src: "/work/nike/gallery/09.jpg", aspect: 1800 / 1013 }, { src: "/work/nike/gallery/10.jpg", aspect: 1440 / 1800 }, { src: "/work/nike/gallery/11.jpg", aspect: 1800 / 1012 }],
-    [{ src: "/work/nike/gallery/12.jpg", aspect: 1800 / 1012 }, { src: "/work/nike/gallery/13.jpg", aspect: 1440 / 1800 }],
+    [{ src: "/work/nike/gallery/01.jpg", aspect: 1022 / 1363 }, { src: "/work/nike/gallery/02.jpg", aspect: 1440 / 1800 }, { src: "/work/nike/gallery/03.jpg", aspect: 1440 / 1800 }],
+    [{ src: "/work/nike/gallery/04.jpg", aspect: 1440 / 1800 }, { src: "/work/nike/gallery/05.jpg", aspect: 1440 / 1800 }, { src: "/work/nike/gallery/06.jpg", aspect: 1440 / 1800 }],
   ],
   "columbia": [
     [{ src: "/work/columbia/gallery/01.jpg", aspect: 1800 / 1013 }, { src: "/work/columbia/gallery/02.jpg", aspect: 1800 / 1200 }],
